@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NICU EEG Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="disclaimer">
+    Research prototype, not a clinically validated medical device.
+    Simulated live monitoring: replay of saved held-out T-BD model scores; no live model inference.
+  </div>
+
+  <div class="app">
+    <nav class="sidebar">
+      <p class="brand">NICU EEG<br><span>Monitoring Station</span></p>
+      <button type="button" class="nav-item active" data-page="overview">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Overview
+      </button>
+      <button type="button" class="nav-item" data-page="alarms">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>
+        Alarm history
+      </button>
+    </nav>
+
+    <div class="main">
+      <header class="station-header">
+        <h1 id="page-title">Overview</h1>
+        <span id="live-indicator" class="live-indicator">
+          <span class="live-dot"></span><span id="live-label">LIVE</span>
+        </span>
+        <span class="wall-clock">Clock <strong id="wall-clock">--:--:--</strong></span>
+        <span id="sound-status" class="sound-status"></span>
+        <button id="mute" type="button">Mute</button>
+      </header>
+
+      <p id="connection-error" class="connection-error" hidden>
+        Connection to the monitoring server lost. Alarms are not being updated.
+      </p>
+      <section id="alarm-bar" class="alarm-bar" aria-live="assertive"></section>
+
+      <main id="dashboard" class="page">
+        <div class="metrics">
+          <div class="metric">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <div><span>Patients</span><strong id="count-patients">0</strong></div>
+          </div>
+          <div class="metric">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            <div><span>Monitoring</span><strong id="count-monitoring">0</strong></div>
+          </div>
+          <div id="metric-ongoing" class="metric">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>
+            <div><span>Ongoing alarms</span><strong id="count-ongoing">0</strong></div>
+          </div>
+          <div id="metric-unacknowledged" class="metric">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg>
+            <div><span>Unacknowledged alarms</span><strong id="count-unacknowledged">0</strong></div>
+          </div>
+          <div class="metric">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>
+            <div><span>Total alarms</span><strong id="count-alarms">0</strong></div>
+          </div>
+        </div>
+
+        <div class="dashboard-body">
+          <div id="cards" class="cards"></div>
+          <aside class="side-panels">
+            <section class="panel">
+              <h3>Seizure activity timeline</h3>
+              <canvas id="timeline" class="timeline"></canvas>
+            </section>
+            <section class="panel">
+              <h3>Detections by patient</h3>
+              <ol id="detections" class="detections"></ol>
+            </section>
+            <section class="panel">
+              <h3>Recent alarm activity</h3>
+              <ol id="activity" class="activity-list"></ol>
+              <p id="activity-empty" class="muted">No alarms so far.</p>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <main id="alarms" class="page" hidden>
+        <section class="panel">
+          <table class="history">
+            <thead>
+              <tr>
+                <th>Patient</th><th>#</th><th>State</th><th>Detected interval (rec)</th><th>Notified (rec)</th>
+                <th>Notified (clock)</th><th>Acknowledged (clock)</th>
+              </tr>
+            </thead>
+            <tbody id="all-alarms"></tbody>
+          </table>
+          <p id="all-alarms-empty" class="muted">No alarms so far.</p>
+        </section>
+      </main>
+
+      <main id="patient" class="page" hidden>
+        <div class="patient-header">
+          <button id="back" type="button">&larr; Back</button>
+          <h2 id="patient-title"></h2>
+          <span id="patient-info" class="muted"></span>
+        </div>
+
+        <div id="review-banner" class="review-banner" hidden>
+          <span id="review-text"></span>
+          <span class="muted">Monitoring continues in the background.</span>
+          <button id="live" type="button">Return to live</button>
+        </div>
+
+        <section class="panel">
+          <h3>Smoothed T-BD model score <span id="score-range" class="muted"></span></h3>
+          <canvas id="score-chart" class="score-chart"></canvas>
+          <p class="legend muted">
+            <span class="key key-score"></span>model score (not a probability)
+            <span class="key key-threshold"></span>detection threshold
+            <span class="key key-detection"></span>detected interval
+            <span class="key key-notified"></span>alarm notified
+            <span id="review-hint" hidden>&middot; click the chart to move the EEG window</span>
+          </p>
+        </section>
+
+        <section class="panel">
+          <h3>EEG <span id="eeg-range" class="muted"></span> <span class="muted">· 100 µV per channel</span></h3>
+          <canvas id="eeg-chart" class="eeg-chart"></canvas>
+          <p id="eeg-missing" class="muted" hidden>EEG is not available locally for this patient; scores only.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Alarm history</h3>
+          <table class="history">
+            <thead>
+              <tr>
+                <th>#</th><th>State</th><th>Detected interval (rec)</th><th>Notified (rec)</th>
+                <th>Notified (clock)</th><th>Acknowledged (clock)</th>
+              </tr>
+            </thead>
+            <tbody id="history"></tbody>
+          </table>
+          <p id="history-empty" class="muted">No alarms so far.</p>
+        </section>
+      </main>
+
+      <footer class="station-footer">
+        <span>
+          T-BD detector, 1 FA/h operating point of each patient's held-out fold. Scores are model scores, not
+          probabilities, and become available 1.75 s after their window ends.
+          <strong>Clock</strong> = wall-clock time; <strong>rec</strong> = time since the start of the recording.
+        </span>
+        <span id="demo-speed" class="demo-speed" hidden></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
