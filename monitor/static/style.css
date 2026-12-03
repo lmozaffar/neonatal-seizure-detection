@@ -294,7 +294,7 @@ canvas {
 
 .alarm-item {
   display: grid;
-  grid-template-columns: 200px 100px 1fr auto;
+  grid-template-columns: 200px 170px 1fr auto auto;
   align-items: center;
   gap: 16px;
   padding: 5px 12px;
@@ -321,7 +321,7 @@ canvas {
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -490,7 +490,7 @@ canvas {
 
 .detections li {
   display: grid;
-  grid-template-columns: 32px 1fr 24px;
+  grid-template-columns: 44px 1fr 24px;
   align-items: center;
   gap: 8px;
   padding: 2px 0;
@@ -631,4 +631,248 @@ canvas {
   .dashboard-body {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Alarm settings */
+
+.unit-setting,
+.card-preset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.unit-setting select,
+.preset-select {
+  font: inherit;
+  color: var(--text);
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.card-preset {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  cursor: default;
+}
+
+.preset-line {
+  margin: 4px 0 0;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-intro {
+  max-width: 900px;
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.preset-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+
+.preset-card.unit-default {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px var(--teal);
+}
+
+.preset-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preset-card p {
+  margin: 6px 0;
+}
+
+.preset-card .details {
+  font-size: 12px;
+}
+
+.preset-rate {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-bg);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.preset-warning {
+  color: var(--alarm);
+  font-weight: 600;
+}
+
+/* Nurse-facing status */
+
+.card h2 .record,
+.patient-name .muted {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.bed-status {
+  margin: 6px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.status-ok { color: var(--text); }
+.status-seizure { color: var(--alarm); }
+.status-confirming { color: var(--acknowledged); }
+.status-no-signal { color: var(--resolved); }
+.status-waiting,
+.status-ended { color: var(--muted); }
+
+.level {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--grid);
+  overflow: visible;
+}
+
+.level-fill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--live);
+}
+
+.level-fill.level-confirming { background: var(--acknowledged); }
+.level-fill.level-seizure { background: var(--alarm); }
+.level-fill.level-no-signal { background: var(--resolved); }
+
+.level-mark {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: var(--text);
+}
+
+.level-caption {
+  margin: 2px 0 6px;
+  font-size: 11px;
+}
+
+.card.no-signal {
+  background: repeating-linear-gradient(135deg, var(--panel), var(--panel) 10px, #f1f3f5 10px, #f1f3f5 20px);
+}
+
+.ack-timer {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--alarm);
+  font-variant-numeric: tabular-nums;
+}
+
+.card.escalated,
+.alarm-item.escalated {
+  animation: escalate 1s ease-in-out infinite alternate;
+}
+
+@keyframes escalate {
+  from { box-shadow: 0 0 0 2px var(--alarm); }
+  to { box-shadow: 0 0 0 5px rgba(198, 40, 40, 0.25); }
+}
+
+.alarm-item.escalated {
+  background: #fbd5d5;
+}
+
+.metric.warn .icon {
+  color: var(--resolved);
+}
+
+.details-drawer {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.details-drawer summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.details-drawer p {
+  margin: 4px 0;
+}
+
+/* Review panel */
+
+.review-banner {
+  flex-wrap: wrap;
+}
+
+.review-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 400px;
+}
+
+.review-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-note {
+  flex-basis: 100%;
+  font-size: 12px;
+}
+
+.driving {
+  color: var(--alarm);
+}
+
+button.feedback.chosen {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.eeg-window {
+  margin-left: 12px;
+  font-weight: 400;
+}
+
+.eeg-window select {
+  font: inherit;
+}
+
+.review-actions button {
+  margin-left: 0;
+}
+
+.alarm-item .actions button {
+  white-space: nowrap;
 }

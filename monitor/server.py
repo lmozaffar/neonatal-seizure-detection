@@ -22,14 +22,19 @@ from urllib.parse import parse_qs, urlparse
 import numpy as np
 
 from helsinki.paths import RAW_DIR
-from monitor.bed import DEMO_PATIENTS, Bed, load_beds
+from monitor.bed import DEFAULT_PRESET, DEMO_PATIENTS, PRESETS, Bed, load_beds, preset_figures
 from monitor.eeg import CHANNELS, DISPLAY_FS, load_display_eeg
 
 STATIC_DIR = Path(__file__).parent / "static"
+# Nurse feedback on alarms (true seizure / false alarm). Local only: data/ is never committed.
+FEEDBACK_LOG = Path(__file__).resolve().parents[1] / "data" / "monitor_feedback.jsonl"
+VERDICTS = ("true_seizure", "false_alarm")
 TICK_S = 0.2
 CARD_CHANNELS = [CHANNELS.index("C3-P3"), CHANNELS.index("C4-P4")]  # the usual neonatal two-channel montage
 CARD_EEG_S = 10
 SCORE_WINDOW_S = 600
+SHIFT_H = 8
+FIGURES = ("fa_per_h", "sensitivity", "sensitivity_ci_low", "sensitivity_ci_high")
 
 
 def as_json_list(values: np.ndarray) -> list:
@@ -46,6 +51,13 @@ class Station:
         self.speed = speed
         self.lock = threading.Lock()
         self.replay_s = 0.0
+        self.presets = preset_figures()
+        self.labels = {key: label for key, label, _ in PRESETS}
+        self.unit_default = DEFAULT_PRESET
+        self.overrides = {subject_id: None for subject_id in beds}     # None = use the unit default
+        self.settings_log = []
+        # Display names in station order; the EEG record number stays visible next to them.
+        self.bed_numbers = {subject_id: i + 1 for i, subject_id in enumerate(beds)}
 
     def run(self) -> None:
         last = time.monotonic()
@@ -62,6 +74,47 @@ class Station:
         with self.lock:
             self.beds[subject_id].acknowledge(alarm_id)
 
+    def set_preset(self, subject_id: int | None, preset: str | None) -> None:
+        """Unit default (subject_id None) or one patient's override (preset None = use the unit default)."""
+        with self.lock:
+            if subject_id is None:
+                if preset not in self.labels:
+                    raise ValueError(f"unknown preset {preset!r}")
+                if preset == self.unit_default:
+                    return
+                change = f"Unit default: {self.labels[self.unit_default]} \u2192 {self.labels[preset]}"
+                self.unit_default = preset
+            else:
+                if subject_id not in self.beds:
+                    raise KeyError(f"unknown patient {subject_id}")
+                if preset is not None and preset not in self.labels:
+                    raise ValueError(f"unknown preset {preset!r}")
+                old = self.overrides[subject_id]
+                if preset == old:
+                    return
+                name = lambda key: "Use unit default" if key is None else self.labels[key]
+                change = f"{self.bed_name(subject_id)}: {name(old)} \u2192 {name(preset)}"
+                self.overrides[subject_id] = preset
+            self.settings_log.append({"at": time.time(), "replay_s": self.replay_s, "change": change})
+            for sid, bed in self.beds.items():
+                bed.set_preset(self.overrides[sid] or self.unit_default)
+
+    def bed_name(self, subject_id: int) -> str:
+        return f"Bed {self.bed_numbers[subject_id]} (EEG record {subject_id})"
+
+    def feedback(self, subject_id: int, alarm_id: int, verdict: str | None) -> None:
+        """Record a nurse's verdict on an alarm (None clears it). Display and log only; it never changes detection."""
+        if verdict is not None and verdict not in VERDICTS:
+            raise ValueError(f"unknown verdict {verdict!r}")
+        with self.lock:
+            alarm = self.beds[subject_id].alarms[alarm_id]
+            alarm["feedback"] = verdict
+            entry = {"at": time.time(), "subject_id": subject_id, "alarm_id": alarm_id, "start_s": alarm["start_s"],
+                     "end_s": alarm["end_s"], "preset": alarm["preset"], "verdict": verdict}
+        FEEDBACK_LOG.parent.mkdir(exist_ok=True)
+        with FEEDBACK_LOG.open("a") as log:
+            log.write(json.dumps(entry) + "\n")
+
     def monitored_s(self, bed: Bed) -> float:
         return min(self.replay_s, bed.duration_s)
 
@@ -76,8 +129,11 @@ class Station:
         return {"start_s": start / DISPLAY_FS, "fs": DISPLAY_FS, "data": [as_json_list(row) for row in rows]}
 
     def bed_state(self, bed: Bed) -> dict:
-        return {"subject_id": bed.subject_id, "status": "ended" if bed.completed else "monitoring",
+        return {"subject_id": bed.subject_id, "bed_number": self.bed_numbers[bed.subject_id],
+                "status": "ended" if bed.completed else "monitoring", "fold": bed.fold,
+                "signal": bed.signal(), "above_threshold": bed.above_threshold(),
                 "monitored_s": self.monitored_s(bed), "duration_s": bed.duration_s, "threshold": bed.threshold,
+                "preset": bed.preset, "override": self.overrides[bed.subject_id],
                 "alarms": [dict(alarm) for alarm in bed.alarms]}
 
     def summary(self) -> dict:
@@ -90,14 +146,19 @@ class Station:
                     "scores": [list(score) for score in bed.scores if score[0] > monitored_s - SCORE_WINDOW_S],
                     "trace": self.eeg_segment(bed, monitored_s - CARD_EEG_S, monitored_s, CARD_CHANNELS),
                 })
-            return {"speed": self.speed, "card_channels": [CHANNELS[i] for i in CARD_CHANNELS],
-                    "card_eeg_s": CARD_EEG_S, "score_window_s": SCORE_WINDOW_S, "beds": beds}
+            return {"speed": self.speed, "replay_s": self.replay_s, "card_channels": [CHANNELS[i] for i in CARD_CHANNELS],
+                    "card_eeg_s": CARD_EEG_S, "score_window_s": SCORE_WINDOW_S, "shift_h": SHIFT_H,
+                    "presets": self.presets, "unit_default": self.unit_default,
+                    "settings_log": list(self.settings_log), "beds": beds}
 
     def patient(self, subject_id: int, eeg_from_s: float, eeg_to_s: float) -> dict:
         with self.lock:
             bed = self.beds[subject_id]
+            state = self.bed_state(bed)
+            for alarm in state["alarms"]:
+                alarm["channels"] = [CHANNELS[i] for i, _ in bed.driving_channels(alarm)]
             return {
-                **self.bed_state(bed), "fold": bed.fold, "postprocessing": bed.config.name, "channels": CHANNELS,
+                **state, "postprocessing": bed.config.name, "channels": CHANNELS,
                 "scores": [list(score) for score in bed.scores], "eeg": self.eeg_segment(bed, eeg_from_s, eeg_to_s),
             }
 
@@ -127,13 +188,19 @@ class Handler(SimpleHTTPRequestHandler):
             super().do_GET()
 
     def do_POST(self) -> None:
-        if self.path != "/api/acknowledge":
+        if self.path not in ("/api/acknowledge", "/api/settings", "/api/feedback"):
             self.send_json({"error": "not found"}, HTTPStatus.NOT_FOUND)
             return
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or "{}")
-            self.station.acknowledge(int(body["subject_id"]), int(body["alarm_id"]))
-        except (ValueError, KeyError, IndexError) as error:
+            if self.path == "/api/acknowledge":
+                self.station.acknowledge(int(body["subject_id"]), int(body["alarm_id"]))
+            elif self.path == "/api/feedback":
+                self.station.feedback(int(body["subject_id"]), int(body["alarm_id"]), body.get("verdict"))
+            else:
+                subject_id = body.get("subject_id")
+                self.station.set_preset(None if subject_id is None else int(subject_id), body.get("preset"))
+        except (ValueError, KeyError, IndexError, TypeError) as error:
             self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
             return
         self.send_json({"ok": True})
@@ -167,6 +234,11 @@ def main() -> None:
         print(f"patient {subject_id}: {'EEG loaded' if eeg[subject_id] is not None else 'EEG not available locally'}")
 
     station = Station(beds, eeg, args.speed)
+    for preset in station.presets:
+        missing = [name for name in FIGURES if preset[name] is None]
+        if missing:
+            print(f"WARNING: {preset['label']}: {', '.join(missing)} not in operating_points.csv; "
+                  f"the page shows 'not yet computed'")
     threading.Thread(target=station.run, daemon=True).start()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), partial(Handler, station=station))
     print(f"Monitoring station at http://localhost:{args.port}")
