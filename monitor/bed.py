@@ -25,6 +25,9 @@ from modeling.events import PostProcessing, build_timeline, match, smooth_scores
 from modeling.protocols import MAJORITY
 
 PREDICTIONS = RESULTS_DIR / "temporal_c1" / "predictions" / "predictions_T-BD.parquet"
+# Per-channel T-BD scores, row-aligned with PREDICTIONS; a window's score is the maximum over its scored channels.
+CHANNEL_SCORES = RESULTS_DIR / "temporal_c1" / "predictions" / "channel_scores_T-BD.npy"
+N_DRIVING_CHANNELS = 3
 SELECTION = RESULTS_DIR / "tbd_s3_profile" / "selected.csv"
 OPERATING_POINTS = RESULTS_DIR / "tbd_s3_profile" / "operating_points.csv"
 MODEL = "T-BD-S3"
@@ -84,20 +87,31 @@ def load_beds(subject_ids, preset: str = DEFAULT_PRESET) -> dict[int, Bed]:
     # Labels are dropped: nothing downstream of here may see them.
     predictions = pd.read_parquet(PREDICTIONS, columns=["subject_id", "start_s", "end_s", "eligible", "score", "fold"])
     presets = load_presets()
+    channel_scores = np.load(CHANNEL_SCORES, mmap_mode="r") if CHANNEL_SCORES.exists() else None
+    if channel_scores is not None and len(channel_scores) != len(predictions):
+        raise ValueError(f"{CHANNEL_SCORES} is not row-aligned with {PREDICTIONS}")
     beds = {}
     for subject_id in subject_ids:
         windows = predictions[predictions.subject_id == subject_id]
         if windows.empty:
             raise ValueError(f"no T-BD predictions for patient {subject_id}")
         fold = int(windows.fold.iloc[0])
-        beds[subject_id] = Bed(subject_id, windows, {key: sel[fold] for key, sel in presets.items()}, preset)
+        channels = None
+        if channel_scores is not None:
+            channels = np.asarray(channel_scores[windows.sort_values("start_s").index.to_numpy()], dtype=float)
+            best = np.where(np.isfinite(channels), channels, -np.inf).max(axis=1)
+            scored = np.isfinite(best)
+            if not np.allclose(best[scored], windows.sort_values("start_s").score.to_numpy()[scored]):
+                raise ValueError(f"patient {subject_id}: channel scores do not reproduce the window scores")
+        beds[subject_id] = Bed(subject_id, windows, {key: sel[fold] for key, sel in presets.items()}, preset, channels)
     return beds
 
 
 class Bed:
     def __init__(self, subject_id: int, windows: pd.DataFrame, presets: dict[str, tuple[PostProcessing, float]],
-                 preset: str = DEFAULT_PRESET):
+                 preset: str = DEFAULT_PRESET, channel_scores: np.ndarray | None = None):
         self.subject_id = subject_id
+        self.channel_scores = channel_scores    # (window, channel), in the order of self.windows; NaN = not scored
         self.windows = windows.sort_values("start_s").reset_index(drop=True)
         self.fold = int(self.windows.fold.iloc[0])
         self.presets = presets          # {preset key: (postprocessing, threshold)} for this bed's fold
@@ -158,6 +172,36 @@ class Bed:
                 for alarm in self.alarms:
                     alarm["ongoing"] = False
 
+    def signal(self) -> dict:
+        """Signal status from the windows available so far: usable, and if not, since when.
+
+        A window without a score is ineligible: a recording gap or a window with no usable channel (the
+        `unusable` quality flag is a subset of these). Quiet output during such a stretch is not reassurance.
+        """
+        if not self.scores:
+            return {"usable": None, "bad_since_s": None}
+        if self.scores[-1][1] is not None:
+            return {"usable": True, "bad_since_s": None}
+        good = [end_s for end_s, score in self.scores if score is not None]
+        return {"usable": False, "bad_since_s": good[-1] if good else 0.0}
+
+    def above_threshold(self) -> bool:
+        return bool(self.scores) and self.scores[-1][1] is not None and self.scores[-1][1] >= self.threshold
+
+    def driving_channels(self, alarm: dict) -> list[tuple[int, float]]:
+        """Channels with the highest mean raw T-BD score over the alarm's windows that have arrived so far."""
+        if self.channel_scores is None:
+            return []
+        starts = self.windows.start_s.to_numpy()[:self.n_available]
+        ends = self.windows.end_s.to_numpy()[:self.n_available]
+        rows = self.channel_scores[:self.n_available][(ends > alarm["start_s"]) & (starts < alarm["end_s"])]
+        if not np.isfinite(rows).any():
+            return []
+        with np.errstate(all="ignore"):
+            mean = np.nanmean(rows, axis=0)
+        order = [i for i in np.argsort(-np.nan_to_num(mean, nan=-np.inf)) if np.isfinite(mean[i])]
+        return [(int(i), float(mean[i])) for i in order[:N_DRIVING_CHANNELS]]
+
     def acknowledge(self, alarm_id: int) -> None:
         alarm = self.alarms[alarm_id]
         if alarm["acknowledged_at"] is None:
@@ -191,7 +235,7 @@ class Bed:
             if alarm is None:
                 alarm = {"id": len(self.alarms), "start_s": start_s, "evidence_s": evidence_s,
                          "notified_s": latest_end_s + LOOKAHEAD_S, "notified_at": time.time(),
-                         "acknowledged_at": None, "preset": self.preset}
+                         "acknowledged_at": None, "preset": self.preset, "feedback": None}
                 self.alarms.append(alarm)
                 self._alarm_by_start[start_s] = alarm
             alarm["end_s"] = end_s

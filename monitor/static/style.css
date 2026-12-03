@@ -294,7 +294,7 @@ canvas {
 
 .alarm-item {
   display: grid;
-  grid-template-columns: 200px 100px 1fr auto;
+  grid-template-columns: 200px 170px 1fr auto auto;
   align-items: center;
   gap: 16px;
   padding: 5px 12px;
@@ -321,7 +321,7 @@ canvas {
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -490,7 +490,7 @@ canvas {
 
 .detections li {
   display: grid;
-  grid-template-columns: 32px 1fr 24px;
+  grid-template-columns: 44px 1fr 24px;
   align-items: center;
   gap: 8px;
   padding: 2px 0;
@@ -726,4 +726,153 @@ canvas {
 .preset-warning {
   color: var(--alarm);
   font-weight: 600;
+}
+
+/* Nurse-facing status */
+
+.card h2 .record,
+.patient-name .muted {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.bed-status {
+  margin: 6px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.status-ok { color: var(--text); }
+.status-seizure { color: var(--alarm); }
+.status-confirming { color: var(--acknowledged); }
+.status-no-signal { color: var(--resolved); }
+.status-waiting,
+.status-ended { color: var(--muted); }
+
+.level {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--grid);
+  overflow: visible;
+}
+
+.level-fill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--live);
+}
+
+.level-fill.level-confirming { background: var(--acknowledged); }
+.level-fill.level-seizure { background: var(--alarm); }
+.level-fill.level-no-signal { background: var(--resolved); }
+
+.level-mark {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: var(--text);
+}
+
+.level-caption {
+  margin: 2px 0 6px;
+  font-size: 11px;
+}
+
+.card.no-signal {
+  background: repeating-linear-gradient(135deg, var(--panel), var(--panel) 10px, #f1f3f5 10px, #f1f3f5 20px);
+}
+
+.ack-timer {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--alarm);
+  font-variant-numeric: tabular-nums;
+}
+
+.card.escalated,
+.alarm-item.escalated {
+  animation: escalate 1s ease-in-out infinite alternate;
+}
+
+@keyframes escalate {
+  from { box-shadow: 0 0 0 2px var(--alarm); }
+  to { box-shadow: 0 0 0 5px rgba(198, 40, 40, 0.25); }
+}
+
+.alarm-item.escalated {
+  background: #fbd5d5;
+}
+
+.metric.warn .icon {
+  color: var(--resolved);
+}
+
+.details-drawer {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.details-drawer summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.details-drawer p {
+  margin: 4px 0;
+}
+
+/* Review panel */
+
+.review-banner {
+  flex-wrap: wrap;
+}
+
+.review-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 400px;
+}
+
+.review-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-note {
+  flex-basis: 100%;
+  font-size: 12px;
+}
+
+.driving {
+  color: var(--alarm);
+}
+
+button.feedback.chosen {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.eeg-window {
+  margin-left: 12px;
+  font-weight: 400;
+}
+
+.eeg-window select {
+  font: inherit;
+}
+
+.review-actions button {
+  margin-left: 0;
+}
+
+.alarm-item .actions button {
+  white-space: nowrap;
 }

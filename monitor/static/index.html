@@ -49,10 +49,6 @@
       <main id="dashboard" class="page">
         <div class="metrics">
           <div class="metric">
-            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-            <div><span>Patients</span><strong id="count-patients">0</strong></div>
-          </div>
-          <div class="metric">
             <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
             <div><span>Monitoring</span><strong id="count-monitoring">0</strong></div>
           </div>
@@ -64,9 +60,17 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg>
             <div><span>Unacknowledged alarms</span><strong id="count-unacknowledged">0</strong></div>
           </div>
-          <div class="metric">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>
-            <div><span>Total alarms</span><strong id="count-alarms">0</strong></div>
+          <div class="metric" title="Alarms notified in the last hour of replayed recording time">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><span>Alarms, last hour</span><strong id="count-last-hour">0</strong></div>
+          </div>
+          <div id="metric-signal" class="metric" title="Babies whose latest EEG has no usable signal (recording gap)">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l2-4 3 8 2-4h7"/><path d="M4 4l16 16"/></svg>
+            <div><span>No usable signal</span><strong id="count-no-signal">0</strong></div>
+          </div>
+          <div class="metric" title="Median time from the detector's detected start to the alarm notification. The detected start is not the seizure onset marked by experts.">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div><span>Median detection-to-alert delay</span><strong id="median-delay">–</strong></div>
           </div>
         </div>
 
@@ -78,7 +82,7 @@
               <canvas id="timeline" class="timeline"></canvas>
             </section>
             <section class="panel">
-              <h3>Detections by patient</h3>
+              <h3>Alarms by bed</h3>
               <ol id="detections" class="detections"></ol>
             </section>
             <section class="panel">
@@ -92,11 +96,12 @@
 
       <main id="alarms" class="page" hidden>
         <section class="panel">
+          <p id="all-alarms-total" class="muted"></p>
           <table class="history">
             <thead>
               <tr>
-                <th>Patient</th><th>#</th><th>State</th><th>Detected interval (rec)</th><th>Notified (rec)</th>
-                <th>Notified (clock)</th><th>Setting</th><th>Acknowledged (clock)</th>
+                <th>Bed</th><th>#</th><th>Episode</th><th>State</th><th>Detected interval (rec)</th><th>Notified (rec)</th>
+                <th>Delay</th><th>Notified (clock)</th><th>Setting</th><th>Feedback</th><th>Acknowledged (clock)</th>
               </tr>
             </thead>
             <tbody id="all-alarms"></tbody>
@@ -125,21 +130,37 @@
         <div class="patient-header">
           <button id="back" type="button">&larr; Back</button>
           <h2 id="patient-title"></h2>
+          <span id="patient-status" class="bed-status"></span>
           <span id="patient-info" class="muted"></span>
+          <details id="patient-details" class="details-drawer">
+            <summary>Details</summary>
+            <span id="patient-tech"></span>
+          </details>
         </div>
 
         <div id="review-banner" class="review-banner" hidden>
-          <span id="review-text"></span>
-          <span class="muted">Monitoring continues in the background.</span>
-          <button id="live" type="button">Return to live</button>
+          <div class="review-main">
+            <span id="review-text"></span>
+            <span id="review-delay" class="muted"></span>
+            <span id="review-channels"></span>
+          </div>
+          <div class="review-actions">
+            <span class="muted">Was this a seizure?</span>
+            <button id="fb-true" type="button" class="feedback">True seizure</button>
+            <button id="fb-false" type="button" class="feedback">False alarm</button>
+            <button id="live" type="button">Return to live</button>
+          </div>
+          <span class="muted review-note">Feedback is saved locally for review; it does not change the detector.
+            Monitoring continues in the background.</span>
         </div>
 
         <section class="panel">
-          <h3>Smoothed T-BD-S3 model score <span id="score-range" class="muted"></span></h3>
+          <h3>Detector output <span class="muted">(smoothed T-BD-S3 score, not a probability)</span>
+            <span id="score-range" class="muted"></span></h3>
           <canvas id="score-chart" class="score-chart"></canvas>
           <p class="legend muted">
             <span class="key key-score"></span>model score (not a probability)
-            <span class="key key-threshold"></span>detection threshold
+            <span class="key key-threshold"></span>alarm level (threshold)
             <span class="key key-detection"></span>detected interval
             <span class="key key-notified"></span>alarm notified
             <span id="review-hint" hidden>&middot; click the chart to move the EEG window</span>
@@ -147,7 +168,16 @@
         </section>
 
         <section class="panel">
-          <h3>EEG <span id="eeg-range" class="muted"></span> <span class="muted">· 100 µV per channel</span></h3>
+          <h3>EEG, all 18 channels <span id="eeg-range" class="muted"></span> <span class="muted">· 100 µV per channel</span>
+            <label class="eeg-window muted">Window
+              <select id="eeg-window">
+                <option value="10">10 s</option>
+                <option value="20" selected>20 s</option>
+                <option value="60">60 s</option>
+              </select>
+            </label>
+            <span id="eeg-highlight-key" class="muted" hidden>· <span class="driving">red labels</span> = channels driving this alarm</span>
+          </h3>
           <canvas id="eeg-chart" class="eeg-chart"></canvas>
           <p id="eeg-missing" class="muted" hidden>EEG is not available locally for this patient; scores only.</p>
         </section>
@@ -157,8 +187,8 @@
           <table class="history">
             <thead>
               <tr>
-                <th>#</th><th>State</th><th>Detected interval (rec)</th><th>Notified (rec)</th>
-                <th>Notified (clock)</th><th>Setting</th><th>Acknowledged (clock)</th>
+                <th>#</th><th>Episode</th><th>State</th><th>Detected interval (rec)</th><th>Notified (rec)</th>
+                <th>Delay</th><th>Notified (clock)</th><th>Setting</th><th>Feedback</th><th>Acknowledged (clock)</th>
               </tr>
             </thead>
             <tbody id="history"></tbody>
