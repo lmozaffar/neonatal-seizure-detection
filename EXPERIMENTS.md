@@ -369,7 +369,7 @@ The T-BD pre-specified rule was met. See [section 3](#3-improvement-tracker) and
 
 ### Conventions for E18–E23 and the light-smoothing experiment
 
-- **Commits.** Each frozen experiment's criteria were committed before its first run, on the research branch `model-selection-experiments`; the commit is named in its section.
+- **Commits.** Each frozen experiment's criteria were committed before its first run; the commit is named in its section. Commit hashes in this document refer to the local research archive (`model-selection-experiments`), which is not pushed.
 - **Frozen vs post hoc.** "Frozen" means the criteria sit in the script's `FROZEN` block (and a `frozen_*.json` with its SHA-256) committed before the first run. Anything marked **post hoc** was added after seeing results and cannot meet or fail a criterion.
 - **Matched FA/h** is the E14 method: each fold's selected configuration with every fold's threshold moved the same number of grid steps, sensitivity interpolated in log FA/h inside every bootstrap resample, read at the lower of the two realised rates ("lowest realised") unless another point is named. It matches on held-out FA/h, so it is descriptive of the operating curve, not a selection.
 - **Exclusions** remove patients from evaluation only; selections are not re-run.
@@ -620,7 +620,7 @@ Tags describe the role of a file. **They are not deletion approvals.** A file fr
 | E6 | `modeling/ensemble.py` (SHARED) | `tests/test_ensemble.py` | `results/events/ensemble/` (HISTORICAL) | `modeling/events.py`, `modeling/error_analysis.py` |
 | E7 | `modeling/protocols.py`, `modeling/phase1_froc.py`, `modeling/phase1_summary.py`, `modeling/phase1_patients.py`, `modeling/phase1_short_seizures.py` (SHARED); latency analysis removed (superseded by E23 and E24 timing) | `tests/test_protocols.py`, `tests/test_phase1.py` | `results/phase1/` (SHARED) | `modeling/events.py` |
 | E8 | `modeling/dual_threshold.py` (SHARED) | `tests/test_dual_threshold.py` | `results/dual_threshold/` (HISTORICAL) | `modeling/events.py`, `modeling/protocols.py` |
-| E9 | `modeling/phase2_features.py`, `modeling/phase2_evaluate.py` (CORE); `helsinki/spike_features.py` (CORE); `modeling/phase2_window_summary.py` (HISTORICAL) | `tests/test_phase2.py` | `results/phase2/`, `results/phase2/predictions/predictions_C1_phase2.parquet`, `results/phase2/predictions/channel_scores_C1.npy`, `results/phase2/froc/selected.csv` (CORE); `results/phase2/cv_auroc.csv` (SUPERSEDED); `results/phase2/partial_A1_S_C0/` (SUPERSEDED) | `modeling/events.py`, `modeling/protocols.py`, `modeling/models.py`, `modeling/dual_threshold.py` |
+| E9 | `modeling/phase2_features.py`, `modeling/phase2_evaluate.py` (CORE); `helsinki/spike_features.py` (CORE); `modeling/phase2_window_summary.py` (HISTORICAL) | `tests/test_phase2.py` | `results/phase2/`, `results/phase2/predictions/predictions_C1_phase2.parquet`, `results/phase2/predictions/channel_scores_C1.npy`, `results/phase2/froc/selected.csv` (CORE); `results/phase2/cv_auroc.csv` (SUPERSEDED) | `modeling/events.py`, `modeling/protocols.py`, `modeling/models.py`, `modeling/dual_threshold.py` |
 | E10 | `modeling/hp_pilot.py` (HISTORICAL) | `tests/test_hp_pilot.py` | `results/hp_pilot/` (HISTORICAL) | `modeling/phase2_features.py`, `modeling/phase2_evaluate.py`, `modeling/models.py` |
 | E11 | `modeling/short_fusion.py` (SHARED) | `tests/test_short_fusion.py` | `results/short_fusion/` (HISTORICAL) | `modeling/ensemble.py`, `modeling/phase2_evaluate.py` |
 | E12 | `modeling/short_postprocess.py`, `modeling/short_postprocess_rules.py` (SHARED) | `tests/test_short_postprocess.py` | `results/short_postprocess/` (HISTORICAL) | `modeling/short_fusion.py`, `modeling/phase2_evaluate.py` |
@@ -728,7 +728,7 @@ Threshold sources: **unchanged** = each model's majority-selected Phase 1/2 conf
 | E12 baseline | R0-clean differs slightly from committed C1 |
 | `results/phase2/cv_auroc.csv` | Holds C1 only; `results/phase2/cv_auroc_all_arms.csv` is the complete table |
 | T-BD figures | The +15.2 and +25.5 operating-point differences and +14.8 and +25.2 matched-FA differences are both correct but answer different questions; the pre-specified rule uses matched FA |
-| Documentation | `METHODOLOGY.md` stops at section 23 and has no temporal-experiment section; `modeling/README.md` does not cover E10–E15; the `helsinki/paths.py` docstring names an old data location |
+| Documentation | `modeling/README.md` explains the window-level models (E2) and lists the run commands of the later experiments; their results are in this file and `FINAL_EVALUATION.md` |
 | AUROC and AUPRC | No CIs exist for any model; E6, E10, E11 and E12 did not compute them |
 | E15 status | Documented on 2026-11-29 from the saved outputs of the 2026-11-08 run (section 7); not rerun. E15 covers C1 and A0 only |
 | Tests | `tests/test_phase2.py` has 3 failures caused by low free disk (it refuses to restore an EEG file); unrelated to the later experiments |
