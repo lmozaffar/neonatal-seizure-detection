@@ -9,7 +9,7 @@
 <body>
   <div class="disclaimer">
     Research prototype, not a clinically validated medical device.
-    Simulated live monitoring: replay of saved held-out T-BD model scores; no live model inference.
+    Simulated live monitoring: replay of saved held-out T-BD model scores (T-BD-S3 postprocessing); no live model inference.
   </div>
 
   <div class="app">
@@ -114,7 +114,7 @@
         </div>
 
         <section class="panel">
-          <h3>Smoothed T-BD model score <span id="score-range" class="muted"></span></h3>
+          <h3>Smoothed T-BD-S3 model score <span id="score-range" class="muted"></span></h3>
           <canvas id="score-chart" class="score-chart"></canvas>
           <p class="legend muted">
             <span class="key key-score"></span>model score (not a probability)
@@ -148,7 +148,8 @@
 
       <footer class="station-footer">
         <span>
-          T-BD detector, 1 FA/h operating point of each patient's held-out fold. Scores are model scores, not
+          T-BD-S3 detector (T-BD scores, 3-window smoothing), majority-reference 1 FA/h operating point of each
+          patient's held-out fold. Scores are model scores, not
           probabilities, and become available 1.75 s after their window ends.
           <strong>Clock</strong> = wall-clock time; <strong>rec</strong> = time since the start of the recording.
         </span>

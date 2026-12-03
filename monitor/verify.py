@@ -1,4 +1,4 @@
-"""Check that the live replay reproduces the saved T-BD alarms (majority reference, 1 FA/h).
+"""Check that the live replay reproduces the saved T-BD-S3 alarms (majority reference, 1 FA/h).
 
     .venv/bin/python -m monitor.verify              # demo patients
     .venv/bin/python -m monitor.verify 16 64
@@ -16,7 +16,7 @@ import pandas as pd
 from modeling.common import RESULTS_DIR
 from monitor.bed import DEMO_PATIENTS, LOOKAHEAD_S, load_beds
 
-SAVED_ALARMS = RESULTS_DIR / "final_evaluation" / "data" / "alarms__T-BD__majority__1.parquet"
+SAVED_ALARMS = RESULTS_DIR / "tbd_s3_profile" / "alarms_T-BD-S3_majority_1.parquet"
 
 
 def main() -> None:
