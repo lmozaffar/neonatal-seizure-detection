@@ -23,14 +23,19 @@
         <svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>
         Alarm history
       </button>
+      <button type="button" class="nav-item" data-page="settings">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        Alarm settings
+      </button>
     </nav>
 
     <div class="main">
       <header class="station-header">
         <h1 id="page-title">Overview</h1>
         <span id="live-indicator" class="live-indicator">
-          <span class="live-dot"></span><span id="live-label">LIVE</span>
+          <span class="live-dot"></span><span id="live-label">SIMULATED LIVE – replay of recorded EEG</span>
         </span>
+        <label class="unit-setting">Unit alarm setting <select id="unit-preset"></select></label>
         <span class="wall-clock">Clock <strong id="wall-clock">--:--:--</strong></span>
         <span id="sound-status" class="sound-status"></span>
         <button id="mute" type="button">Mute</button>
@@ -91,12 +96,28 @@
             <thead>
               <tr>
                 <th>Patient</th><th>#</th><th>State</th><th>Detected interval (rec)</th><th>Notified (rec)</th>
-                <th>Notified (clock)</th><th>Acknowledged (clock)</th>
+                <th>Notified (clock)</th><th>Setting</th><th>Acknowledged (clock)</th>
               </tr>
             </thead>
             <tbody id="all-alarms"></tbody>
           </table>
           <p id="all-alarms-empty" class="muted">No alarms so far.</p>
+        </section>
+      </main>
+
+      <main id="settings" class="page" hidden>
+        <p class="settings-intro">
+          Each setting is a saved operating point of the same T-BD-S3 detector: the smoothing, minimum duration and
+          merge gap are fixed and only the detection threshold changes. Choose the unit default here or in the
+          header; each patient card can override it. Figures are retrospective estimates against the 2-of-3 expert
+          reference (cross-fitted, post hoc), pooled over 79 babies. Per-shift figures are for the
+          <span id="settings-babies">0</span> babies shown.
+        </p>
+        <div id="presets" class="presets"></div>
+        <section class="panel">
+          <h3>Settings changes</h3>
+          <ol id="settings-log" class="activity-list"></ol>
+          <p id="settings-log-empty" class="muted">No changes since monitoring started (unit default: Balanced).</p>
         </section>
       </main>
 
@@ -137,7 +158,7 @@
             <thead>
               <tr>
                 <th>#</th><th>State</th><th>Detected interval (rec)</th><th>Notified (rec)</th>
-                <th>Notified (clock)</th><th>Acknowledged (clock)</th>
+                <th>Notified (clock)</th><th>Setting</th><th>Acknowledged (clock)</th>
               </tr>
             </thead>
             <tbody id="history"></tbody>
@@ -148,10 +169,11 @@
 
       <footer class="station-footer">
         <span>
-          T-BD-S3 detector (T-BD scores, 3-window smoothing), majority-reference 1 FA/h operating point of each
-          patient's held-out fold. Scores are model scores, not
+          T-BD-S3 detector (T-BD scores, 3-window smoothing); each patient uses the threshold of its alarm setting
+          selected on the other folds (majority reference). Scores are model scores, not
           probabilities, and become available 1.75 s after their window ends.
           <strong>Clock</strong> = wall-clock time; <strong>rec</strong> = time since the start of the recording.
+          <strong>Retrospective estimates; prototype, not a validated medical device.</strong>
         </span>
         <span id="demo-speed" class="demo-speed" hidden></span>
       </footer>

@@ -6,6 +6,9 @@ const EEG_WINDOW_S = 20;
 const REVIEW_EEG_BEFORE_S = 5;
 const EEG_UV_PER_ROW = 100;
 const RECENT_ALARMS = 20;
+const LIVE_LABEL = "SIMULATED LIVE – replay of recorded EEG";
+const NOT_COMPUTED = "not yet computed";
+const PAGE_TITLES = {overview: "Overview", alarms: "Alarm history", settings: "Alarm settings"};
 const ALARM_STATE_LABELS = {
   "ongoing": "Ongoing · unacknowledged",
   "ongoing-acknowledged": "Ongoing · acknowledged",
@@ -17,7 +20,7 @@ const ALARM_STATE_LABELS = {
 const audio = new AudioContext();
 
 let station = null;       // latest /api/state
-let page = "overview";    // sidebar page: "overview" or "alarms"
+let page = "overview";    // sidebar page: "overview", "alarms" or "settings"
 let openPatient = null;   // subject id shown in the patient view, null on a sidebar page
 let review = null;        // {alarmId, eegFrom} while reviewing a past alarm, null while live
 let muted = false;
@@ -26,6 +29,41 @@ const $ = (id) => document.getElementById(id);
 const needsAck = (alarm) => alarm.acknowledged_at === null;
 const color = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const allAlarms = () => station.beds.flatMap((bed) => bed.alarms.map((alarm) => ({bed, alarm})));
+const presetOf = (key) => station.presets.find((preset) => preset.key === key);
+const presetLabel = (key) => presetOf(key)?.label ?? key;
+
+// Retrospective figures of a preset; a figure missing from operating_points.csv is shown as not yet computed.
+const known = (value) => value !== null && value !== undefined;
+const percent = (value) => (known(value) ? `${Math.round(100 * value)}%` : NOT_COMPUTED);
+const faRate = (preset) => (known(preset.fa_per_h) ? `${preset.fa_per_h.toFixed(2)} FA/h` : `FA/h ${NOT_COMPUTED}`);
+function perDay(preset) {
+  return known(preset.fa_per_h) ? `about ${(preset.fa_per_h * 24).toFixed(1)}` : NOT_COMPUTED;
+}
+function perShift(preset, nBabies) {
+  return known(preset.fa_per_h) ? `about ${Math.round(preset.fa_per_h * station.shift_h * nBabies)}` : NOT_COMPUTED;
+}
+
+// Asks before a change to Fewer alarms; returns false if the user cancels.
+function confirmPreset(key) {
+  return key !== "fewer" || window.confirm(
+    "Fewer alarms will miss more seizures.\n\n"
+    + `Retrospectively it caught ${percent(presetOf("fewer").sensitivity)} of seizures, `
+    + `against ${percent(presetOf("balanced").sensitivity)} for Balanced. Switch anyway?`);
+}
+
+async function changePreset(subjectId, key, select) {
+  select.blur();   // lets the next poll redraw the cards
+  if (!confirmPreset(key)) {
+    select.value = select.dataset.current;
+    return;
+  }
+  try {
+    await api("/api/settings", {subject_id: subjectId, preset: key});
+  } catch (error) {
+    console.error(error);
+    select.value = select.dataset.current;
+  }
+}
 
 function formatRec(seconds) {
   const total = Math.max(0, Math.floor(seconds));
@@ -80,6 +118,7 @@ async function poll() {
     renderAlarmBar();
     renderDashboard();
     renderAlarmHistory();
+    renderSettings();
     if (openPatient !== null) {
       await refreshPatient();
     }
@@ -131,7 +170,15 @@ function renderHeader() {
   }
   const live = station.beds.some((bed) => bed.status === "monitoring");
   $("live-indicator").classList.toggle("ended", !live);
-  $("live-label").textContent = live ? "LIVE" : "MONITORING ENDED";
+  $("live-label").textContent = live ? LIVE_LABEL : "MONITORING ENDED";
+  const unit = $("unit-preset");
+  if (unit.options.length === 0) {
+    unit.replaceChildren(...station.presets.map((preset) => new Option(preset.label, preset.key)));
+  }
+  if (document.activeElement !== unit) {
+    unit.value = station.unit_default;
+    unit.dataset.current = station.unit_default;
+  }
   $("demo-speed").hidden = station.speed === 1;
   $("demo-speed").textContent = `Demo replay at ${station.speed}× speed`;
 }
@@ -168,7 +215,10 @@ function renderDashboard() {
   $("count-alarms").textContent = alarms.length;
   $("metric-ongoing").classList.toggle("alert", ongoing > 0);
   $("metric-unacknowledged").classList.toggle("alert", unacknowledged > 0);
-  $("cards").replaceChildren(...station.beds.map(renderCard));
+  // A card's dropdown would close under the user if its card were rebuilt while it is open.
+  if (!$("cards").contains(document.activeElement)) {
+    $("cards").replaceChildren(...station.beds.map(renderCard));
+  }
   renderDetections();
   renderActivity(alarms);
   requestAnimationFrame(() => drawTimeline($("timeline")));
@@ -198,7 +248,19 @@ function renderCard(bed) {
       <div><dt>Threshold</dt><dd>${bed.threshold.toFixed(2)}</dd></div>
       <div><dt>Alarms</dt><dd>${bed.alarms.length}</dd></div>
       <div><dt>Last alarm</dt><dd>${lastAlarm ? formatClock(lastAlarm.notified_at) : "–"}</dd></div>
-    </dl>`;
+    </dl>
+    <div class="card-preset">
+      <label>Alarm setting <select class="preset-select"></select></label>
+      <p class="preset-line">${presetLabel(bed.preset)} · ${faRate(presetOf(bed.preset))}</p>
+    </div>`;
+  const select = card.querySelector(".preset-select");
+  select.append(new Option(`Use unit default (${presetLabel(station.unit_default)})`, ""),
+                ...station.presets.map((preset) => new Option(preset.label, preset.key)));
+  select.value = bed.override ?? "";
+  select.dataset.current = select.value;
+  select.onclick = (event) => event.stopPropagation();
+  select.onchange = () => changePreset(bed.subject_id, select.value || null, select);
+  card.querySelector(".card-preset").onclick = (event) => event.stopPropagation();
   card.onclick = () => showLive(bed.subject_id);
 
   // Canvases must be in the document before they can be measured.
@@ -245,6 +307,45 @@ function renderActivity(alarms) {
   }));
 }
 
+// Alarm settings
+
+function renderSettings() {
+  const nBabies = station.beds.length;
+  $("settings-babies").textContent = nBabies;
+  $("presets").replaceChildren(...station.presets.map((preset) => {
+    const users = station.beds.filter((bed) => bed.preset === preset.key).length;
+    const ci = known(preset.sensitivity_ci_low) && known(preset.sensitivity_ci_high)
+      ? `${percent(preset.sensitivity_ci_low)}–${percent(preset.sensitivity_ci_high)}` : NOT_COMPUTED;
+    const card = document.createElement("article");
+    card.className = "preset-card";
+    card.classList.toggle("unit-default", preset.key === station.unit_default);
+    card.innerHTML = `
+      <header>
+        <h2>${preset.label}</h2>
+        ${preset.key === station.unit_default ? '<span class="badge">Unit default</span>' : ""}
+      </header>
+      <p class="preset-rate">${faRate(preset)} <span class="muted">(target ${preset.fa_target} FA/h)</span></p>
+      <p>${perDay(preset)} false alarms per baby per day, on average</p>
+      <p>catches ${percent(preset.sensitivity)} of seizures (retrospective estimate)</p>
+      <p>${perShift(preset, nBabies)} false alarms per ${station.shift_h}-hour shift across the
+        ${nBabies} babies shown</p>
+      <p class="muted details">Sensitivity 95% CI ${ci}${known(preset.n_detected) && known(preset.n_events)
+        ? ` · ${preset.n_detected} of ${preset.n_events} seizures detected` : ""}
+        · 2-of-3 expert reference · actual cross-fitted rate pooled over 79 babies; individual babies vary widely</p>
+      ${preset.key === "fewer" ? '<p class="preset-warning">Will miss more seizures.</p>' : ""}
+      <p class="muted">In use for ${users} of ${nBabies} babies</p>`;
+    return card;
+  }));
+  $("settings-log-empty").hidden = station.settings_log.length > 0;
+  $("settings-log").replaceChildren(...[...station.settings_log].reverse().map((entry) => {
+    const item = document.createElement("li");
+    item.innerHTML = `<span class="times">Clock ${formatClock(entry.at)} · rec ${formatRec(entry.replay_s)}</span>
+      <span></span>`;
+    item.lastElementChild.textContent = entry.change;
+    return item;
+  }));
+}
+
 // Patient view
 
 function showLive(subjectId) {
@@ -274,8 +375,9 @@ function showPage(name) {
 function showView() {
   $("dashboard").hidden = openPatient !== null || page !== "overview";
   $("alarms").hidden = openPatient !== null || page !== "alarms";
+  $("settings").hidden = openPatient !== null || page !== "settings";
   $("patient").hidden = openPatient === null;
-  $("page-title").textContent = page === "overview" ? "Overview" : "Alarm history";
+  $("page-title").textContent = PAGE_TITLES[page];
   for (const item of document.querySelectorAll(".nav-item")) {
     item.classList.toggle("active", item.dataset.page === page);
   }
@@ -298,7 +400,7 @@ function renderPatient(patient, eegFrom) {
   const alarm = review && patient.alarms[review.alarmId];
   $("patient-title").textContent = `Patient ${patient.subject_id}`;
   $("patient-info").textContent = `${statusText(patient)} · held-out fold ${patient.fold} · `
-    + `${patient.postprocessing} · threshold ${patient.threshold.toFixed(3)}`;
+    + `${patient.postprocessing} · ${presetLabel(patient.preset)} · threshold ${patient.threshold.toFixed(3)}`;
   if (alarm) {
     $("review-text").textContent = `Reviewing alarm ${alarm.id + 1}: detected rec ${formatRec(alarm.start_s)}`
       + `–${formatRec(alarm.end_s)}, notified at clock ${formatClock(alarm.notified_at)}.`;
@@ -352,6 +454,7 @@ function historyRow(subjectId, alarm, withPatient) {
     <td>${formatRec(alarm.start_s)} – ${formatRec(alarm.end_s)}</td>
     <td>${formatRec(alarm.notified_s)}</td>
     <td>${formatClock(alarm.notified_at)}</td>
+    <td>${presetLabel(alarm.preset)}</td>
     <td class="ack-slot">${needsAck(alarm) ? "" : formatClock(alarm.acknowledged_at)}</td>`;
   if (needsAck(alarm)) {
     row.querySelector(".ack-slot").append(acknowledgeButton(subjectId, alarm.id));
@@ -521,6 +624,7 @@ for (const item of document.querySelectorAll(".nav-item")) {
   item.onclick = () => showPage(item.dataset.page);
 }
 $("back").onclick = () => showPage(page);
+$("unit-preset").onchange = () => changePreset(null, $("unit-preset").value, $("unit-preset"));
 $("live").onclick = () => showLive(openPatient);
 $("mute").onclick = () => {
   muted = !muted;

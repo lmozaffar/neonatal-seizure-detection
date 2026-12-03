@@ -632,3 +632,98 @@ canvas {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Alarm settings */
+
+.unit-setting,
+.card-preset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.unit-setting select,
+.preset-select {
+  font: inherit;
+  color: var(--text);
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.card-preset {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  cursor: default;
+}
+
+.preset-line {
+  margin: 4px 0 0;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-intro {
+  max-width: 900px;
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.preset-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+
+.preset-card.unit-default {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px var(--teal);
+}
+
+.preset-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preset-card p {
+  margin: 6px 0;
+}
+
+.preset-card .details {
+  font-size: 12px;
+}
+
+.preset-rate {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-bg);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.preset-warning {
+  color: var(--alarm);
+  font-weight: 600;
+}
