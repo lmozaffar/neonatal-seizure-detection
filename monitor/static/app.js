@@ -98,12 +98,6 @@ const bedLabel = (bed) => `Bed ${bed.bed_number}`;
 const bedOf = (subjectId) => station.beds.find((bed) => bed.subject_id === subjectId);
 const delayS = (alarm) => alarm.notified_s - alarm.start_s;
 const formatDelay = (seconds) => `${Math.round(seconds)} s`;
-const median = (values) => {
-  if (!values.length) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-};
 const waitedS = (alarm) => Date.now() / 1000 - alarm.notified_at;
 const escalated = (alarm) => needsAck(alarm) && waitedS(alarm) >= ESCALATE_AFTER_S;
 const FEEDBACK_LABELS = {true_seizure: "True seizure", false_alarm: "False alarm"};
@@ -306,14 +300,16 @@ function renderDashboard() {
   const ongoing = alarms.filter(({alarm}) => alarm.ongoing).length;
   const unacknowledged = alarms.filter(({alarm}) => needsAck(alarm)).length;
   const noSignal = station.beds.filter((bed) => bedStatus(bed).key === "no-signal").length;
-  const delay = median(alarms.map(({alarm}) => delayS(alarm)));
+  const waiting = alarms.filter(({alarm}) => needsAck(alarm)).map(({alarm}) => waitedS(alarm));
+  const longest = waiting.length ? Math.max(...waiting) : null;
   $("count-monitoring").textContent =
     `${station.beds.filter((bed) => bed.status === "monitoring").length} / ${station.beds.length}`;
   $("count-ongoing").textContent = ongoing;
   $("count-unacknowledged").textContent = unacknowledged;
   $("count-last-hour").textContent = alarms.filter(({alarm}) => alarm.notified_s > station.replay_s - 3600).length;
   $("count-no-signal").textContent = noSignal;
-  $("median-delay").textContent = delay === null ? "–" : formatDelay(delay);
+  $("longest-unacknowledged").textContent = longest === null ? "–" : formatRec(longest);
+  $("metric-longest").classList.toggle("alert", longest !== null && longest >= ESCALATE_AFTER_S);
   $("metric-ongoing").classList.toggle("alert", ongoing > 0);
   $("metric-unacknowledged").classList.toggle("alert", unacknowledged > 0);
   $("metric-signal").classList.toggle("warn", noSignal > 0);
