@@ -1,8 +1,7 @@
 """Locations of the Helsinki dataset files.
 
-The data lives outside the repo, in Desktop/Helsinki/data (a sibling of
-main/). Set HELSINKI_DATA_ROOT to point somewhere else, e.g. a copy
-outside iCloud. Nothing here writes to the data directory.
+The data lives outside the repo, in a data/ folder next to the repository
+folder. Set HELSINKI_DATA_ROOT to point somewhere else. Nothing here writes to the data directory.
 """
 
 from __future__ import annotations
