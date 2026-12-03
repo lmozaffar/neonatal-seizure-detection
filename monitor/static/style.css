@@ -439,7 +439,7 @@ canvas {
 }
 
 .card-score {
-  height: 32px;
+  height: 46px;
   margin-top: 4px;
   border-radius: 4px;
   background: var(--score-bg);
