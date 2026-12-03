@@ -129,8 +129,13 @@ function bedStatus(bed) {
   return {key: "ok", text: "No seizure detected"};
 }
 
-// Lower sorts first: alarms needing attention, then signal problems, then the rest; bed number breaks ties.
+// Lower sorts first: beds still monitoring before ended recordings; within each group, alarms needing
+// attention, then signal problems, then the rest; bed number breaks ties.
 function cardPriority(bed) {
+  return (bed.status === "ended" ? 10 : 0) + alarmPriority(bed);
+}
+
+function alarmPriority(bed) {
   const state = cardAlarmState(bed);
   const status = bedStatus(bed).key;
   if (state === "ongoing") return 0;
@@ -697,19 +702,21 @@ function drawEeg(canvas, eeg, labels, fromS, toS, withLabels, highlight = new Se
 
 function drawScores(canvas, scores, alarms, threshold, fromS, toS, withLabels) {
   const {context, width, height: canvasHeight} = prepareCanvas(canvas);
+  // Cards keep their two labels in a strip above the plot so the trace never runs through them.
+  const plotTop = withLabels ? 0 : 13;
   const height = withLabels ? canvasHeight - 16 : canvasHeight;
   const visible = scores.filter(([t]) => t >= fromS && t <= toS);
   const values = visible.map(([, score]) => score).filter((score) => score !== null);
   const top = Math.max(threshold * 2, ...values) + 0.5;
   const bottom = Math.min(-1, ...values);
   const xOf = (t) => ((t - fromS) / (toS - fromS)) * width;
-  const yOf = (score) => height - ((score - bottom) / (top - bottom)) * height;
+  const yOf = (score) => height - ((score - bottom) / (top - bottom)) * (height - plotTop);
 
   for (const alarm of alarms) {
     context.fillStyle = color("--alarm-bg");
-    context.fillRect(xOf(alarm.start_s), 0, xOf(alarm.end_s) - xOf(alarm.start_s), height);
+    context.fillRect(xOf(alarm.start_s), plotTop, xOf(alarm.end_s) - xOf(alarm.start_s), height - plotTop);
     context.fillStyle = color("--alarm");
-    context.fillRect(xOf(alarm.notified_s) - 1, 0, 2, height);
+    context.fillRect(xOf(alarm.notified_s) - 1, plotTop, 2, height - plotTop);
   }
 
   context.strokeStyle = color("--threshold");
@@ -721,11 +728,22 @@ function drawScores(canvas, scores, alarms, threshold, fromS, toS, withLabels) {
   context.setLineDash([]);
   context.fillStyle = color("--threshold");
   context.textAlign = "right";
-  context.fillText(withLabels ? `alarm level ${threshold.toFixed(2)}` : "alarm level", width - 4, yOf(threshold) - 3);
-  context.textAlign = "left";
   if (withLabels) {
+    context.fillText(`alarm level ${threshold.toFixed(2)}`, width - 4, yOf(threshold) - 3);
+    context.textAlign = "left";
     drawTimeAxis(context, fromS, toS, xOf, canvasHeight - 3);
   } else {
+    // Label strip: "- - alarm level" on the right, the time span on the left.
+    context.fillText("alarm level", width - 4, 10);
+    const keyRight = width - 8 - context.measureText("alarm level").width;
+    context.strokeStyle = color("--threshold");
+    context.setLineDash([4, 3]);
+    context.beginPath();
+    context.moveTo(keyRight - 16, 6.5);
+    context.lineTo(keyRight, 6.5);
+    context.stroke();
+    context.setLineDash([]);
+    context.textAlign = "left";
     context.fillStyle = color("--muted");
     context.fillText(`last ${Math.round((toS - fromS) / 60)} min`, 2, 10);
   }
