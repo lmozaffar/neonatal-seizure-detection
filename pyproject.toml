@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest"]
+modeling = ["lightgbm==4.6.0"]
 
 [tool.setuptools]
 packages = ["helsinki"]
