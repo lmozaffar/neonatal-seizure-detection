@@ -1,0 +1,18 @@
+{
+ "input_sha256": {
+  "/Users/leila/Developer/Helsinki/data/annotations/annotations_2017_A_fixed.csv": "5e4ad607041b5facd8aadfa5cc504e81d9d535239d1f563ce858846e7df2b6f0",
+  "/Users/leila/Developer/Helsinki/data/annotations/annotations_2017_B.csv": "444a0ad579fcaa69d1caa520a72510da9fcd31ff734d5cefbf6fb04e95977c44",
+  "/Users/leila/Developer/Helsinki/data/annotations/annotations_2017_C.csv": "f8e1075bb07aca99bc37aaa28dc0a8feffb66681384d1ccaa4a60c6934de87e1",
+  "/Users/leila/Developer/Helsinki/main/results/phase1/froc/operating_points.csv": "e254470ba1c8130fcbe047ac0cb57ec7e46dc174ebd97e6db89eb336c54eb755",
+  "/Users/leila/Developer/Helsinki/main/results/phase1/froc/protocol_counts.csv": "d2795f09364d77e5c6cb0bd5294a628039fd794aa1e3d0ef42e26cf9e255174f",
+  "/Users/leila/Developer/Helsinki/main/results/phase1/froc/selected.csv": "38994aa2e28a35ffd8abfd3a4b958672f302f441cfe69817618fa2d04fb6d970",
+  "/Users/leila/Developer/Helsinki/main/results/phase2/comparison.csv": "76d58d1674d7bf637991445fe492aff38dea29beaf7b79eba0ee3d3c475bf05e",
+  "/Users/leila/Developer/Helsinki/main/results/phase2/froc/operating_points.csv": "fac4c4a3fc7a64c14e71ea49679ab38d6c851dcf0d2598c64a1f8e19cc91d08b",
+  "/Users/leila/Developer/Helsinki/main/results/phase2/froc/selected.csv": "40c23a3fa128dbfee9066f997503a39bc7b76478ca6cd84401a53b0413d59884",
+  "/Users/leila/Developer/Helsinki/main/results/phase2/predictions/predictions_C1_phase2.parquet": "53abf59729353a2987a81e282f0fb9d5e403d3f099b5ad3985f95b7657b5e9d1",
+  "/Users/leila/Developer/Helsinki/main/results/predictions_SVC_set2.parquet": "4a077a3ee3c7014449c5f3ccf75a0058a9404cbb72a963bd7a721e6fb1f44371"
+ },
+ "n_checked": 477,
+ "n_failed": 0,
+ "passed": true
+}

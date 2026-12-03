@@ -1,0 +1,49 @@
+model,protocol,fa_target,check,expected,value,passed
+T-BD,majority,0.5,sweep step 0 n_detected,225,225,True
+T-BD,majority,0.5,sweep step 0 n_false_alarms,56,56,True
+T-BD,majority,0.5,sweep step 0 n_timely,163,163,True
+T-BD,majority,0.5,saved n_detected,225,225,True
+T-BD,majority,0.5,saved n_false_alarms,56,56,True
+T-BD,majority,0.5,saved n_timely,163,163,True
+T-BD-S1,majority,0.5,sweep step 0 n_detected,178,178,True
+T-BD-S1,majority,0.5,sweep step 0 n_false_alarms,41,41,True
+T-BD-S1,majority,0.5,sweep step 0 n_timely,159,159,True
+T-BD-S3,majority,0.5,sweep step 0 n_detected,202,202,True
+T-BD-S3,majority,0.5,sweep step 0 n_false_alarms,42,42,True
+T-BD-S3,majority,0.5,sweep step 0 n_timely,164,164,True
+T-B,majority,0.5,sweep step 0 n_detected,263,263,True
+T-B,majority,0.5,sweep step 0 n_false_alarms,48,48,True
+T-B,majority,0.5,sweep step 0 n_timely,182,182,True
+T-B,majority,0.5,saved n_detected,263,263,True
+T-B,majority,0.5,saved n_false_alarms,48,48,True
+T-B,majority,0.5,saved n_timely,182,182,True
+T-B-S1,majority,0.5,sweep step 0 n_detected,210,210,True
+T-B-S1,majority,0.5,sweep step 0 n_false_alarms,68,68,True
+T-B-S1,majority,0.5,sweep step 0 n_timely,185,185,True
+T-B-S3,majority,0.5,sweep step 0 n_detected,213,213,True
+T-B-S3,majority,0.5,sweep step 0 n_false_alarms,59,59,True
+T-B-S3,majority,0.5,sweep step 0 n_timely,192,192,True
+T-BD,majority,1.0,sweep step 0 n_detected,308,308,True
+T-BD,majority,1.0,sweep step 0 n_false_alarms,108,108,True
+T-BD,majority,1.0,sweep step 0 n_timely,208,208,True
+T-BD,majority,1.0,saved n_detected,308,308,True
+T-BD,majority,1.0,saved n_false_alarms,108,108,True
+T-BD,majority,1.0,saved n_timely,208,208,True
+T-BD-S1,majority,1.0,sweep step 0 n_detected,290,290,True
+T-BD-S1,majority,1.0,sweep step 0 n_false_alarms,108,108,True
+T-BD-S1,majority,1.0,sweep step 0 n_timely,238,238,True
+T-BD-S3,majority,1.0,sweep step 0 n_detected,304,304,True
+T-BD-S3,majority,1.0,sweep step 0 n_false_alarms,87,87,True
+T-BD-S3,majority,1.0,sweep step 0 n_timely,227,227,True
+T-B,majority,1.0,sweep step 0 n_detected,320,320,True
+T-B,majority,1.0,sweep step 0 n_false_alarms,111,111,True
+T-B,majority,1.0,sweep step 0 n_timely,219,219,True
+T-B,majority,1.0,saved n_detected,320,320,True
+T-B,majority,1.0,saved n_false_alarms,111,111,True
+T-B,majority,1.0,saved n_timely,219,219,True
+T-B-S1,majority,1.0,sweep step 0 n_detected,284,284,True
+T-B-S1,majority,1.0,sweep step 0 n_false_alarms,106,106,True
+T-B-S1,majority,1.0,sweep step 0 n_timely,238,238,True
+T-B-S3,majority,1.0,sweep step 0 n_detected,315,315,True
+T-B-S3,majority,1.0,sweep step 0 n_false_alarms,97,97,True
+T-B-S3,majority,1.0,sweep step 0 n_timely,228,228,True

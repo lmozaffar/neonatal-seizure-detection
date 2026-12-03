@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "comparison": "T-B minus T-BD",
+    "primary": {
+      "protocol": "majority",
+      "fa_target": 1.0,
+      "fa_point": "lowest_realised",
+      "min_d_sensitivity": 0.02,
+      "d_sensitivity_ci_low_above": 0.0,
+      "min_d_sensitivity_short_ci_low": -0.02,
+      "max_realised_fa_per_h": 1.1
+    },
+    "robustness": {
+      "exclusions_point_estimate_above": 0.0,
+      "exclusions": [
+        "without 16",
+        "without 41",
+        "without 16 and 41"
+      ],
+      "min_folds_ahead": 3,
+      "max_top_patient_share": 0.4
+    },
+    "deferred": {
+      "seed_sign_agreement": "4 of 5 seeds",
+      "nested_keeps_sign": true
+    },
+    "n_boot": 2000,
+    "seed": 0,
+    "match_steps": [
+      -40,
+      40
+    ]
+  },
+  "sha256": "027772e1280804780acff81da35e8565c0574be686113fc0959a062e7129b9ef"
+}

@@ -1,0 +1,7 @@
+{
+ "same_windows_labels_eligibility": true,
+ "max_abs_score_diff": 5.4098898694121544e-09,
+ "tolerance": 1e-06,
+ "passed": true,
+ "seconds": 41.06444304098841
+}

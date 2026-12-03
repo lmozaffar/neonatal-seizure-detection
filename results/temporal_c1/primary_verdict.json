@@ -1,0 +1,22 @@
+{
+ "criteria": {
+  "overall_ci_low_at_least_min": true,
+  "realised_fa_per_h_within_limit": true,
+  "short_gain_at_least_min": true,
+  "short_gain_ci_low_above_0": true
+ },
+ "d_sensitivity": 0.14817183191566313,
+ "d_sensitivity_ci_high": 0.32529343231243324,
+ "d_sensitivity_ci_low": -0.015073934529962843,
+ "d_sensitivity_short": 0.2516196786016299,
+ "d_sensitivity_short_ci_high": 0.4597822652853034,
+ "d_sensitivity_short_ci_low": 0.01459492602187919,
+ "fa_target": 1.0,
+ "matched_fa_per_h": 0.9663597410885221,
+ "model": "T-BD",
+ "protocol": "majority",
+ "realised_fa_per_h": 0.9845929437505698,
+ "reference": "C1 committed (Phase 2)",
+ "stage": "EXPLORATORY patient-cross-fitted evaluation, NOT strictly nested or fully leakage-free (selection-fold scores come from models that saw the held-out fold, and the threshold grid pools all folds)",
+ "success": true
+}

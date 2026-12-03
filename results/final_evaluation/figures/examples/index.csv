@@ -1,0 +1,18 @@
+file,kind,example,subject_id,start_s,models,selection_rule,duration_s,tbd_detected,tbd_timely
+representative_00_detected_short.png,representative,detected short,16,5189.0,T-BD,random (seed 0) among T-BD detected short seizures,24.0,True,False
+representative_01_detected_short.png,representative,detected short,16,2638.0,T-BD,random (seed 0) among T-BD detected short seizures,30.0,True,False
+representative_02_detected_long.png,representative,detected long,15,6090.0,T-BD,random (seed 0) among T-BD detected long seizures,150.0,True,True
+representative_03_detected_long.png,representative,detected long,76,771.0,T-BD,random (seed 0) among T-BD detected long seizures,445.0,True,True
+representative_04_missed_short.png,representative,missed short,17,2956.0,T-BD,random (seed 0) among T-BD missed short seizures,55.0,False,False
+representative_05_missed_short.png,representative,missed short,44,2503.0,T-BD,random (seed 0) among T-BD missed short seizures,14.0,False,False
+representative_06_missed_long.png,representative,missed long,41,6448.0,T-BD,random (seed 0) among T-BD missed long seizures,140.0,False,False
+representative_07_missed_long.png,representative,missed long,41,5097.0,T-BD,random (seed 0) among T-BD missed long seizures,171.0,False,False
+representative_08_false_alarm.png,representative,false alarm,64,3090.0,T-BD,random (seed 0) among T-BD false alarms,,,
+representative_09_false_alarm.png,representative,false alarm,65,744.0,T-BD,random (seed 0) among T-BD false alarms,,,
+explanatory_10_A0_to_C1_improvement.png,explanatory,A0 to C1 improvement,14,2508.0,A0 C1,DELIBERATELY SELECTED (shortest qualifying seizure) to illustrate; not representative,10.0,True,False
+explanatory_11_C1_to_T-BD_improvement_short.png,explanatory,C1 to T-BD improvement (short),23,1614.0,C1 T-BD,DELIBERATELY SELECTED (shortest qualifying seizure) to illustrate; not representative,10.0,True,False
+explanatory_12_short_seizure_timely_T-BD_detection.png,explanatory,"short seizure, timely T-BD detection",16,556.0,T-BD,DELIBERATELY SELECTED (shortest qualifying seizure) to illustrate; not representative,13.0,True,True
+explanatory_13_long_seizure_missed_by_T-BD.png,explanatory,long seizure missed by T-BD,20,3826.0,T-BD LGBM-TB,DELIBERATELY SELECTED (shortest qualifying seizure) to illustrate; not representative,60.0,False,False
+explanatory_14_late_detection_confirmed_after_the_seizure_ended.png,explanatory,late detection (confirmed after the seizure ended),23,1774.0,T-BD,DELIBERATELY SELECTED (shortest qualifying seizure) to illustrate; not representative,11.0,True,False
+explanatory_15_missed_by_all_five_models.png,explanatory,missed by all five models,40,4388.0,A0 C1 T-BD T-B LGBM-TB,DELIBERATELY SELECTED (shortest qualifying seizure) to illustrate; not representative,1.0,False,False
+explanatory_16_highest-scoring_T-BD_false_alarm.png,explanatory,highest-scoring T-BD false alarm,62,354.0,T-BD LGBM-TB,DELIBERATELY SELECTED (highest peak score) to illustrate; not representative,,,

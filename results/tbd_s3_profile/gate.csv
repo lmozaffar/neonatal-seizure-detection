@@ -1,0 +1,175 @@
+model,protocol,fa_target,check,expected,value,passed
+T-BD,majority,0.5,sweep step 0 n_detected,225,225,True
+T-BD,majority,0.5,sweep step 0 n_false_alarms,56,56,True
+T-BD,majority,0.5,sweep step 0 n_timely,163,163,True
+T-BD,majority,0.5,saved n_detected,225,225,True
+T-BD,majority,0.5,saved n_false_alarms,56,56,True
+T-BD,majority,0.5,saved n_timely,163,163,True
+T-BD-S3,majority,0.5,sweep step 0 n_detected,202,202,True
+T-BD-S3,majority,0.5,sweep step 0 n_false_alarms,42,42,True
+T-BD-S3,majority,0.5,sweep step 0 n_timely,164,164,True
+T-BD-S3,majority,0.5,saved n_detected,202,202,True
+T-BD-S3,majority,0.5,saved n_false_alarms,42,42,True
+T-BD-S3,majority,0.5,saved n_timely,164,164,True
+T-B,majority,0.5,sweep step 0 n_detected,263,263,True
+T-B,majority,0.5,sweep step 0 n_false_alarms,48,48,True
+T-B,majority,0.5,sweep step 0 n_timely,182,182,True
+T-B,majority,0.5,saved n_detected,263,263,True
+T-B,majority,0.5,saved n_false_alarms,48,48,True
+T-B,majority,0.5,saved n_timely,182,182,True
+LGBM-TB,majority,0.5,sweep step 0 n_detected,239,239,True
+LGBM-TB,majority,0.5,sweep step 0 n_false_alarms,66,66,True
+LGBM-TB,majority,0.5,sweep step 0 n_timely,211,211,True
+LGBM-TB,majority,0.5,saved n_detected,239,239,True
+LGBM-TB,majority,0.5,saved n_false_alarms,66,66,True
+LGBM-TB,majority,0.5,saved n_timely,211,211,True
+T-BD,majority,1.0,sweep step 0 n_detected,308,308,True
+T-BD,majority,1.0,sweep step 0 n_false_alarms,108,108,True
+T-BD,majority,1.0,sweep step 0 n_timely,208,208,True
+T-BD,majority,1.0,saved n_detected,308,308,True
+T-BD,majority,1.0,saved n_false_alarms,108,108,True
+T-BD,majority,1.0,saved n_timely,208,208,True
+T-BD-S3,majority,1.0,sweep step 0 n_detected,304,304,True
+T-BD-S3,majority,1.0,sweep step 0 n_false_alarms,87,87,True
+T-BD-S3,majority,1.0,sweep step 0 n_timely,227,227,True
+T-BD-S3,majority,1.0,saved n_detected,304,304,True
+T-BD-S3,majority,1.0,saved n_false_alarms,87,87,True
+T-BD-S3,majority,1.0,saved n_timely,227,227,True
+T-B,majority,1.0,sweep step 0 n_detected,320,320,True
+T-B,majority,1.0,sweep step 0 n_false_alarms,111,111,True
+T-B,majority,1.0,sweep step 0 n_timely,219,219,True
+T-B,majority,1.0,saved n_detected,320,320,True
+T-B,majority,1.0,saved n_false_alarms,111,111,True
+T-B,majority,1.0,saved n_timely,219,219,True
+LGBM-TB,majority,1.0,sweep step 0 n_detected,327,327,True
+LGBM-TB,majority,1.0,sweep step 0 n_false_alarms,114,114,True
+LGBM-TB,majority,1.0,sweep step 0 n_timely,211,211,True
+LGBM-TB,majority,1.0,saved n_detected,327,327,True
+LGBM-TB,majority,1.0,saved n_false_alarms,114,114,True
+LGBM-TB,majority,1.0,saved n_timely,211,211,True
+T-BD,majority,1.5,sweep step 0 n_detected,335,335,True
+T-BD,majority,1.5,sweep step 0 n_false_alarms,157,157,True
+T-BD,majority,1.5,sweep step 0 n_timely,230,230,True
+T-BD,majority,1.5,saved n_detected,335,335,True
+T-BD,majority,1.5,saved n_false_alarms,157,157,True
+T-BD,majority,1.5,saved n_timely,230,230,True
+T-BD-S3,majority,1.5,sweep step 0 n_detected,328,328,True
+T-BD-S3,majority,1.5,sweep step 0 n_false_alarms,156,156,True
+T-BD-S3,majority,1.5,sweep step 0 n_timely,240,240,True
+T-B,majority,1.5,sweep step 0 n_detected,359,359,True
+T-B,majority,1.5,sweep step 0 n_false_alarms,159,159,True
+T-B,majority,1.5,sweep step 0 n_timely,219,219,True
+T-B,majority,1.5,saved n_detected,359,359,True
+T-B,majority,1.5,saved n_false_alarms,159,159,True
+T-B,majority,1.5,saved n_timely,219,219,True
+LGBM-TB,majority,1.5,sweep step 0 n_detected,367,367,True
+LGBM-TB,majority,1.5,sweep step 0 n_false_alarms,162,162,True
+LGBM-TB,majority,1.5,sweep step 0 n_timely,204,204,True
+LGBM-TB,majority,1.5,saved n_detected,367,367,True
+LGBM-TB,majority,1.5,saved n_false_alarms,162,162,True
+LGBM-TB,majority,1.5,saved n_timely,204,204,True
+T-BD,majority,1.75,sweep step 0 n_detected,354,354,True
+T-BD,majority,1.75,sweep step 0 n_false_alarms,187,187,True
+T-BD,majority,1.75,sweep step 0 n_timely,213,213,True
+T-BD,majority,1.75,saved n_detected,354,354,True
+T-BD,majority,1.75,saved n_false_alarms,187,187,True
+T-BD,majority,1.75,saved n_timely,213,213,True
+T-BD-S3,majority,1.75,sweep step 0 n_detected,351,351,True
+T-BD-S3,majority,1.75,sweep step 0 n_false_alarms,189,189,True
+T-BD-S3,majority,1.75,sweep step 0 n_timely,239,239,True
+T-B,majority,1.75,sweep step 0 n_detected,365,365,True
+T-B,majority,1.75,sweep step 0 n_false_alarms,173,173,True
+T-B,majority,1.75,sweep step 0 n_timely,212,212,True
+T-B,majority,1.75,saved n_detected,365,365,True
+T-B,majority,1.75,saved n_false_alarms,173,173,True
+T-B,majority,1.75,saved n_timely,212,212,True
+LGBM-TB,majority,1.75,sweep step 0 n_detected,375,375,True
+LGBM-TB,majority,1.75,sweep step 0 n_false_alarms,189,189,True
+LGBM-TB,majority,1.75,sweep step 0 n_timely,217,217,True
+LGBM-TB,majority,1.75,saved n_detected,375,375,True
+LGBM-TB,majority,1.75,saved n_false_alarms,189,189,True
+LGBM-TB,majority,1.75,saved n_timely,217,217,True
+T-BD,published,0.5,sweep step 0 n_detected,212,212,True
+T-BD,published,0.5,sweep step 0 n_false_alarms,51,51,True
+T-BD,published,0.5,sweep step 0 n_timely,149,149,True
+T-BD,published,0.5,saved n_detected,212,212,True
+T-BD,published,0.5,saved n_false_alarms,51,51,True
+T-BD,published,0.5,saved n_timely,149,149,True
+T-BD-S3,published,0.5,sweep step 0 n_detected,204,204,True
+T-BD-S3,published,0.5,sweep step 0 n_false_alarms,45,45,True
+T-BD-S3,published,0.5,sweep step 0 n_timely,150,150,True
+T-B,published,0.5,sweep step 0 n_detected,228,228,True
+T-B,published,0.5,sweep step 0 n_false_alarms,46,46,True
+T-B,published,0.5,sweep step 0 n_timely,160,160,True
+T-B,published,0.5,saved n_detected,228,228,True
+T-B,published,0.5,saved n_false_alarms,46,46,True
+T-B,published,0.5,saved n_timely,160,160,True
+LGBM-TB,published,0.5,sweep step 0 n_detected,232,232,True
+LGBM-TB,published,0.5,sweep step 0 n_false_alarms,75,75,True
+LGBM-TB,published,0.5,sweep step 0 n_timely,198,198,True
+LGBM-TB,published,0.5,saved n_detected,232,232,True
+LGBM-TB,published,0.5,saved n_false_alarms,75,75,True
+LGBM-TB,published,0.5,saved n_timely,198,198,True
+T-BD,published,1.0,sweep step 0 n_detected,247,247,True
+T-BD,published,1.0,sweep step 0 n_false_alarms,94,94,True
+T-BD,published,1.0,sweep step 0 n_timely,163,163,True
+T-BD,published,1.0,saved n_detected,247,247,True
+T-BD,published,1.0,saved n_false_alarms,94,94,True
+T-BD,published,1.0,saved n_timely,163,163,True
+T-BD-S3,published,1.0,sweep step 0 n_detected,243,243,True
+T-BD-S3,published,1.0,sweep step 0 n_false_alarms,89,89,True
+T-BD-S3,published,1.0,sweep step 0 n_timely,173,173,True
+T-B,published,1.0,sweep step 0 n_detected,262,262,True
+T-B,published,1.0,sweep step 0 n_false_alarms,95,95,True
+T-B,published,1.0,sweep step 0 n_timely,161,161,True
+T-B,published,1.0,saved n_detected,262,262,True
+T-B,published,1.0,saved n_false_alarms,95,95,True
+T-B,published,1.0,saved n_timely,161,161,True
+LGBM-TB,published,1.0,sweep step 0 n_detected,271,271,True
+LGBM-TB,published,1.0,sweep step 0 n_false_alarms,102,102,True
+LGBM-TB,published,1.0,sweep step 0 n_timely,157,157,True
+LGBM-TB,published,1.0,saved n_detected,271,271,True
+LGBM-TB,published,1.0,saved n_false_alarms,102,102,True
+LGBM-TB,published,1.0,saved n_timely,157,157,True
+T-BD,published,1.5,sweep step 0 n_detected,250,250,True
+T-BD,published,1.5,sweep step 0 n_false_alarms,160,160,True
+T-BD,published,1.5,sweep step 0 n_timely,164,164,True
+T-BD,published,1.5,saved n_detected,250,250,True
+T-BD,published,1.5,saved n_false_alarms,160,160,True
+T-BD,published,1.5,saved n_timely,164,164,True
+T-BD-S3,published,1.5,sweep step 0 n_detected,253,253,True
+T-BD-S3,published,1.5,sweep step 0 n_false_alarms,136,136,True
+T-BD-S3,published,1.5,sweep step 0 n_timely,174,174,True
+T-B,published,1.5,sweep step 0 n_detected,280,280,True
+T-B,published,1.5,sweep step 0 n_false_alarms,133,133,True
+T-B,published,1.5,sweep step 0 n_timely,146,146,True
+T-B,published,1.5,saved n_detected,280,280,True
+T-B,published,1.5,saved n_false_alarms,133,133,True
+T-B,published,1.5,saved n_timely,146,146,True
+LGBM-TB,published,1.5,sweep step 0 n_detected,277,277,True
+LGBM-TB,published,1.5,sweep step 0 n_false_alarms,187,187,True
+LGBM-TB,published,1.5,sweep step 0 n_timely,181,181,True
+LGBM-TB,published,1.5,saved n_detected,277,277,True
+LGBM-TB,published,1.5,saved n_false_alarms,187,187,True
+LGBM-TB,published,1.5,saved n_timely,181,181,True
+T-BD,published,1.75,sweep step 0 n_detected,261,261,True
+T-BD,published,1.75,sweep step 0 n_false_alarms,160,160,True
+T-BD,published,1.75,sweep step 0 n_timely,164,164,True
+T-BD,published,1.75,saved n_detected,261,261,True
+T-BD,published,1.75,saved n_false_alarms,160,160,True
+T-BD,published,1.75,saved n_timely,164,164,True
+T-BD-S3,published,1.75,sweep step 0 n_detected,254,254,True
+T-BD-S3,published,1.75,sweep step 0 n_false_alarms,186,186,True
+T-BD-S3,published,1.75,sweep step 0 n_timely,176,176,True
+T-B,published,1.75,sweep step 0 n_detected,286,286,True
+T-B,published,1.75,sweep step 0 n_false_alarms,172,172,True
+T-B,published,1.75,sweep step 0 n_timely,146,146,True
+T-B,published,1.75,saved n_detected,286,286,True
+T-B,published,1.75,saved n_false_alarms,172,172,True
+T-B,published,1.75,saved n_timely,146,146,True
+LGBM-TB,published,1.75,sweep step 0 n_detected,280,280,True
+LGBM-TB,published,1.75,sweep step 0 n_false_alarms,211,211,True
+LGBM-TB,published,1.75,sweep step 0 n_timely,178,178,True
+LGBM-TB,published,1.75,saved n_detected,280,280,True
+LGBM-TB,published,1.75,saved n_false_alarms,211,211,True
+LGBM-TB,published,1.75,saved n_timely,178,178,True

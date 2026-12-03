@@ -1,0 +1,45 @@
+{
+  "arm": "T-B",
+  "reference": "T-BD",
+  "matched_fa_per_h": 0.9845929437505697,
+  "d_sensitivity": 0.020787978716365063,
+  "ci": [
+    -0.025012245117610764,
+    0.08190791267178077
+  ],
+  "d_short": 0.014342621846765935,
+  "d_short_ci": [
+    -0.023691663326665724,
+    0.05997256943439537
+  ],
+  "d_long": 0.02916091894883499,
+  "d_long_ci": [
+    -0.04588469222341398,
+    0.11574449314102651
+  ],
+  "realised_fa_per_h_arm": 1.0119427477436411,
+  "folds_ahead": 2,
+  "top_patient_share": 0.8333333333333334,
+  "primary_criteria": {
+    "d_sensitivity_at_least_min": true,
+    "d_sensitivity_ci_low_above_0": false,
+    "short_ci_low_at_least_min": false,
+    "realised_fa_within_limit": true
+  },
+  "primary_met": false,
+  "robustness_criteria": {
+    "positive_without_16": true,
+    "positive_without_41": true,
+    "positive_without_16_and_41": false,
+    "folds_ahead_at_least_min": false,
+    "top_patient_share_below_max": false
+  },
+  "robustness_met": false,
+  "deferred": {
+    "seed_sign_agreement": "4 of 5 seeds",
+    "nested_keeps_sign": true
+  },
+  "interpretation": "not supported by the frozen criteria",
+  "label": "RETROSPECTIVE, post hoc comparison on the patients that suggested it; patient-cross-fitted, not strictly nested; not independent confirmation",
+  "frozen_sha256": "027772e1280804780acff81da35e8565c0574be686113fc0959a062e7129b9ef"
+}

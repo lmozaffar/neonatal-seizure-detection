@@ -1,0 +1,31 @@
+kind,model,scores,pooled,median_patient,q25,q75,n_patients,label,fd_per_h,fd_s_per_h
+"per-second AUC, published reference",A0,raw causal,0.8199377440824392,0.8047235483576226,0.6369440181867134,0.9108176870180488,39.0,causal,,
+"per-second AUC, published reference",A0,causal mean 7,0.8444949228591955,0.8427389835440908,0.6068967861976058,0.9178536646613003,39.0,causal,,
+"per-second AUC, published reference",A0,CENTRED mean 7 (uses future data),0.8589549501054974,0.8708623045023189,0.7094372868708454,0.9589706486014147,39.0,PUBLISHED-STYLE DIAGNOSTIC,,
+"per-second AUC, published reference",C1,raw causal,0.9220384081941604,0.9477720548222579,0.8541414733716042,0.975794775321659,39.0,causal,,
+"per-second AUC, published reference",C1,causal mean 7,0.938267949653361,0.9377153572045143,0.8800032092674988,0.9774670706488826,39.0,causal,,
+"per-second AUC, published reference",C1,CENTRED mean 7 (uses future data),0.9597548347862652,0.9846755454141021,0.9374375314185044,0.996932370584098,39.0,PUBLISHED-STYLE DIAGNOSTIC,,
+"per-second AUC, published reference",T-BD,raw causal,0.9349584120744259,0.9523834450027918,0.9040187612666231,0.9826522856365468,39.0,causal,,
+"per-second AUC, published reference",T-BD,causal mean 7,0.9328572585322018,0.9316351159366186,0.8359720038787708,0.9703342438034359,39.0,causal,,
+"per-second AUC, published reference",T-BD,CENTRED mean 7 (uses future data),0.9557361646266408,0.9772597033764594,0.9436552841652992,0.9971959266087026,39.0,PUBLISHED-STYLE DIAGNOSTIC,,
+"per-second AUC, published reference",T-B,raw causal,0.94088836973596,0.9613690037495898,0.9306260940107023,0.9802357412706122,39.0,causal,,
+"per-second AUC, published reference",T-B,causal mean 7,0.944737587944406,0.9442229935836752,0.854125611729452,0.9757525628787138,39.0,causal,,
+"per-second AUC, published reference",T-B,CENTRED mean 7 (uses future data),0.962640906388342,0.9810373543148503,0.9469936574562522,0.9966468352168605,39.0,PUBLISHED-STYLE DIAGNOSTIC,,
+"per-second AUC, published reference",LGBM-TB,raw causal,0.9506674532650604,0.9706500072889661,0.9234670093426459,0.9878543056397793,39.0,causal,,
+"per-second AUC, published reference",LGBM-TB,causal mean 7,0.9507804618137599,0.9372363791863471,0.8780764311374527,0.9853676422261264,39.0,causal,,
+"per-second AUC, published reference",LGBM-TB,CENTRED mean 7 (uses future data),0.967947465366935,0.9879022311093151,0.9503383397996288,0.9963726794164105,39.0,PUBLISHED-STYLE DIAGNOSTIC,,
+"event metrics, published reference, 1 FA/h selection",A0,collar 0 s (primary),0.4727272727272727,,,,,primary,1.048177336076711,81.03908204067372
+"event metrics, published reference, 1 FA/h selection",A0,"collar 7 s (PUBLISHED-STYLE, retrospective)",0.48484848484848486,,,,,PUBLISHED-STYLE DIAGNOSTIC,1.0282120534847738,87.81729548063646
+"event metrics, published reference, 1 FA/h selection",A0,"collar 23 s (PUBLISHED-STYLE, retrospective)",0.5,,,,,PUBLISHED-STYLE DIAGNOSTIC,1.0182294121888051,103.50002495660324
+"event metrics, published reference, 1 FA/h selection",C1,collar 0 s (primary),0.7545454545454545,,,,,primary,0.928385640525087,86.96877097047911
+"event metrics, published reference, 1 FA/h selection",C1,"collar 7 s (PUBLISHED-STYLE, retrospective)",0.7575757575757576,,,,,PUBLISHED-STYLE DIAGNOSTIC,0.9084203579331497,92.18969236827074
+"event metrics, published reference, 1 FA/h selection",C1,"collar 23 s (PUBLISHED-STYLE, retrospective)",0.7696969696969697,,,,,PUBLISHED-STYLE DIAGNOSTIC,0.8784724340452436,105.19707397691792
+"event metrics, published reference, 1 FA/h selection",T-BD,collar 0 s (primary),0.7484848484848485,,,,,primary,0.9383682818210557,104.03908758658555
+"event metrics, published reference, 1 FA/h selection",T-BD,"collar 7 s (PUBLISHED-STYLE, retrospective)",0.7515151515151515,,,,,PUBLISHED-STYLE DIAGNOSTIC,0.9184029992291183,108.91061653901826
+"event metrics, published reference, 1 FA/h selection",T-BD,"collar 23 s (PUBLISHED-STYLE, retrospective)",0.7727272727272727,,,,,PUBLISHED-STYLE DIAGNOSTIC,0.9084203579331497,123.13588038577363
+"event metrics, published reference, 1 FA/h selection",T-B,collar 0 s (primary),0.793939393939394,,,,,primary,0.9483509231170244,103.38023326105163
+"event metrics, published reference, 1 FA/h selection",T-B,"collar 7 s (PUBLISHED-STYLE, retrospective)",0.803030303030303,,,,,PUBLISHED-STYLE DIAGNOSTIC,0.9383682818210557,109.52954029936832
+"event metrics, published reference, 1 FA/h selection",T-B,"collar 23 s (PUBLISHED-STYLE, retrospective)",0.8151515151515152,,,,,PUBLISHED-STYLE DIAGNOSTIC,0.9383682818210557,124.54343280850522
+"event metrics, published reference, 1 FA/h selection",LGBM-TB,collar 0 s (primary),0.8212121212121212,,,,,primary,1.0182294121888051,77.74481041300406
+"event metrics, published reference, 1 FA/h selection",LGBM-TB,"collar 7 s (PUBLISHED-STYLE, retrospective)",0.8212121212121212,,,,,PUBLISHED-STYLE DIAGNOSTIC,1.0182294121888051,84.87241629832569
+"event metrics, published reference, 1 FA/h selection",LGBM-TB,"collar 23 s (PUBLISHED-STYLE, retrospective)",0.8363636363636363,,,,,PUBLISHED-STYLE DIAGNOSTIC,0.9982641295968677,99.32728089488835

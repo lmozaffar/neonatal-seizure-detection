@@ -1,0 +1,11 @@
+gate,check,value,limit,passed,seconds
+A,Esther's LightGBM fold-0 scores reproduced,1.1102230246251565e-16,1e-09,True,6.4
+B,hyperparameters equal esther-fa-reduction's LGBMClassifier call,{},{},True,
+B,"booster runs bagging 0.8 every iteration, feature fraction 0.8, 500 trees","{""bagging_fraction"": 0.8, ""bagging_freq"": 1, ""feature_fraction"": 0.8, ""num_trees"": 500}",0.8 / 1 / 0.8 / 500,True,
+B,subsample=1.0 changes the fold-0 scores (row subsampling is active),0.47667330608033687,> 0,True,
+C,temporal feature spec hash is the frozen one,1c61971d47f30cc8df801aa9e28220713ac08a119233eac63cd1cee0f2b10f33,1c61971d47f30cc8df801aa9e28220713ac08a119233eac63cd1cee0f2b10f33,True,
+C,causality: cross_patient,20,20,True,41.0
+C,causality: future_perturbation,79,79,True,41.0
+C,causality: past_perturbation_control,79,79,True,41.0
+C,causality: truncation,79,79,True,41.0
+D,SVC T-B fold 0 reproduces saved channel scores,0.0,1e-06,True,158.0

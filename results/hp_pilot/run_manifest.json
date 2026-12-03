@@ -1,0 +1,99 @@
+{
+ "analysis": "exploratory_not_nested",
+ "arms": [
+  "A1",
+  "C1"
+ ],
+ "configs": [
+  {
+   "C": 1.0,
+   "gamma_multiplier": 1.0,
+   "name": "c1p0_gscale"
+  },
+  {
+   "C": 0.3,
+   "gamma_multiplier": 1.0,
+   "name": "c0p3_gscale"
+  },
+  {
+   "C": 3.0,
+   "gamma_multiplier": 1.0,
+   "name": "c3p0_gscale"
+  },
+  {
+   "C": 1.0,
+   "gamma_multiplier": 0.3,
+   "name": "c1p0_g0p3"
+  },
+  {
+   "C": 3.0,
+   "gamma_multiplier": 0.3,
+   "name": "c3p0_g0p3"
+  }
+ ],
+ "dev_folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "inputs": {
+  "/Users/leila/Developer/Helsinki/data/annotations/annotations_2017_A_fixed.csv": {
+   "mtime_ns": 1792947263306482084,
+   "size": 1636334
+  },
+  "/Users/leila/Developer/Helsinki/data/annotations/annotations_2017_B.csv": {
+   "mtime_ns": 1792947264007607173,
+   "size": 1636334
+  },
+  "/Users/leila/Developer/Helsinki/data/annotations/annotations_2017_C.csv": {
+   "mtime_ns": 1792947264584969392,
+   "size": 1636334
+  },
+  "/Users/leila/Developer/Helsinki/data/annotations/seizure_per_channel_Dec_2017.xlsx": {
+   "mtime_ns": 1794120867123399346,
+   "size": 36665
+  },
+  "/Users/leila/Developer/Helsinki/data/processed/channel_features.npy": {
+   "mtime_ns": 1794125124386457716,
+   "size": 279896528
+  },
+  "/Users/leila/Developer/Helsinki/data/processed/channel_index.parquet": {
+   "mtime_ns": 1794125124927183315,
+   "size": 40658
+  },
+  "/Users/leila/Developer/Helsinki/data/processed/channel_valid.npy": {
+   "mtime_ns": 1794125124417604491,
+   "size": 1206578
+  },
+  "/Users/leila/Developer/Helsinki/data/processed/feature_table.parquet": {
+   "mtime_ns": 1794125121990879817,
+   "size": 98366892
+  },
+  "/Users/leila/Developer/Helsinki/data/processed/spike_channel_features.npy": {
+   "mtime_ns": 1794125124801956930,
+   "size": 48258128
+  },
+  "/Users/leila/Developer/Helsinki/data/processed/spike_window_features.parquet": {
+   "mtime_ns": 1794125146080234017,
+   "size": 8853729
+  },
+  "/Users/leila/Developer/Helsinki/main/results/folds.csv": {
+   "mtime_ns": 1792945448893467068,
+   "size": 1680
+  },
+  "/Users/leila/Developer/Helsinki/main/results/phase2/predictions/predictions_A1_phase2.parquet": {
+   "mtime_ns": 1794151527479359652,
+   "size": 741398
+  },
+  "/Users/leila/Developer/Helsinki/main/results/phase2/predictions/predictions_C1_phase2.parquet": {
+   "mtime_ns": 1794154635770738333,
+   "size": 617993
+  }
+ },
+ "max_positive_rows": 10000,
+ "notice": "EXPLORATORY SCREENING, NOT A PERFORMANCE ESTIMATE: threshold and postprocessing selection is not fully nested, so these results only compare configurations.",
+ "reserved_fold": 0,
+ "sklearn": "1.9.1",
+ "svc_max_negatives": 20000
+}

@@ -1,0 +1,56 @@
+{
+  "criteria": {
+    "definitions": "see module docstring (timely: new alarm, onset <= A <= end_s, credit seconds inside the seizure)",
+    "selection": {
+      "configs": "postprocess_grid (64)",
+      "thresholds": "QUANTILES grid per smoothing",
+      "offsets": {
+        "single-timing": [
+          0
+        ],
+        "two-threshold": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          12
+        ]
+      },
+      "objective": "other-fold timely sensitivity at other-fold consolidation-free FA/h <= target"
+    },
+    "primary": {
+      "comparison": "T-B two-threshold minus T-B single-timing",
+      "protocol": "majority",
+      "fa_target": 1.0,
+      "fa_point": "lowest_realised",
+      "metric": "timely sensitivity",
+      "min_d_sensitivity": 0.02,
+      "d_sensitivity_ci_low_above": 0.0,
+      "min_d_sensitivity_short_ci_low": -0.02,
+      "max_realised_fa_per_h": 1.1
+    },
+    "robustness": {
+      "exclusions_point_estimate_above": 0.0,
+      "exclusions": [
+        "without 16",
+        "without 41",
+        "without 16 and 41"
+      ],
+      "min_folds_ahead": 3,
+      "max_top_patient_share": 0.4
+    },
+    "secondary": [
+      "single-timing minus existing (timeliness from re-tuning alone)",
+      "standard sensitivity (separate)",
+      "within 15/30/60 s",
+      "latency on seizures both detect",
+      "pre-onset alarms",
+      "alarm burden",
+      "T-BD",
+      "published reference",
+      "0.5 FA/h"
+    ]
+  },
+  "sha256": "e538bf9d2278016eece475c8915f962505c4cfc3648d87eae001b75aa11308b3"
+}

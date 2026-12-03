@@ -1,0 +1,514 @@
+{
+ "feature_spec_sha256": "1c61971d47f30cc8df801aa9e28220713ac08a119233eac63cd1cee0f2b10f33",
+ "fingerprint": "707f498d3b445c972c5e078be694a242fb14fa4a2ce83234fb305396a5853425",
+ "gate": {
+  "n_by_kind": {
+   "c1_metric": 20,
+   "c1_selection": 280,
+   "c1_training": 4,
+   "causality": 257,
+   "spec": 4
+  },
+  "n_compared": 565,
+  "passed": true
+ },
+ "git_head": "55d10e0693fe6f073c6714728897bfec113aace2",
+ "input_sha256": {
+  "channel_features.npy": "77e83aea6e38facc09087f1af0136b35bf02060a08047824b713e37285db5745",
+  "channel_index.parquet": "33c2abe14da540622b438b8596694e20c8d573917d9c65f51df36a2108d5cf1e",
+  "channel_valid.npy": "7f0108f323d5dd880cdd6f16e9f222977085c21a59de055b6781e75557efe1ed",
+  "feature_columns.json": "722a9d71ce34de9e6816ddfd9a14f9cdd800850c27f5f2def559f648074e3045",
+  "feature_table.parquet": "574ea17e9405d6bf9e0804871f6188dc7d0871e91976e1e80d52d13560419616",
+  "spike_channel_features.npy": "58b7ff4e206f275ec52528f559ed561b84af5f8b24289402a8e2382fae8d208f",
+  "spike_window_features.parquet": "e3a161ab91775d3c958b61b1af998a526fd340872be74c187f16ca28d5e8ce31"
+ },
+ "label": "EXPLORATORY patient-cross-fitted evaluation, NOT strictly nested or fully leakage-free (selection-fold scores come from models that saw the held-out fold, and the threshold grid pools all folds)",
+ "n_jobs": 1,
+ "pilot": {
+  "fold": 0,
+  "model": "T-BD",
+  "n_train_rows": 741479,
+  "seconds": 168.99462070799927,
+  "sha256": "951a26fff1ffa7f6a1946a87004ee7d880145740b969f8d0b1cc9f40457bf5ce"
+ },
+ "rerun_reason": "Official evaluation; one worker; T-BD folds 1-4 reused from temporal_c1_prelim after fingerprint and hash validation",
+ "resources": {
+  "elapsed_s": 2626.9,
+  "min_free_gib": 6.879,
+  "peak_process_tree_rss_gib": 0.956,
+  "peak_swap_gib": 2.084
+ },
+ "source_sha256": {
+  "common.py": "4ef2080701bea8f579bf128a89e6358c58af3601114a435b2a62f52c16b9128e",
+  "dual_threshold.py": "a7ba99be8bdeb196cebd86761f7ca4f26918688c27efbda6a29b56b3ba0b9558",
+  "events.py": "d9463206d3d3de1dbb468f3737358ea0c39e6448e51081a579681f80af77adcd",
+  "models.py": "2c7b453779dbbb97ddb04cd5973970d2fe1047b18ed2aff328a4dc50c037680c",
+  "phase1_froc.py": "b3a7f4acdf9360fbecbf50b21105fede632618efd10b42db1460cfdaf355a5e5",
+  "phase2_evaluate.py": "3edbab6e21338490416492991e707c2fbd17e31df48db613bb7e4ae32b7437af",
+  "phase2_features.py": "8a8ad5a2a34fd9b5cd5053cd8d7ca9e6831807c87b54b6e94aa75f5d6f7bce11",
+  "protocols.py": "b55b682787153cf39fa7f18379eb62f4ddc9140d475a55060ada621599efe43d",
+  "short_fusion.py": "66148534203a3035a91703c93947c37345afd889da60ea6464aeeab692d54603",
+  "short_postprocess.py": "f0bb2d55ea792e8526694b4cadc2f9385990c0db4d10c6060190880407abc397",
+  "short_postprocess_rules.py": "22284e7344a525f7bcb2c4349826ab167396f65a4e1ffc72c3bec21da1dab44a",
+  "temporal_c1.py": "62505a908a0674977897a2fb4dfe3c69d17824994945789f59ed6fbbb0e52b55",
+  "temporal_features.py": "09ef13146eddec1d7fa48495416166df08ee2d7b9fff9679a1356cfbdd19f721"
+ },
+ "spec": {
+  "configs": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    6
+   ],
+   [
+    1,
+    0,
+    12
+   ],
+   [
+    1,
+    0,
+    30
+   ],
+   [
+    1,
+    12,
+    0
+   ],
+   [
+    1,
+    12,
+    6
+   ],
+   [
+    1,
+    12,
+    12
+   ],
+   [
+    1,
+    12,
+    30
+   ],
+   [
+    1,
+    18,
+    0
+   ],
+   [
+    1,
+    18,
+    6
+   ],
+   [
+    1,
+    18,
+    12
+   ],
+   [
+    1,
+    18,
+    30
+   ],
+   [
+    1,
+    24,
+    0
+   ],
+   [
+    1,
+    24,
+    6
+   ],
+   [
+    1,
+    24,
+    12
+   ],
+   [
+    1,
+    24,
+    30
+   ],
+   [
+    3,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    6
+   ],
+   [
+    3,
+    0,
+    12
+   ],
+   [
+    3,
+    0,
+    30
+   ],
+   [
+    3,
+    12,
+    0
+   ],
+   [
+    3,
+    12,
+    6
+   ],
+   [
+    3,
+    12,
+    12
+   ],
+   [
+    3,
+    12,
+    30
+   ],
+   [
+    3,
+    18,
+    0
+   ],
+   [
+    3,
+    18,
+    6
+   ],
+   [
+    3,
+    18,
+    12
+   ],
+   [
+    3,
+    18,
+    30
+   ],
+   [
+    3,
+    24,
+    0
+   ],
+   [
+    3,
+    24,
+    6
+   ],
+   [
+    3,
+    24,
+    12
+   ],
+   [
+    3,
+    24,
+    30
+   ],
+   [
+    5,
+    0,
+    0
+   ],
+   [
+    5,
+    0,
+    6
+   ],
+   [
+    5,
+    0,
+    12
+   ],
+   [
+    5,
+    0,
+    30
+   ],
+   [
+    5,
+    12,
+    0
+   ],
+   [
+    5,
+    12,
+    6
+   ],
+   [
+    5,
+    12,
+    12
+   ],
+   [
+    5,
+    12,
+    30
+   ],
+   [
+    5,
+    18,
+    0
+   ],
+   [
+    5,
+    18,
+    6
+   ],
+   [
+    5,
+    18,
+    12
+   ],
+   [
+    5,
+    18,
+    30
+   ],
+   [
+    5,
+    24,
+    0
+   ],
+   [
+    5,
+    24,
+    6
+   ],
+   [
+    5,
+    24,
+    12
+   ],
+   [
+    5,
+    24,
+    30
+   ],
+   [
+    7,
+    0,
+    0
+   ],
+   [
+    7,
+    0,
+    6
+   ],
+   [
+    7,
+    0,
+    12
+   ],
+   [
+    7,
+    0,
+    30
+   ],
+   [
+    7,
+    12,
+    0
+   ],
+   [
+    7,
+    12,
+    6
+   ],
+   [
+    7,
+    12,
+    12
+   ],
+   [
+    7,
+    12,
+    30
+   ],
+   [
+    7,
+    18,
+    0
+   ],
+   [
+    7,
+    18,
+    6
+   ],
+   [
+    7,
+    18,
+    12
+   ],
+   [
+    7,
+    18,
+    30
+   ],
+   [
+    7,
+    24,
+    0
+   ],
+   [
+    7,
+    24,
+    6
+   ],
+   [
+    7,
+    24,
+    12
+   ],
+   [
+    7,
+    24,
+    30
+   ]
+  ],
+  "excluded_patient": 16,
+  "fa_targets": [
+   1.0,
+   0.5
+  ],
+  "high_contamination": [
+   41,
+   5,
+   69,
+   14,
+   38
+  ],
+  "max_realised_fa": 1.1,
+  "min_d_overall": -0.02,
+  "min_short_gain": 0.03,
+  "models": [
+   "T-BD",
+   "T-B",
+   "T-D"
+  ],
+  "n_boot": 2000,
+  "protocols": [
+   "majority",
+   "published"
+  ],
+  "seed": 0,
+  "steps": [
+   -40,
+   -39,
+   -38,
+   -37,
+   -36,
+   -35,
+   -34,
+   -33,
+   -32,
+   -31,
+   -30,
+   -29,
+   -28,
+   -27,
+   -26,
+   -25,
+   -24,
+   -23,
+   -22,
+   -21,
+   -20,
+   -19,
+   -18,
+   -17,
+   -16,
+   -15,
+   -14,
+   -13,
+   -12,
+   -11,
+   -10,
+   -9,
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "top_k_short": 5
+ },
+ "stage_requested": "evaluate",
+ "status": "complete",
+ "verdict": {
+  "criteria": {
+   "overall_ci_low_at_least_min": true,
+   "realised_fa_per_h_within_limit": true,
+   "short_gain_at_least_min": true,
+   "short_gain_ci_low_above_0": true
+  },
+  "d_sensitivity": 0.14817183191566313,
+  "d_sensitivity_ci_high": 0.32529343231243324,
+  "d_sensitivity_ci_low": -0.015073934529962843,
+  "d_sensitivity_short": 0.2516196786016299,
+  "d_sensitivity_short_ci_high": 0.4597822652853034,
+  "d_sensitivity_short_ci_low": 0.01459492602187919,
+  "fa_target": 1.0,
+  "matched_fa_per_h": 0.9663597410885221,
+  "model": "T-BD",
+  "protocol": "majority",
+  "realised_fa_per_h": 0.9845929437505698,
+  "reference": "C1 committed (Phase 2)",
+  "stage": "EXPLORATORY patient-cross-fitted evaluation, NOT strictly nested or fully leakage-free (selection-fold scores come from models that saw the held-out fold, and the threshold grid pools all folds)",
+  "success": true
+ }
+}

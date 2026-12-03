@@ -1,0 +1,95 @@
+kind,key,column,expected,actual,passed
+raw_votes,disagreeing seconds,wrong_event_seconds,0.0,0.0,True
+raw_votes,disagreeing seconds,wrong_ambiguous_seconds,0.0,0.0,True
+raw_votes,events,n_events,343.0,343.0,True
+raw_votes,agreed hours,agreed_h,100.2,100.2,True
+protocol_counts,unanimous,n_events,343.0,343.0,True
+protocol_counts,unanimous,n_events_unevaluable,0.0,0.0,True
+protocol_counts,unanimous,n_patients_with_events,39.0,39.0,True
+protocol_counts,unanimous,hours,109.69,109.69,True
+protocol_counts,unanimous,hours_agreed,100.2,100.2,True
+same_events,unanimous,events_equal,1.0,1.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,hours,109.69,109.69,True
+unanimous_counts,A0|majority choice|baseline|1.0,n_events,343.0,343.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,n_events_unevaluable,0.0,0.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,n_detected,115.0,115.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,n_missed,228.0,228.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,n_detections,447.0,447.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,n_false_alarms,106.0,106.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,n_false_alarms_lenient,57.0,57.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,n_bridging,0.0,0.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,background_s,321483.0,321483.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,flagged_background_s,492.0,492.0,True
+unanimous_counts,A0|majority choice|baseline|1.0,hours_agreed,100.20000000000002,100.20000000000002,True
+unanimous_counts,A0|majority choice|baseline|1.0,sensitivity,0.33527696793002915,0.33527696793002915,True
+unanimous_counts,A0|majority choice|baseline|1.0,fa_per_h,0.9663597410885222,0.9663597410885222,True
+unanimous_counts,A0|majority choice|baseline|1.0,fa_per_h_lenient,0.5196462758683563,0.5196462758683563,True
+unanimous_counts,A0|majority choice|baseline|1.0,fa_per_h_agreed,0.5688622754491017,0.5688622754491017,True
+unanimous_counts,A0|majority choice|baseline|1.0,background_flagged_frac,0.0015304075176603429,0.0015304075176603429,True
+unanimous_counts,A0|majority choice|baseline|1.0,latency_median_s,34.0,34.0,True
+r343_fa_definition,A0|majority choice|baseline|1.0,fa_per_h_protocol,0.5688622754491017,0.5688622754491017,True
+r343_fa_definition,A0|majority choice|baseline|1.0,n_false_alarms_protocol,57.0,57.0,True
+r343_fa_definition,A0|majority choice|baseline|1.0,hours_protocol,100.20000000000002,100.20000000000002,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,hours,109.69,109.69,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,n_events,343.0,343.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,n_events_unevaluable,0.0,0.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,n_detected,144.0,144.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,n_missed,199.0,199.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,n_detections,297.0,297.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,n_false_alarms,144.0,144.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,n_false_alarms_lenient,75.0,75.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,n_bridging,11.0,11.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,background_s,321483.0,321483.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,flagged_background_s,10880.0,10880.0,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,hours_agreed,100.20000000000002,100.20000000000002,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,sensitivity,0.4198250728862974,0.4198250728862974,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,fa_per_h,1.3127905916674265,1.3127905916674265,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,fa_per_h_lenient,0.6837450998267846,0.6837450998267846,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,fa_per_h_agreed,0.748502994011976,0.748502994011976,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,background_flagged_frac,0.033843158114114896,0.033843158114114896,True
+unanimous_counts,A0|majority choice|postprocessed|1.0,latency_median_s,35.5,35.5,True
+r343_fa_definition,A0|majority choice|postprocessed|1.0,fa_per_h_protocol,0.748502994011976,0.748502994011976,True
+r343_fa_definition,A0|majority choice|postprocessed|1.0,n_false_alarms_protocol,75.0,75.0,True
+r343_fa_definition,A0|majority choice|postprocessed|1.0,hours_protocol,100.20000000000002,100.20000000000002,True
+unanimous_counts,A0|majority choice|baseline|0.5,hours,109.69,109.69,True
+unanimous_counts,A0|majority choice|baseline|0.5,n_events,343.0,343.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,n_events_unevaluable,0.0,0.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,n_detected,101.0,101.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,n_missed,242.0,242.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,n_detections,378.0,378.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,n_false_alarms,76.0,76.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,n_false_alarms_lenient,37.0,37.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,n_bridging,0.0,0.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,background_s,321483.0,321483.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,flagged_background_s,337.0,337.0,True
+unanimous_counts,A0|majority choice|baseline|0.5,hours_agreed,100.20000000000002,100.20000000000002,True
+unanimous_counts,A0|majority choice|baseline|0.5,sensitivity,0.2944606413994169,0.2944606413994169,True
+unanimous_counts,A0|majority choice|baseline|0.5,fa_per_h,0.6928617011578084,0.6928617011578084,True
+unanimous_counts,A0|majority choice|baseline|0.5,fa_per_h_lenient,0.3373142492478804,0.3373142492478804,True
+unanimous_counts,A0|majority choice|baseline|0.5,fa_per_h_agreed,0.3692614770459081,0.3692614770459081,True
+unanimous_counts,A0|majority choice|baseline|0.5,background_flagged_frac,0.0010482669379096251,0.0010482669379096251,True
+unanimous_counts,A0|majority choice|baseline|0.5,latency_median_s,38.0,38.0,True
+r343_fa_definition,A0|majority choice|baseline|0.5,fa_per_h_protocol,0.3692614770459081,0.3692614770459081,True
+r343_fa_definition,A0|majority choice|baseline|0.5,n_false_alarms_protocol,37.0,37.0,True
+r343_fa_definition,A0|majority choice|baseline|0.5,hours_protocol,100.20000000000002,100.20000000000002,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,hours,109.69,109.69,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,n_events,343.0,343.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,n_events_unevaluable,0.0,0.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,n_detected,122.0,122.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,n_missed,221.0,221.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,n_detections,214.0,214.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,n_false_alarms,75.0,75.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,n_false_alarms_lenient,45.0,45.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,n_bridging,8.0,8.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,background_s,321483.0,321483.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,flagged_background_s,4990.0,4990.0,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,hours_agreed,100.20000000000002,100.20000000000002,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,sensitivity,0.3556851311953353,0.3556851311953353,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,fa_per_h,0.6837450998267846,0.6837450998267846,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,fa_per_h_lenient,0.41024705989607074,0.41024705989607074,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,fa_per_h_agreed,0.44910179640718556,0.44910179640718556,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,background_flagged_frac,0.015521816083587624,0.015521816083587624,True
+unanimous_counts,A0|majority choice|postprocessed|0.5,latency_median_s,44.5,44.5,True
+r343_fa_definition,A0|majority choice|postprocessed|0.5,fa_per_h_protocol,0.44910179640718556,0.44910179640718556,True
+r343_fa_definition,A0|majority choice|postprocessed|0.5,n_false_alarms_protocol,45.0,45.0,True
+r343_fa_definition,A0|majority choice|postprocessed|0.5,hours_protocol,100.20000000000002,100.20000000000002,True

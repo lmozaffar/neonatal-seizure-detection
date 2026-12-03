@@ -1,0 +1,21 @@
+{
+  "git_head": "80038ab004ad1f4e6f765ac3fc8dfbf89fe99c80",
+  "targets": [
+    0.25,
+    0.5,
+    1.0,
+    1.25,
+    1.5,
+    1.75
+  ],
+  "models": [
+    "A0",
+    "C1",
+    "T-BD",
+    "T-B",
+    "LGBM-TB"
+  ],
+  "configs": 64,
+  "procedure": "modeling.phase1_froc.run_model / choose, unchanged; A0 from results/phase1/froc/fold_curves.parquet",
+  "minutes": 15.7
+}

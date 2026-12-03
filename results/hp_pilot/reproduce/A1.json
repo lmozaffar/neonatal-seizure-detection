@@ -1,0 +1,9 @@
+{
+ "arm": "A1",
+ "fold": 1,
+ "same_windows_labels_eligibility": true,
+ "max_abs_score_diff": 0.0,
+ "tolerance": 1e-06,
+ "passed": true,
+ "seconds": 39.94774937500006
+}

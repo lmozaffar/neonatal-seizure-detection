@@ -1,0 +1,42 @@
+{
+  "arm": "T-B two-threshold",
+  "reference": "T-B single-timing",
+  "matched_fa_per_h": 1.2580909836812835,
+  "d_sensitivity": -0.006965125804657302,
+  "ci": [
+    -0.022880828898130715,
+    0.0007743415656893007
+  ],
+  "d_short": -0.002688465374238669,
+  "d_short_ci": [
+    -0.013266371388285014,
+    0.0006165716967179031
+  ],
+  "d_long": -0.012520787485294615,
+  "d_long_ci": [
+    -0.036034887292949916,
+    0.0024228395649778015
+  ],
+  "realised_fa_per_h_arm": 1.32190719299845,
+  "folds_ahead": 0,
+  "top_patient_share": NaN,
+  "primary_criteria": {
+    "d_sensitivity_at_least_min": false,
+    "d_sensitivity_ci_low_above_0": false,
+    "realised_fa_within_limit": false,
+    "short_ci_low_at_least_min": true
+  },
+  "primary_met": false,
+  "robustness_criteria": {
+    "positive_without_16": false,
+    "positive_without_41": false,
+    "positive_without_16_and_41": false,
+    "folds_ahead_at_least_min": false,
+    "top_patient_share_below_max": true
+  },
+  "robustness_met": false,
+  "deferred": null,
+  "interpretation": "not supported by the frozen criteria",
+  "label": "EXPLORATORY: no retraining; patient-cross-fitted, not strictly nested; timeliness reported separately",
+  "frozen_sha256": "e538bf9d2278016eece475c8915f962505c4cfc3648d87eae001b75aa11308b3"
+}

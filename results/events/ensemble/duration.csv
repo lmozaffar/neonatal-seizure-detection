@@ -1,0 +1,121 @@
+method,fa_target,duration_bin,n_events,n_detected,sensitivity
+SVC,1.0,>=120 s,121,66,0.5454545454545454
+SVC,1.0,12-30 s,166,6,0.03614457831325301
+SVC,1.0,30-60 s,92,11,0.11956521739130435
+SVC,1.0,60-120 s,93,42,0.45161290322580644
+SVC,1.0,<12 s,20,1,0.05
+SVC + postprocessing,1.0,>=120 s,121,75,0.6198347107438017
+SVC + postprocessing,1.0,12-30 s,166,23,0.13855421686746988
+SVC + postprocessing,1.0,30-60 s,92,19,0.20652173913043478
+SVC + postprocessing,1.0,60-120 s,93,46,0.4946236559139785
+SVC + postprocessing,1.0,<12 s,20,4,0.2
+ensemble calibrated,1.0,>=120 s,121,68,0.5619834710743802
+ensemble calibrated,1.0,12-30 s,166,3,0.018072289156626505
+ensemble calibrated,1.0,30-60 s,92,11,0.11956521739130435
+ensemble calibrated,1.0,60-120 s,93,39,0.41935483870967744
+ensemble calibrated,1.0,<12 s,20,1,0.05
+ensemble calibrated + postprocessing,1.0,>=120 s,121,75,0.6198347107438017
+ensemble calibrated + postprocessing,1.0,12-30 s,166,18,0.10843373493975904
+ensemble calibrated + postprocessing,1.0,30-60 s,92,20,0.21739130434782608
+ensemble calibrated + postprocessing,1.0,60-120 s,93,49,0.5268817204301075
+ensemble calibrated + postprocessing,1.0,<12 s,20,4,0.2
+ensemble rank,1.0,>=120 s,121,70,0.5785123966942148
+ensemble rank,1.0,12-30 s,166,4,0.024096385542168676
+ensemble rank,1.0,30-60 s,92,12,0.13043478260869565
+ensemble rank,1.0,60-120 s,93,43,0.46236559139784944
+ensemble rank,1.0,<12 s,20,1,0.05
+ensemble rank + postprocessing,1.0,>=120 s,121,74,0.6115702479338843
+ensemble rank + postprocessing,1.0,12-30 s,166,14,0.08433734939759036
+ensemble rank + postprocessing,1.0,30-60 s,92,13,0.14130434782608695
+ensemble rank + postprocessing,1.0,60-120 s,93,48,0.5161290322580645
+ensemble rank + postprocessing,1.0,<12 s,20,3,0.15
+ensemble vote2,1.0,>=120 s,121,68,0.5619834710743802
+ensemble vote2,1.0,12-30 s,166,3,0.018072289156626505
+ensemble vote2,1.0,30-60 s,92,10,0.10869565217391304
+ensemble vote2,1.0,60-120 s,93,38,0.40860215053763443
+ensemble vote2,1.0,<12 s,20,1,0.05
+ensemble vote2 + postprocessing,1.0,>=120 s,121,70,0.5785123966942148
+ensemble vote2 + postprocessing,1.0,12-30 s,166,20,0.12048192771084337
+ensemble vote2 + postprocessing,1.0,30-60 s,92,15,0.16304347826086957
+ensemble vote2 + postprocessing,1.0,60-120 s,93,40,0.43010752688172044
+ensemble vote2 + postprocessing,1.0,<12 s,20,2,0.1
+ensemble best,1.0,>=120 s,121,70,0.5785123966942148
+ensemble best,1.0,12-30 s,166,4,0.024096385542168676
+ensemble best,1.0,30-60 s,92,12,0.13043478260869565
+ensemble best,1.0,60-120 s,93,43,0.46236559139784944
+ensemble best,1.0,<12 s,20,1,0.05
+ensemble best + postprocessing,1.0,>=120 s,121,73,0.6033057851239669
+ensemble best + postprocessing,1.0,12-30 s,166,20,0.12048192771084337
+ensemble best + postprocessing,1.0,30-60 s,92,16,0.17391304347826086
+ensemble best + postprocessing,1.0,60-120 s,93,45,0.4838709677419355
+ensemble best + postprocessing,1.0,<12 s,20,4,0.2
+SVC,0.5,>=120 s,121,62,0.512396694214876
+SVC,0.5,12-30 s,166,2,0.012048192771084338
+SVC,0.5,30-60 s,92,9,0.09782608695652174
+SVC,0.5,60-120 s,93,36,0.3870967741935484
+SVC,0.5,<12 s,20,1,0.05
+SVC + postprocessing,0.5,>=120 s,121,67,0.5537190082644629
+SVC + postprocessing,0.5,12-30 s,166,6,0.03614457831325301
+SVC + postprocessing,0.5,30-60 s,92,12,0.13043478260869565
+SVC + postprocessing,0.5,60-120 s,93,40,0.43010752688172044
+SVC + postprocessing,0.5,<12 s,20,3,0.15
+ensemble calibrated,0.5,>=120 s,121,67,0.5537190082644629
+ensemble calibrated,0.5,12-30 s,166,0,0.0
+ensemble calibrated,0.5,30-60 s,92,8,0.08695652173913043
+ensemble calibrated,0.5,60-120 s,93,39,0.41935483870967744
+ensemble calibrated,0.5,<12 s,20,1,0.05
+ensemble calibrated + postprocessing,0.5,>=120 s,121,71,0.5867768595041323
+ensemble calibrated + postprocessing,0.5,12-30 s,166,4,0.024096385542168676
+ensemble calibrated + postprocessing,0.5,30-60 s,92,9,0.09782608695652174
+ensemble calibrated + postprocessing,0.5,60-120 s,93,44,0.4731182795698925
+ensemble calibrated + postprocessing,0.5,<12 s,20,2,0.1
+ensemble rank,0.5,>=120 s,121,67,0.5537190082644629
+ensemble rank,0.5,12-30 s,166,1,0.006024096385542169
+ensemble rank,0.5,30-60 s,92,10,0.10869565217391304
+ensemble rank,0.5,60-120 s,93,41,0.44086021505376344
+ensemble rank,0.5,<12 s,20,1,0.05
+ensemble rank + postprocessing,0.5,>=120 s,121,70,0.5785123966942148
+ensemble rank + postprocessing,0.5,12-30 s,166,3,0.018072289156626505
+ensemble rank + postprocessing,0.5,30-60 s,92,10,0.10869565217391304
+ensemble rank + postprocessing,0.5,60-120 s,93,41,0.44086021505376344
+ensemble rank + postprocessing,0.5,<12 s,20,1,0.05
+ensemble vote2,0.5,>=120 s,121,65,0.5371900826446281
+ensemble vote2,0.5,12-30 s,166,1,0.006024096385542169
+ensemble vote2,0.5,30-60 s,92,7,0.07608695652173914
+ensemble vote2,0.5,60-120 s,93,36,0.3870967741935484
+ensemble vote2,0.5,<12 s,20,0,0.0
+ensemble vote2 + postprocessing,0.5,>=120 s,121,68,0.5619834710743802
+ensemble vote2 + postprocessing,0.5,12-30 s,166,5,0.030120481927710843
+ensemble vote2 + postprocessing,0.5,30-60 s,92,8,0.08695652173913043
+ensemble vote2 + postprocessing,0.5,60-120 s,93,39,0.41935483870967744
+ensemble vote2 + postprocessing,0.5,<12 s,20,2,0.1
+ensemble best,0.5,>=120 s,121,67,0.5537190082644629
+ensemble best,0.5,12-30 s,166,1,0.006024096385542169
+ensemble best,0.5,30-60 s,92,10,0.10869565217391304
+ensemble best,0.5,60-120 s,93,41,0.44086021505376344
+ensemble best,0.5,<12 s,20,1,0.05
+ensemble best + postprocessing,0.5,>=120 s,121,69,0.5702479338842975
+ensemble best + postprocessing,0.5,12-30 s,166,3,0.018072289156626505
+ensemble best + postprocessing,0.5,30-60 s,92,9,0.09782608695652174
+ensemble best + postprocessing,0.5,60-120 s,93,45,0.4838709677419355
+ensemble best + postprocessing,0.5,<12 s,20,2,0.1
+"SVC, earlier grid",1.0,>=120 s,121,66,0.5454545454545454
+"SVC, earlier grid",1.0,12-30 s,166,7,0.04216867469879518
+"SVC, earlier grid",1.0,30-60 s,92,10,0.10869565217391304
+"SVC, earlier grid",1.0,60-120 s,93,42,0.45161290322580644
+"SVC, earlier grid",1.0,<12 s,20,1,0.05
+"SVC, earlier grid + postprocessing",1.0,>=120 s,121,73,0.6033057851239669
+"SVC, earlier grid + postprocessing",1.0,12-30 s,166,23,0.13855421686746988
+"SVC, earlier grid + postprocessing",1.0,30-60 s,92,19,0.20652173913043478
+"SVC, earlier grid + postprocessing",1.0,60-120 s,93,46,0.4946236559139785
+"SVC, earlier grid + postprocessing",1.0,<12 s,20,4,0.2
+"SVC, earlier grid",0.5,>=120 s,121,62,0.512396694214876
+"SVC, earlier grid",0.5,12-30 s,166,2,0.012048192771084338
+"SVC, earlier grid",0.5,30-60 s,92,8,0.08695652173913043
+"SVC, earlier grid",0.5,60-120 s,93,35,0.3763440860215054
+"SVC, earlier grid",0.5,<12 s,20,1,0.05
+"SVC, earlier grid + postprocessing",0.5,>=120 s,121,68,0.5619834710743802
+"SVC, earlier grid + postprocessing",0.5,12-30 s,166,7,0.04216867469879518
+"SVC, earlier grid + postprocessing",0.5,30-60 s,92,11,0.11956521739130435
+"SVC, earlier grid + postprocessing",0.5,60-120 s,93,39,0.41935483870967744
+"SVC, earlier grid + postprocessing",0.5,<12 s,20,3,0.15

@@ -1,0 +1,1261 @@
+model,protocol,fa_target,method,duration_bin,outcome,n_events,share_of_events,share_of_missed
+ConvLSTM,majority,1.0,baseline,<12 s,detected,0,0.0,
+ConvLSTM,majority,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,<12 s,"high, below threshold",5,0.25,0.25
+ConvLSTM,majority,1.0,baseline,<12 s,low score,15,0.75,0.75
+ConvLSTM,majority,1.0,baseline,12-30 s,detected,3,0.018072289156626505,
+ConvLSTM,majority,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,12-30 s,"high, below threshold",65,0.39156626506024095,0.3987730061349693
+ConvLSTM,majority,1.0,baseline,12-30 s,low score,98,0.5903614457831325,0.6012269938650306
+ConvLSTM,majority,1.0,baseline,30-60 s,detected,4,0.043478260869565216,
+ConvLSTM,majority,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,30-60 s,"high, below threshold",51,0.5543478260869565,0.5795454545454546
+ConvLSTM,majority,1.0,baseline,30-60 s,low score,37,0.40217391304347827,0.42045454545454547
+ConvLSTM,majority,1.0,baseline,60-120 s,detected,29,0.3118279569892473,
+ConvLSTM,majority,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,60-120 s,"high, below threshold",48,0.5161290322580645,0.75
+ConvLSTM,majority,1.0,baseline,60-120 s,low score,16,0.17204301075268819,0.25
+ConvLSTM,majority,1.0,baseline,>=120 s,detected,59,0.48760330578512395,
+ConvLSTM,majority,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,>=120 s,"high, below threshold",53,0.4380165289256198,0.8548387096774194
+ConvLSTM,majority,1.0,baseline,>=120 s,low score,9,0.0743801652892562,0.14516129032258066
+ConvLSTM,majority,1.0,baseline,< 60 s,detected,7,0.025179856115107913,
+ConvLSTM,majority,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,< 60 s,"high, below threshold",121,0.4352517985611511,0.44649446494464945
+ConvLSTM,majority,1.0,baseline,< 60 s,low score,150,0.539568345323741,0.5535055350553506
+ConvLSTM,majority,1.0,baseline,all,detected,95,0.19308943089430894,
+ConvLSTM,majority,1.0,baseline,all,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,baseline,all,"high, below threshold",222,0.45121951219512196,0.5591939546599496
+ConvLSTM,majority,1.0,baseline,all,low score,175,0.3556910569105691,0.44080604534005036
+ConvLSTM,majority,1.0,postprocessed,<12 s,detected,2,0.1,
+ConvLSTM,majority,1.0,postprocessed,<12 s,removed by min duration,1,0.05,0.05555555555555555
+ConvLSTM,majority,1.0,postprocessed,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,postprocessed,<12 s,"high, below threshold",2,0.1,0.1111111111111111
+ConvLSTM,majority,1.0,postprocessed,<12 s,low score,15,0.75,0.8333333333333334
+ConvLSTM,majority,1.0,postprocessed,12-30 s,detected,10,0.060240963855421686,
+ConvLSTM,majority,1.0,postprocessed,12-30 s,removed by min duration,12,0.07228915662650602,0.07692307692307693
+ConvLSTM,majority,1.0,postprocessed,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,1.0,postprocessed,12-30 s,"high, below threshold",46,0.27710843373493976,0.2948717948717949
+ConvLSTM,majority,1.0,postprocessed,12-30 s,low score,98,0.5903614457831325,0.6282051282051282
+ConvLSTM,majority,1.0,postprocessed,30-60 s,detected,18,0.1956521739130435,
+ConvLSTM,majority,1.0,postprocessed,30-60 s,removed by min duration,6,0.06521739130434782,0.08108108108108109
+ConvLSTM,majority,1.0,postprocessed,30-60 s,lost to smoothing,4,0.043478260869565216,0.05405405405405406
+ConvLSTM,majority,1.0,postprocessed,30-60 s,"high, below threshold",27,0.29347826086956524,0.36486486486486486
+ConvLSTM,majority,1.0,postprocessed,30-60 s,low score,37,0.40217391304347827,0.5
+ConvLSTM,majority,1.0,postprocessed,60-120 s,detected,49,0.5268817204301075,
+ConvLSTM,majority,1.0,postprocessed,60-120 s,removed by min duration,8,0.08602150537634409,0.18181818181818182
+ConvLSTM,majority,1.0,postprocessed,60-120 s,lost to smoothing,5,0.053763440860215055,0.11363636363636363
+ConvLSTM,majority,1.0,postprocessed,60-120 s,"high, below threshold",15,0.16129032258064516,0.3409090909090909
+ConvLSTM,majority,1.0,postprocessed,60-120 s,low score,16,0.17204301075268819,0.36363636363636365
+ConvLSTM,majority,1.0,postprocessed,>=120 s,detected,73,0.6033057851239669,
+ConvLSTM,majority,1.0,postprocessed,>=120 s,removed by min duration,11,0.09090909090909091,0.22916666666666666
+ConvLSTM,majority,1.0,postprocessed,>=120 s,lost to smoothing,4,0.03305785123966942,0.08333333333333333
+ConvLSTM,majority,1.0,postprocessed,>=120 s,"high, below threshold",24,0.19834710743801653,0.5
+ConvLSTM,majority,1.0,postprocessed,>=120 s,low score,9,0.0743801652892562,0.1875
+ConvLSTM,majority,1.0,postprocessed,< 60 s,detected,30,0.1079136690647482,
+ConvLSTM,majority,1.0,postprocessed,< 60 s,removed by min duration,19,0.0683453237410072,0.07661290322580645
+ConvLSTM,majority,1.0,postprocessed,< 60 s,lost to smoothing,4,0.014388489208633094,0.016129032258064516
+ConvLSTM,majority,1.0,postprocessed,< 60 s,"high, below threshold",75,0.2697841726618705,0.3024193548387097
+ConvLSTM,majority,1.0,postprocessed,< 60 s,low score,150,0.539568345323741,0.6048387096774194
+ConvLSTM,majority,1.0,postprocessed,all,detected,152,0.3089430894308943,
+ConvLSTM,majority,1.0,postprocessed,all,removed by min duration,38,0.07723577235772358,0.11176470588235295
+ConvLSTM,majority,1.0,postprocessed,all,lost to smoothing,13,0.026422764227642278,0.03823529411764706
+ConvLSTM,majority,1.0,postprocessed,all,"high, below threshold",114,0.23170731707317074,0.3352941176470588
+ConvLSTM,majority,1.0,postprocessed,all,low score,175,0.3556910569105691,0.5147058823529411
+ConvLSTM,majority,0.5,baseline,<12 s,detected,0,0.0,
+ConvLSTM,majority,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,<12 s,"high, below threshold",5,0.25,0.25
+ConvLSTM,majority,0.5,baseline,<12 s,low score,15,0.75,0.75
+ConvLSTM,majority,0.5,baseline,12-30 s,detected,3,0.018072289156626505,
+ConvLSTM,majority,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,12-30 s,"high, below threshold",65,0.39156626506024095,0.3987730061349693
+ConvLSTM,majority,0.5,baseline,12-30 s,low score,98,0.5903614457831325,0.6012269938650306
+ConvLSTM,majority,0.5,baseline,30-60 s,detected,4,0.043478260869565216,
+ConvLSTM,majority,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,30-60 s,"high, below threshold",51,0.5543478260869565,0.5795454545454546
+ConvLSTM,majority,0.5,baseline,30-60 s,low score,37,0.40217391304347827,0.42045454545454547
+ConvLSTM,majority,0.5,baseline,60-120 s,detected,29,0.3118279569892473,
+ConvLSTM,majority,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,60-120 s,"high, below threshold",48,0.5161290322580645,0.75
+ConvLSTM,majority,0.5,baseline,60-120 s,low score,16,0.17204301075268819,0.25
+ConvLSTM,majority,0.5,baseline,>=120 s,detected,59,0.48760330578512395,
+ConvLSTM,majority,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,>=120 s,"high, below threshold",53,0.4380165289256198,0.8548387096774194
+ConvLSTM,majority,0.5,baseline,>=120 s,low score,9,0.0743801652892562,0.14516129032258066
+ConvLSTM,majority,0.5,baseline,< 60 s,detected,7,0.025179856115107913,
+ConvLSTM,majority,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,< 60 s,"high, below threshold",121,0.4352517985611511,0.44649446494464945
+ConvLSTM,majority,0.5,baseline,< 60 s,low score,150,0.539568345323741,0.5535055350553506
+ConvLSTM,majority,0.5,baseline,all,detected,95,0.19308943089430894,
+ConvLSTM,majority,0.5,baseline,all,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,0.5,baseline,all,"high, below threshold",222,0.45121951219512196,0.5591939546599496
+ConvLSTM,majority,0.5,baseline,all,low score,175,0.3556910569105691,0.44080604534005036
+ConvLSTM,majority,0.5,postprocessed,<12 s,detected,1,0.05,
+ConvLSTM,majority,0.5,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+ConvLSTM,majority,0.5,postprocessed,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,majority,0.5,postprocessed,<12 s,"high, below threshold",4,0.2,0.21052631578947367
+ConvLSTM,majority,0.5,postprocessed,<12 s,low score,15,0.75,0.7894736842105263
+ConvLSTM,majority,0.5,postprocessed,12-30 s,detected,9,0.05421686746987952,
+ConvLSTM,majority,0.5,postprocessed,12-30 s,removed by min duration,1,0.006024096385542169,0.006369426751592357
+ConvLSTM,majority,0.5,postprocessed,12-30 s,lost to smoothing,2,0.012048192771084338,0.012738853503184714
+ConvLSTM,majority,0.5,postprocessed,12-30 s,"high, below threshold",56,0.3373493975903614,0.35668789808917195
+ConvLSTM,majority,0.5,postprocessed,12-30 s,low score,98,0.5903614457831325,0.6242038216560509
+ConvLSTM,majority,0.5,postprocessed,30-60 s,detected,12,0.13043478260869565,
+ConvLSTM,majority,0.5,postprocessed,30-60 s,removed by min duration,2,0.021739130434782608,0.025
+ConvLSTM,majority,0.5,postprocessed,30-60 s,lost to smoothing,5,0.05434782608695652,0.0625
+ConvLSTM,majority,0.5,postprocessed,30-60 s,"high, below threshold",36,0.391304347826087,0.45
+ConvLSTM,majority,0.5,postprocessed,30-60 s,low score,37,0.40217391304347827,0.4625
+ConvLSTM,majority,0.5,postprocessed,60-120 s,detected,43,0.46236559139784944,
+ConvLSTM,majority,0.5,postprocessed,60-120 s,removed by min duration,2,0.021505376344086023,0.04
+ConvLSTM,majority,0.5,postprocessed,60-120 s,lost to smoothing,3,0.03225806451612903,0.06
+ConvLSTM,majority,0.5,postprocessed,60-120 s,"high, below threshold",29,0.3118279569892473,0.58
+ConvLSTM,majority,0.5,postprocessed,60-120 s,low score,16,0.17204301075268819,0.32
+ConvLSTM,majority,0.5,postprocessed,>=120 s,detected,72,0.5950413223140496,
+ConvLSTM,majority,0.5,postprocessed,>=120 s,removed by min duration,3,0.024793388429752067,0.061224489795918366
+ConvLSTM,majority,0.5,postprocessed,>=120 s,lost to smoothing,4,0.03305785123966942,0.08163265306122448
+ConvLSTM,majority,0.5,postprocessed,>=120 s,"high, below threshold",33,0.2727272727272727,0.673469387755102
+ConvLSTM,majority,0.5,postprocessed,>=120 s,low score,9,0.0743801652892562,0.1836734693877551
+ConvLSTM,majority,0.5,postprocessed,< 60 s,detected,22,0.07913669064748201,
+ConvLSTM,majority,0.5,postprocessed,< 60 s,removed by min duration,3,0.01079136690647482,0.01171875
+ConvLSTM,majority,0.5,postprocessed,< 60 s,lost to smoothing,7,0.025179856115107913,0.02734375
+ConvLSTM,majority,0.5,postprocessed,< 60 s,"high, below threshold",96,0.34532374100719426,0.375
+ConvLSTM,majority,0.5,postprocessed,< 60 s,low score,150,0.539568345323741,0.5859375
+ConvLSTM,majority,0.5,postprocessed,all,detected,137,0.2784552845528455,
+ConvLSTM,majority,0.5,postprocessed,all,removed by min duration,8,0.016260162601626018,0.022535211267605635
+ConvLSTM,majority,0.5,postprocessed,all,lost to smoothing,14,0.028455284552845527,0.03943661971830986
+ConvLSTM,majority,0.5,postprocessed,all,"high, below threshold",158,0.32113821138211385,0.4450704225352113
+ConvLSTM,majority,0.5,postprocessed,all,low score,175,0.3556910569105691,0.49295774647887325
+ConvLSTM,unanimous,1.0,baseline,<12 s,detected,1,0.043478260869565216,
+ConvLSTM,unanimous,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,<12 s,"high, below threshold",6,0.2608695652173913,0.2727272727272727
+ConvLSTM,unanimous,1.0,baseline,<12 s,low score,16,0.6956521739130435,0.7272727272727273
+ConvLSTM,unanimous,1.0,baseline,12-30 s,detected,1,0.010869565217391304,
+ConvLSTM,unanimous,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,12-30 s,"high, below threshold",41,0.44565217391304346,0.45054945054945056
+ConvLSTM,unanimous,1.0,baseline,12-30 s,low score,50,0.5434782608695652,0.5494505494505495
+ConvLSTM,unanimous,1.0,baseline,30-60 s,detected,6,0.10909090909090909,
+ConvLSTM,unanimous,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,30-60 s,"high, below threshold",26,0.4727272727272727,0.5306122448979592
+ConvLSTM,unanimous,1.0,baseline,30-60 s,low score,23,0.41818181818181815,0.46938775510204084
+ConvLSTM,unanimous,1.0,baseline,60-120 s,detected,30,0.4166666666666667,
+ConvLSTM,unanimous,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,60-120 s,"high, below threshold",35,0.4861111111111111,0.8333333333333334
+ConvLSTM,unanimous,1.0,baseline,60-120 s,low score,7,0.09722222222222222,0.16666666666666666
+ConvLSTM,unanimous,1.0,baseline,>=120 s,detected,52,0.5148514851485149,
+ConvLSTM,unanimous,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,>=120 s,"high, below threshold",43,0.42574257425742573,0.8775510204081632
+ConvLSTM,unanimous,1.0,baseline,>=120 s,low score,6,0.0594059405940594,0.12244897959183673
+ConvLSTM,unanimous,1.0,baseline,< 60 s,detected,8,0.047058823529411764,
+ConvLSTM,unanimous,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,< 60 s,"high, below threshold",73,0.4294117647058823,0.4506172839506173
+ConvLSTM,unanimous,1.0,baseline,< 60 s,low score,89,0.5235294117647059,0.5493827160493827
+ConvLSTM,unanimous,1.0,baseline,all,detected,90,0.26239067055393583,
+ConvLSTM,unanimous,1.0,baseline,all,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,baseline,all,"high, below threshold",151,0.4402332361516035,0.5968379446640316
+ConvLSTM,unanimous,1.0,baseline,all,low score,102,0.29737609329446063,0.4031620553359684
+ConvLSTM,unanimous,1.0,postprocessed,<12 s,detected,1,0.043478260869565216,
+ConvLSTM,unanimous,1.0,postprocessed,<12 s,removed by min duration,1,0.043478260869565216,0.045454545454545456
+ConvLSTM,unanimous,1.0,postprocessed,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,postprocessed,<12 s,"high, below threshold",5,0.21739130434782608,0.22727272727272727
+ConvLSTM,unanimous,1.0,postprocessed,<12 s,low score,16,0.6956521739130435,0.7272727272727273
+ConvLSTM,unanimous,1.0,postprocessed,12-30 s,detected,3,0.03260869565217391,
+ConvLSTM,unanimous,1.0,postprocessed,12-30 s,removed by min duration,4,0.043478260869565216,0.0449438202247191
+ConvLSTM,unanimous,1.0,postprocessed,12-30 s,lost to smoothing,1,0.010869565217391304,0.011235955056179775
+ConvLSTM,unanimous,1.0,postprocessed,12-30 s,"high, below threshold",34,0.3695652173913043,0.38202247191011235
+ConvLSTM,unanimous,1.0,postprocessed,12-30 s,low score,50,0.5434782608695652,0.5617977528089888
+ConvLSTM,unanimous,1.0,postprocessed,30-60 s,detected,12,0.21818181818181817,
+ConvLSTM,unanimous,1.0,postprocessed,30-60 s,removed by min duration,3,0.05454545454545454,0.06976744186046512
+ConvLSTM,unanimous,1.0,postprocessed,30-60 s,lost to smoothing,2,0.03636363636363636,0.046511627906976744
+ConvLSTM,unanimous,1.0,postprocessed,30-60 s,"high, below threshold",15,0.2727272727272727,0.3488372093023256
+ConvLSTM,unanimous,1.0,postprocessed,30-60 s,low score,23,0.41818181818181815,0.5348837209302325
+ConvLSTM,unanimous,1.0,postprocessed,60-120 s,detected,41,0.5694444444444444,
+ConvLSTM,unanimous,1.0,postprocessed,60-120 s,removed by min duration,6,0.08333333333333333,0.1935483870967742
+ConvLSTM,unanimous,1.0,postprocessed,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,1.0,postprocessed,60-120 s,"high, below threshold",18,0.25,0.5806451612903226
+ConvLSTM,unanimous,1.0,postprocessed,60-120 s,low score,7,0.09722222222222222,0.22580645161290322
+ConvLSTM,unanimous,1.0,postprocessed,>=120 s,detected,61,0.6039603960396039,
+ConvLSTM,unanimous,1.0,postprocessed,>=120 s,removed by min duration,9,0.0891089108910891,0.225
+ConvLSTM,unanimous,1.0,postprocessed,>=120 s,lost to smoothing,1,0.009900990099009901,0.025
+ConvLSTM,unanimous,1.0,postprocessed,>=120 s,"high, below threshold",24,0.2376237623762376,0.6
+ConvLSTM,unanimous,1.0,postprocessed,>=120 s,low score,6,0.0594059405940594,0.15
+ConvLSTM,unanimous,1.0,postprocessed,< 60 s,detected,16,0.09411764705882353,
+ConvLSTM,unanimous,1.0,postprocessed,< 60 s,removed by min duration,8,0.047058823529411764,0.05194805194805195
+ConvLSTM,unanimous,1.0,postprocessed,< 60 s,lost to smoothing,3,0.01764705882352941,0.01948051948051948
+ConvLSTM,unanimous,1.0,postprocessed,< 60 s,"high, below threshold",54,0.3176470588235294,0.35064935064935066
+ConvLSTM,unanimous,1.0,postprocessed,< 60 s,low score,89,0.5235294117647059,0.577922077922078
+ConvLSTM,unanimous,1.0,postprocessed,all,detected,118,0.34402332361516036,
+ConvLSTM,unanimous,1.0,postprocessed,all,removed by min duration,23,0.06705539358600583,0.10222222222222223
+ConvLSTM,unanimous,1.0,postprocessed,all,lost to smoothing,4,0.011661807580174927,0.017777777777777778
+ConvLSTM,unanimous,1.0,postprocessed,all,"high, below threshold",96,0.27988338192419826,0.4266666666666667
+ConvLSTM,unanimous,1.0,postprocessed,all,low score,102,0.29737609329446063,0.4533333333333333
+ConvLSTM,unanimous,0.5,baseline,<12 s,detected,1,0.043478260869565216,
+ConvLSTM,unanimous,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,<12 s,"high, below threshold",6,0.2608695652173913,0.2727272727272727
+ConvLSTM,unanimous,0.5,baseline,<12 s,low score,16,0.6956521739130435,0.7272727272727273
+ConvLSTM,unanimous,0.5,baseline,12-30 s,detected,1,0.010869565217391304,
+ConvLSTM,unanimous,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,12-30 s,"high, below threshold",41,0.44565217391304346,0.45054945054945056
+ConvLSTM,unanimous,0.5,baseline,12-30 s,low score,50,0.5434782608695652,0.5494505494505495
+ConvLSTM,unanimous,0.5,baseline,30-60 s,detected,6,0.10909090909090909,
+ConvLSTM,unanimous,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,30-60 s,"high, below threshold",26,0.4727272727272727,0.5306122448979592
+ConvLSTM,unanimous,0.5,baseline,30-60 s,low score,23,0.41818181818181815,0.46938775510204084
+ConvLSTM,unanimous,0.5,baseline,60-120 s,detected,30,0.4166666666666667,
+ConvLSTM,unanimous,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,60-120 s,"high, below threshold",35,0.4861111111111111,0.8333333333333334
+ConvLSTM,unanimous,0.5,baseline,60-120 s,low score,7,0.09722222222222222,0.16666666666666666
+ConvLSTM,unanimous,0.5,baseline,>=120 s,detected,52,0.5148514851485149,
+ConvLSTM,unanimous,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,>=120 s,"high, below threshold",43,0.42574257425742573,0.8775510204081632
+ConvLSTM,unanimous,0.5,baseline,>=120 s,low score,6,0.0594059405940594,0.12244897959183673
+ConvLSTM,unanimous,0.5,baseline,< 60 s,detected,8,0.047058823529411764,
+ConvLSTM,unanimous,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,< 60 s,"high, below threshold",73,0.4294117647058823,0.4506172839506173
+ConvLSTM,unanimous,0.5,baseline,< 60 s,low score,89,0.5235294117647059,0.5493827160493827
+ConvLSTM,unanimous,0.5,baseline,all,detected,90,0.26239067055393583,
+ConvLSTM,unanimous,0.5,baseline,all,removed by min duration,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+ConvLSTM,unanimous,0.5,baseline,all,"high, below threshold",151,0.4402332361516035,0.5968379446640316
+ConvLSTM,unanimous,0.5,baseline,all,low score,102,0.29737609329446063,0.4031620553359684
+ConvLSTM,unanimous,0.5,postprocessed,<12 s,detected,0,0.0,
+ConvLSTM,unanimous,0.5,postprocessed,<12 s,removed by min duration,1,0.043478260869565216,0.043478260869565216
+ConvLSTM,unanimous,0.5,postprocessed,<12 s,lost to smoothing,1,0.043478260869565216,0.043478260869565216
+ConvLSTM,unanimous,0.5,postprocessed,<12 s,"high, below threshold",5,0.21739130434782608,0.21739130434782608
+ConvLSTM,unanimous,0.5,postprocessed,<12 s,low score,16,0.6956521739130435,0.6956521739130435
+ConvLSTM,unanimous,0.5,postprocessed,12-30 s,detected,1,0.010869565217391304,
+ConvLSTM,unanimous,0.5,postprocessed,12-30 s,removed by min duration,2,0.021739130434782608,0.02197802197802198
+ConvLSTM,unanimous,0.5,postprocessed,12-30 s,lost to smoothing,6,0.06521739130434782,0.06593406593406594
+ConvLSTM,unanimous,0.5,postprocessed,12-30 s,"high, below threshold",33,0.358695652173913,0.3626373626373626
+ConvLSTM,unanimous,0.5,postprocessed,12-30 s,low score,50,0.5434782608695652,0.5494505494505495
+ConvLSTM,unanimous,0.5,postprocessed,30-60 s,detected,7,0.12727272727272726,
+ConvLSTM,unanimous,0.5,postprocessed,30-60 s,removed by min duration,4,0.07272727272727272,0.08333333333333333
+ConvLSTM,unanimous,0.5,postprocessed,30-60 s,lost to smoothing,6,0.10909090909090909,0.125
+ConvLSTM,unanimous,0.5,postprocessed,30-60 s,"high, below threshold",15,0.2727272727272727,0.3125
+ConvLSTM,unanimous,0.5,postprocessed,30-60 s,low score,23,0.41818181818181815,0.4791666666666667
+ConvLSTM,unanimous,0.5,postprocessed,60-120 s,detected,38,0.5277777777777778,
+ConvLSTM,unanimous,0.5,postprocessed,60-120 s,removed by min duration,2,0.027777777777777776,0.058823529411764705
+ConvLSTM,unanimous,0.5,postprocessed,60-120 s,lost to smoothing,8,0.1111111111111111,0.23529411764705882
+ConvLSTM,unanimous,0.5,postprocessed,60-120 s,"high, below threshold",17,0.2361111111111111,0.5
+ConvLSTM,unanimous,0.5,postprocessed,60-120 s,low score,7,0.09722222222222222,0.20588235294117646
+ConvLSTM,unanimous,0.5,postprocessed,>=120 s,detected,60,0.594059405940594,
+ConvLSTM,unanimous,0.5,postprocessed,>=120 s,removed by min duration,3,0.0297029702970297,0.07317073170731707
+ConvLSTM,unanimous,0.5,postprocessed,>=120 s,lost to smoothing,10,0.09900990099009901,0.24390243902439024
+ConvLSTM,unanimous,0.5,postprocessed,>=120 s,"high, below threshold",22,0.21782178217821782,0.5365853658536586
+ConvLSTM,unanimous,0.5,postprocessed,>=120 s,low score,6,0.0594059405940594,0.14634146341463414
+ConvLSTM,unanimous,0.5,postprocessed,< 60 s,detected,8,0.047058823529411764,
+ConvLSTM,unanimous,0.5,postprocessed,< 60 s,removed by min duration,7,0.041176470588235294,0.043209876543209874
+ConvLSTM,unanimous,0.5,postprocessed,< 60 s,lost to smoothing,13,0.07647058823529412,0.08024691358024691
+ConvLSTM,unanimous,0.5,postprocessed,< 60 s,"high, below threshold",53,0.31176470588235294,0.3271604938271605
+ConvLSTM,unanimous,0.5,postprocessed,< 60 s,low score,89,0.5235294117647059,0.5493827160493827
+ConvLSTM,unanimous,0.5,postprocessed,all,detected,106,0.30903790087463556,
+ConvLSTM,unanimous,0.5,postprocessed,all,removed by min duration,12,0.03498542274052478,0.05063291139240506
+ConvLSTM,unanimous,0.5,postprocessed,all,lost to smoothing,31,0.09037900874635568,0.1308016877637131
+ConvLSTM,unanimous,0.5,postprocessed,all,"high, below threshold",92,0.26822157434402333,0.3881856540084388
+ConvLSTM,unanimous,0.5,postprocessed,all,low score,102,0.29737609329446063,0.43037974683544306
+ConvLSTM,published,1.0,baseline,<12 s,detected,1,0.1,
+ConvLSTM,published,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,<12 s,"high, below threshold",3,0.3,0.3333333333333333
+ConvLSTM,published,1.0,baseline,<12 s,low score,6,0.6,0.6666666666666666
+ConvLSTM,published,1.0,baseline,12-30 s,detected,1,0.010869565217391304,
+ConvLSTM,published,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,12-30 s,"high, below threshold",41,0.44565217391304346,0.45054945054945056
+ConvLSTM,published,1.0,baseline,12-30 s,low score,50,0.5434782608695652,0.5494505494505495
+ConvLSTM,published,1.0,baseline,30-60 s,detected,7,0.12727272727272726,
+ConvLSTM,published,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,30-60 s,"high, below threshold",25,0.45454545454545453,0.5208333333333334
+ConvLSTM,published,1.0,baseline,30-60 s,low score,23,0.41818181818181815,0.4791666666666667
+ConvLSTM,published,1.0,baseline,60-120 s,detected,30,0.4166666666666667,
+ConvLSTM,published,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,60-120 s,"high, below threshold",35,0.4861111111111111,0.8333333333333334
+ConvLSTM,published,1.0,baseline,60-120 s,low score,7,0.09722222222222222,0.16666666666666666
+ConvLSTM,published,1.0,baseline,>=120 s,detected,53,0.5247524752475248,
+ConvLSTM,published,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,>=120 s,"high, below threshold",42,0.4158415841584158,0.875
+ConvLSTM,published,1.0,baseline,>=120 s,low score,6,0.0594059405940594,0.125
+ConvLSTM,published,1.0,baseline,< 60 s,detected,9,0.05732484076433121,
+ConvLSTM,published,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,< 60 s,"high, below threshold",69,0.4394904458598726,0.46621621621621623
+ConvLSTM,published,1.0,baseline,< 60 s,low score,79,0.5031847133757962,0.5337837837837838
+ConvLSTM,published,1.0,baseline,all,detected,92,0.2787878787878788,
+ConvLSTM,published,1.0,baseline,all,removed by min duration,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,baseline,all,"high, below threshold",146,0.44242424242424244,0.6134453781512605
+ConvLSTM,published,1.0,baseline,all,low score,92,0.2787878787878788,0.3865546218487395
+ConvLSTM,published,1.0,postprocessed,<12 s,detected,1,0.1,
+ConvLSTM,published,1.0,postprocessed,<12 s,removed by min duration,1,0.1,0.1111111111111111
+ConvLSTM,published,1.0,postprocessed,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,postprocessed,<12 s,"high, below threshold",2,0.2,0.2222222222222222
+ConvLSTM,published,1.0,postprocessed,<12 s,low score,6,0.6,0.6666666666666666
+ConvLSTM,published,1.0,postprocessed,12-30 s,detected,6,0.06521739130434782,
+ConvLSTM,published,1.0,postprocessed,12-30 s,removed by min duration,10,0.10869565217391304,0.11627906976744186
+ConvLSTM,published,1.0,postprocessed,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,postprocessed,12-30 s,"high, below threshold",26,0.2826086956521739,0.3023255813953488
+ConvLSTM,published,1.0,postprocessed,12-30 s,low score,50,0.5434782608695652,0.5813953488372093
+ConvLSTM,published,1.0,postprocessed,30-60 s,detected,13,0.23636363636363636,
+ConvLSTM,published,1.0,postprocessed,30-60 s,removed by min duration,6,0.10909090909090909,0.14285714285714285
+ConvLSTM,published,1.0,postprocessed,30-60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,postprocessed,30-60 s,"high, below threshold",13,0.23636363636363636,0.30952380952380953
+ConvLSTM,published,1.0,postprocessed,30-60 s,low score,23,0.41818181818181815,0.5476190476190477
+ConvLSTM,published,1.0,postprocessed,60-120 s,detected,44,0.6111111111111112,
+ConvLSTM,published,1.0,postprocessed,60-120 s,removed by min duration,8,0.1111111111111111,0.2857142857142857
+ConvLSTM,published,1.0,postprocessed,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,postprocessed,60-120 s,"high, below threshold",13,0.18055555555555555,0.4642857142857143
+ConvLSTM,published,1.0,postprocessed,60-120 s,low score,7,0.09722222222222222,0.25
+ConvLSTM,published,1.0,postprocessed,>=120 s,detected,68,0.6732673267326733,
+ConvLSTM,published,1.0,postprocessed,>=120 s,removed by min duration,9,0.0891089108910891,0.2727272727272727
+ConvLSTM,published,1.0,postprocessed,>=120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,postprocessed,>=120 s,"high, below threshold",18,0.1782178217821782,0.5454545454545454
+ConvLSTM,published,1.0,postprocessed,>=120 s,low score,6,0.0594059405940594,0.18181818181818182
+ConvLSTM,published,1.0,postprocessed,< 60 s,detected,20,0.12738853503184713,
+ConvLSTM,published,1.0,postprocessed,< 60 s,removed by min duration,17,0.10828025477707007,0.12408759124087591
+ConvLSTM,published,1.0,postprocessed,< 60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,postprocessed,< 60 s,"high, below threshold",41,0.2611464968152866,0.29927007299270075
+ConvLSTM,published,1.0,postprocessed,< 60 s,low score,79,0.5031847133757962,0.5766423357664233
+ConvLSTM,published,1.0,postprocessed,all,detected,132,0.4,
+ConvLSTM,published,1.0,postprocessed,all,removed by min duration,34,0.10303030303030303,0.1717171717171717
+ConvLSTM,published,1.0,postprocessed,all,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,1.0,postprocessed,all,"high, below threshold",72,0.21818181818181817,0.36363636363636365
+ConvLSTM,published,1.0,postprocessed,all,low score,92,0.2787878787878788,0.46464646464646464
+ConvLSTM,published,0.5,baseline,<12 s,detected,1,0.1,
+ConvLSTM,published,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,<12 s,"high, below threshold",3,0.3,0.3333333333333333
+ConvLSTM,published,0.5,baseline,<12 s,low score,6,0.6,0.6666666666666666
+ConvLSTM,published,0.5,baseline,12-30 s,detected,1,0.010869565217391304,
+ConvLSTM,published,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,12-30 s,"high, below threshold",41,0.44565217391304346,0.45054945054945056
+ConvLSTM,published,0.5,baseline,12-30 s,low score,50,0.5434782608695652,0.5494505494505495
+ConvLSTM,published,0.5,baseline,30-60 s,detected,6,0.10909090909090909,
+ConvLSTM,published,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,30-60 s,"high, below threshold",26,0.4727272727272727,0.5306122448979592
+ConvLSTM,published,0.5,baseline,30-60 s,low score,23,0.41818181818181815,0.46938775510204084
+ConvLSTM,published,0.5,baseline,60-120 s,detected,30,0.4166666666666667,
+ConvLSTM,published,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,60-120 s,"high, below threshold",35,0.4861111111111111,0.8333333333333334
+ConvLSTM,published,0.5,baseline,60-120 s,low score,7,0.09722222222222222,0.16666666666666666
+ConvLSTM,published,0.5,baseline,>=120 s,detected,52,0.5148514851485149,
+ConvLSTM,published,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,>=120 s,"high, below threshold",43,0.42574257425742573,0.8775510204081632
+ConvLSTM,published,0.5,baseline,>=120 s,low score,6,0.0594059405940594,0.12244897959183673
+ConvLSTM,published,0.5,baseline,< 60 s,detected,8,0.050955414012738856,
+ConvLSTM,published,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,< 60 s,"high, below threshold",70,0.445859872611465,0.4697986577181208
+ConvLSTM,published,0.5,baseline,< 60 s,low score,79,0.5031847133757962,0.5302013422818792
+ConvLSTM,published,0.5,baseline,all,detected,90,0.2727272727272727,
+ConvLSTM,published,0.5,baseline,all,removed by min duration,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,baseline,all,"high, below threshold",148,0.4484848484848485,0.6166666666666667
+ConvLSTM,published,0.5,baseline,all,low score,92,0.2787878787878788,0.38333333333333336
+ConvLSTM,published,0.5,postprocessed,<12 s,detected,1,0.1,
+ConvLSTM,published,0.5,postprocessed,<12 s,removed by min duration,1,0.1,0.1111111111111111
+ConvLSTM,published,0.5,postprocessed,<12 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,postprocessed,<12 s,"high, below threshold",2,0.2,0.2222222222222222
+ConvLSTM,published,0.5,postprocessed,<12 s,low score,6,0.6,0.6666666666666666
+ConvLSTM,published,0.5,postprocessed,12-30 s,detected,5,0.05434782608695652,
+ConvLSTM,published,0.5,postprocessed,12-30 s,removed by min duration,10,0.10869565217391304,0.11494252873563218
+ConvLSTM,published,0.5,postprocessed,12-30 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,postprocessed,12-30 s,"high, below threshold",27,0.29347826086956524,0.3103448275862069
+ConvLSTM,published,0.5,postprocessed,12-30 s,low score,50,0.5434782608695652,0.5747126436781609
+ConvLSTM,published,0.5,postprocessed,30-60 s,detected,11,0.2,
+ConvLSTM,published,0.5,postprocessed,30-60 s,removed by min duration,6,0.10909090909090909,0.13636363636363635
+ConvLSTM,published,0.5,postprocessed,30-60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,postprocessed,30-60 s,"high, below threshold",15,0.2727272727272727,0.3409090909090909
+ConvLSTM,published,0.5,postprocessed,30-60 s,low score,23,0.41818181818181815,0.5227272727272727
+ConvLSTM,published,0.5,postprocessed,60-120 s,detected,43,0.5972222222222222,
+ConvLSTM,published,0.5,postprocessed,60-120 s,removed by min duration,7,0.09722222222222222,0.2413793103448276
+ConvLSTM,published,0.5,postprocessed,60-120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,postprocessed,60-120 s,"high, below threshold",15,0.20833333333333334,0.5172413793103449
+ConvLSTM,published,0.5,postprocessed,60-120 s,low score,7,0.09722222222222222,0.2413793103448276
+ConvLSTM,published,0.5,postprocessed,>=120 s,detected,64,0.6336633663366337,
+ConvLSTM,published,0.5,postprocessed,>=120 s,removed by min duration,11,0.10891089108910891,0.2972972972972973
+ConvLSTM,published,0.5,postprocessed,>=120 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,postprocessed,>=120 s,"high, below threshold",20,0.19801980198019803,0.5405405405405406
+ConvLSTM,published,0.5,postprocessed,>=120 s,low score,6,0.0594059405940594,0.16216216216216217
+ConvLSTM,published,0.5,postprocessed,< 60 s,detected,17,0.10828025477707007,
+ConvLSTM,published,0.5,postprocessed,< 60 s,removed by min duration,17,0.10828025477707007,0.12142857142857143
+ConvLSTM,published,0.5,postprocessed,< 60 s,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,postprocessed,< 60 s,"high, below threshold",44,0.2802547770700637,0.3142857142857143
+ConvLSTM,published,0.5,postprocessed,< 60 s,low score,79,0.5031847133757962,0.5642857142857143
+ConvLSTM,published,0.5,postprocessed,all,detected,124,0.37575757575757573,
+ConvLSTM,published,0.5,postprocessed,all,removed by min duration,35,0.10606060606060606,0.16990291262135923
+ConvLSTM,published,0.5,postprocessed,all,lost to smoothing,0,0.0,0.0
+ConvLSTM,published,0.5,postprocessed,all,"high, below threshold",79,0.23939393939393938,0.38349514563106796
+ConvLSTM,published,0.5,postprocessed,all,low score,92,0.2787878787878788,0.44660194174757284
+SVC,majority,1.0,baseline,<12 s,detected,1,0.05,
+SVC,majority,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+SVC,majority,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+SVC,majority,1.0,baseline,<12 s,"high, below threshold",8,0.4,0.42105263157894735
+SVC,majority,1.0,baseline,<12 s,low score,11,0.55,0.5789473684210527
+SVC,majority,1.0,baseline,12-30 s,detected,7,0.04216867469879518,
+SVC,majority,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+SVC,majority,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+SVC,majority,1.0,baseline,12-30 s,"high, below threshold",99,0.5963855421686747,0.6226415094339622
+SVC,majority,1.0,baseline,12-30 s,low score,60,0.3614457831325301,0.37735849056603776
+SVC,majority,1.0,baseline,30-60 s,detected,10,0.10869565217391304,
+SVC,majority,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+SVC,majority,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+SVC,majority,1.0,baseline,30-60 s,"high, below threshold",52,0.5652173913043478,0.6341463414634146
+SVC,majority,1.0,baseline,30-60 s,low score,30,0.32608695652173914,0.36585365853658536
+SVC,majority,1.0,baseline,60-120 s,detected,42,0.45161290322580644,
+SVC,majority,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+SVC,majority,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+SVC,majority,1.0,baseline,60-120 s,"high, below threshold",45,0.4838709677419355,0.8823529411764706
+SVC,majority,1.0,baseline,60-120 s,low score,6,0.06451612903225806,0.11764705882352941
+SVC,majority,1.0,baseline,>=120 s,detected,66,0.5454545454545454,
+SVC,majority,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+SVC,majority,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+SVC,majority,1.0,baseline,>=120 s,"high, below threshold",52,0.4297520661157025,0.9454545454545454
+SVC,majority,1.0,baseline,>=120 s,low score,3,0.024793388429752067,0.05454545454545454
+SVC,majority,1.0,baseline,< 60 s,detected,18,0.06474820143884892,
+SVC,majority,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+SVC,majority,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+SVC,majority,1.0,baseline,< 60 s,"high, below threshold",159,0.5719424460431655,0.6115384615384616
+SVC,majority,1.0,baseline,< 60 s,low score,101,0.36330935251798563,0.38846153846153847
+SVC,majority,1.0,baseline,all,detected,126,0.25609756097560976,
+SVC,majority,1.0,baseline,all,removed by min duration,0,0.0,0.0
+SVC,majority,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+SVC,majority,1.0,baseline,all,"high, below threshold",256,0.5203252032520326,0.6994535519125683
+SVC,majority,1.0,baseline,all,low score,110,0.22357723577235772,0.3005464480874317
+SVC,majority,1.0,postprocessed,<12 s,detected,4,0.2,
+SVC,majority,1.0,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+SVC,majority,1.0,postprocessed,<12 s,lost to smoothing,6,0.3,0.375
+SVC,majority,1.0,postprocessed,<12 s,"high, below threshold",0,0.0,0.0
+SVC,majority,1.0,postprocessed,<12 s,low score,10,0.5,0.625
+SVC,majority,1.0,postprocessed,12-30 s,detected,23,0.13855421686746988,
+SVC,majority,1.0,postprocessed,12-30 s,removed by min duration,13,0.0783132530120482,0.09090909090909091
+SVC,majority,1.0,postprocessed,12-30 s,lost to smoothing,63,0.3795180722891566,0.4405594405594406
+SVC,majority,1.0,postprocessed,12-30 s,"high, below threshold",8,0.04819277108433735,0.055944055944055944
+SVC,majority,1.0,postprocessed,12-30 s,low score,59,0.35542168674698793,0.4125874125874126
+SVC,majority,1.0,postprocessed,30-60 s,detected,19,0.20652173913043478,
+SVC,majority,1.0,postprocessed,30-60 s,removed by min duration,8,0.08695652173913043,0.1095890410958904
+SVC,majority,1.0,postprocessed,30-60 s,lost to smoothing,28,0.30434782608695654,0.3835616438356164
+SVC,majority,1.0,postprocessed,30-60 s,"high, below threshold",7,0.07608695652173914,0.0958904109589041
+SVC,majority,1.0,postprocessed,30-60 s,low score,30,0.32608695652173914,0.410958904109589
+SVC,majority,1.0,postprocessed,60-120 s,detected,46,0.4946236559139785,
+SVC,majority,1.0,postprocessed,60-120 s,removed by min duration,11,0.11827956989247312,0.23404255319148937
+SVC,majority,1.0,postprocessed,60-120 s,lost to smoothing,24,0.25806451612903225,0.5106382978723404
+SVC,majority,1.0,postprocessed,60-120 s,"high, below threshold",7,0.07526881720430108,0.14893617021276595
+SVC,majority,1.0,postprocessed,60-120 s,low score,5,0.053763440860215055,0.10638297872340426
+SVC,majority,1.0,postprocessed,>=120 s,detected,73,0.6033057851239669,
+SVC,majority,1.0,postprocessed,>=120 s,removed by min duration,10,0.08264462809917356,0.20833333333333334
+SVC,majority,1.0,postprocessed,>=120 s,lost to smoothing,30,0.24793388429752067,0.625
+SVC,majority,1.0,postprocessed,>=120 s,"high, below threshold",5,0.04132231404958678,0.10416666666666667
+SVC,majority,1.0,postprocessed,>=120 s,low score,3,0.024793388429752067,0.0625
+SVC,majority,1.0,postprocessed,< 60 s,detected,46,0.16546762589928057,
+SVC,majority,1.0,postprocessed,< 60 s,removed by min duration,21,0.07553956834532374,0.09051724137931035
+SVC,majority,1.0,postprocessed,< 60 s,lost to smoothing,97,0.3489208633093525,0.41810344827586204
+SVC,majority,1.0,postprocessed,< 60 s,"high, below threshold",15,0.0539568345323741,0.06465517241379311
+SVC,majority,1.0,postprocessed,< 60 s,low score,99,0.35611510791366907,0.4267241379310345
+SVC,majority,1.0,postprocessed,all,detected,165,0.3353658536585366,
+SVC,majority,1.0,postprocessed,all,removed by min duration,42,0.08536585365853659,0.12844036697247707
+SVC,majority,1.0,postprocessed,all,lost to smoothing,151,0.30691056910569103,0.4617737003058104
+SVC,majority,1.0,postprocessed,all,"high, below threshold",27,0.054878048780487805,0.08256880733944955
+SVC,majority,1.0,postprocessed,all,low score,107,0.21747967479674796,0.327217125382263
+SVC,majority,0.5,baseline,<12 s,detected,1,0.05,
+SVC,majority,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+SVC,majority,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+SVC,majority,0.5,baseline,<12 s,"high, below threshold",8,0.4,0.42105263157894735
+SVC,majority,0.5,baseline,<12 s,low score,11,0.55,0.5789473684210527
+SVC,majority,0.5,baseline,12-30 s,detected,2,0.012048192771084338,
+SVC,majority,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+SVC,majority,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+SVC,majority,0.5,baseline,12-30 s,"high, below threshold",104,0.6265060240963856,0.6341463414634146
+SVC,majority,0.5,baseline,12-30 s,low score,60,0.3614457831325301,0.36585365853658536
+SVC,majority,0.5,baseline,30-60 s,detected,8,0.08695652173913043,
+SVC,majority,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+SVC,majority,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+SVC,majority,0.5,baseline,30-60 s,"high, below threshold",54,0.5869565217391305,0.6428571428571429
+SVC,majority,0.5,baseline,30-60 s,low score,30,0.32608695652173914,0.35714285714285715
+SVC,majority,0.5,baseline,60-120 s,detected,35,0.3763440860215054,
+SVC,majority,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+SVC,majority,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+SVC,majority,0.5,baseline,60-120 s,"high, below threshold",52,0.5591397849462365,0.896551724137931
+SVC,majority,0.5,baseline,60-120 s,low score,6,0.06451612903225806,0.10344827586206896
+SVC,majority,0.5,baseline,>=120 s,detected,62,0.512396694214876,
+SVC,majority,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+SVC,majority,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+SVC,majority,0.5,baseline,>=120 s,"high, below threshold",56,0.4628099173553719,0.9491525423728814
+SVC,majority,0.5,baseline,>=120 s,low score,3,0.024793388429752067,0.05084745762711865
+SVC,majority,0.5,baseline,< 60 s,detected,11,0.039568345323741004,
+SVC,majority,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+SVC,majority,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+SVC,majority,0.5,baseline,< 60 s,"high, below threshold",166,0.5971223021582733,0.6217228464419475
+SVC,majority,0.5,baseline,< 60 s,low score,101,0.36330935251798563,0.3782771535580524
+SVC,majority,0.5,baseline,all,detected,108,0.21951219512195122,
+SVC,majority,0.5,baseline,all,removed by min duration,0,0.0,0.0
+SVC,majority,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+SVC,majority,0.5,baseline,all,"high, below threshold",274,0.556910569105691,0.7135416666666666
+SVC,majority,0.5,baseline,all,low score,110,0.22357723577235772,0.2864583333333333
+SVC,majority,0.5,postprocessed,<12 s,detected,3,0.15,
+SVC,majority,0.5,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+SVC,majority,0.5,postprocessed,<12 s,lost to smoothing,4,0.2,0.23529411764705882
+SVC,majority,0.5,postprocessed,<12 s,"high, below threshold",2,0.1,0.11764705882352941
+SVC,majority,0.5,postprocessed,<12 s,low score,11,0.55,0.6470588235294118
+SVC,majority,0.5,postprocessed,12-30 s,detected,7,0.04216867469879518,
+SVC,majority,0.5,postprocessed,12-30 s,removed by min duration,9,0.05421686746987952,0.05660377358490566
+SVC,majority,0.5,postprocessed,12-30 s,lost to smoothing,60,0.3614457831325301,0.37735849056603776
+SVC,majority,0.5,postprocessed,12-30 s,"high, below threshold",30,0.18072289156626506,0.18867924528301888
+SVC,majority,0.5,postprocessed,12-30 s,low score,60,0.3614457831325301,0.37735849056603776
+SVC,majority,0.5,postprocessed,30-60 s,detected,11,0.11956521739130435,
+SVC,majority,0.5,postprocessed,30-60 s,removed by min duration,8,0.08695652173913043,0.09876543209876543
+SVC,majority,0.5,postprocessed,30-60 s,lost to smoothing,32,0.34782608695652173,0.3950617283950617
+SVC,majority,0.5,postprocessed,30-60 s,"high, below threshold",11,0.11956521739130435,0.13580246913580246
+SVC,majority,0.5,postprocessed,30-60 s,low score,30,0.32608695652173914,0.37037037037037035
+SVC,majority,0.5,postprocessed,60-120 s,detected,39,0.41935483870967744,
+SVC,majority,0.5,postprocessed,60-120 s,removed by min duration,4,0.043010752688172046,0.07407407407407407
+SVC,majority,0.5,postprocessed,60-120 s,lost to smoothing,31,0.3333333333333333,0.5740740740740741
+SVC,majority,0.5,postprocessed,60-120 s,"high, below threshold",13,0.13978494623655913,0.24074074074074073
+SVC,majority,0.5,postprocessed,60-120 s,low score,6,0.06451612903225806,0.1111111111111111
+SVC,majority,0.5,postprocessed,>=120 s,detected,68,0.5619834710743802,
+SVC,majority,0.5,postprocessed,>=120 s,removed by min duration,4,0.03305785123966942,0.07547169811320754
+SVC,majority,0.5,postprocessed,>=120 s,lost to smoothing,37,0.30578512396694213,0.6981132075471698
+SVC,majority,0.5,postprocessed,>=120 s,"high, below threshold",9,0.0743801652892562,0.16981132075471697
+SVC,majority,0.5,postprocessed,>=120 s,low score,3,0.024793388429752067,0.05660377358490566
+SVC,majority,0.5,postprocessed,< 60 s,detected,21,0.07553956834532374,
+SVC,majority,0.5,postprocessed,< 60 s,removed by min duration,17,0.06115107913669065,0.06614785992217899
+SVC,majority,0.5,postprocessed,< 60 s,lost to smoothing,96,0.34532374100719426,0.3735408560311284
+SVC,majority,0.5,postprocessed,< 60 s,"high, below threshold",43,0.15467625899280577,0.16731517509727625
+SVC,majority,0.5,postprocessed,< 60 s,low score,101,0.36330935251798563,0.39299610894941633
+SVC,majority,0.5,postprocessed,all,detected,128,0.2601626016260163,
+SVC,majority,0.5,postprocessed,all,removed by min duration,25,0.0508130081300813,0.06868131868131869
+SVC,majority,0.5,postprocessed,all,lost to smoothing,164,0.3333333333333333,0.45054945054945056
+SVC,majority,0.5,postprocessed,all,"high, below threshold",65,0.13211382113821138,0.17857142857142858
+SVC,majority,0.5,postprocessed,all,low score,110,0.22357723577235772,0.3021978021978022
+SVC,unanimous,1.0,baseline,<12 s,detected,1,0.043478260869565216,
+SVC,unanimous,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,1.0,baseline,<12 s,"high, below threshold",6,0.2608695652173913,0.2727272727272727
+SVC,unanimous,1.0,baseline,<12 s,low score,16,0.6956521739130435,0.7272727272727273
+SVC,unanimous,1.0,baseline,12-30 s,detected,4,0.043478260869565216,
+SVC,unanimous,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,1.0,baseline,12-30 s,"high, below threshold",56,0.6086956521739131,0.6363636363636364
+SVC,unanimous,1.0,baseline,12-30 s,low score,32,0.34782608695652173,0.36363636363636365
+SVC,unanimous,1.0,baseline,30-60 s,detected,8,0.14545454545454545,
+SVC,unanimous,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,1.0,baseline,30-60 s,"high, below threshold",37,0.6727272727272727,0.7872340425531915
+SVC,unanimous,1.0,baseline,30-60 s,low score,10,0.18181818181818182,0.2127659574468085
+SVC,unanimous,1.0,baseline,60-120 s,detected,40,0.5555555555555556,
+SVC,unanimous,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,1.0,baseline,60-120 s,"high, below threshold",30,0.4166666666666667,0.9375
+SVC,unanimous,1.0,baseline,60-120 s,low score,2,0.027777777777777776,0.0625
+SVC,unanimous,1.0,baseline,>=120 s,detected,60,0.594059405940594,
+SVC,unanimous,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,1.0,baseline,>=120 s,"high, below threshold",38,0.37623762376237624,0.926829268292683
+SVC,unanimous,1.0,baseline,>=120 s,low score,3,0.0297029702970297,0.07317073170731707
+SVC,unanimous,1.0,baseline,< 60 s,detected,13,0.07647058823529412,
+SVC,unanimous,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,1.0,baseline,< 60 s,"high, below threshold",99,0.5823529411764706,0.6305732484076433
+SVC,unanimous,1.0,baseline,< 60 s,low score,58,0.3411764705882353,0.36942675159235666
+SVC,unanimous,1.0,baseline,all,detected,113,0.3294460641399417,
+SVC,unanimous,1.0,baseline,all,removed by min duration,0,0.0,0.0
+SVC,unanimous,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+SVC,unanimous,1.0,baseline,all,"high, below threshold",167,0.4868804664723032,0.7260869565217392
+SVC,unanimous,1.0,baseline,all,low score,63,0.1836734693877551,0.27391304347826084
+SVC,unanimous,1.0,postprocessed,<12 s,detected,2,0.08695652173913043,
+SVC,unanimous,1.0,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,1.0,postprocessed,<12 s,lost to smoothing,5,0.21739130434782608,0.23809523809523808
+SVC,unanimous,1.0,postprocessed,<12 s,"high, below threshold",0,0.0,0.0
+SVC,unanimous,1.0,postprocessed,<12 s,low score,16,0.6956521739130435,0.7619047619047619
+SVC,unanimous,1.0,postprocessed,12-30 s,detected,14,0.15217391304347827,
+SVC,unanimous,1.0,postprocessed,12-30 s,removed by min duration,7,0.07608695652173914,0.08974358974358974
+SVC,unanimous,1.0,postprocessed,12-30 s,lost to smoothing,26,0.2826086956521739,0.3333333333333333
+SVC,unanimous,1.0,postprocessed,12-30 s,"high, below threshold",15,0.16304347826086957,0.19230769230769232
+SVC,unanimous,1.0,postprocessed,12-30 s,low score,30,0.32608695652173914,0.38461538461538464
+SVC,unanimous,1.0,postprocessed,30-60 s,detected,12,0.21818181818181817,
+SVC,unanimous,1.0,postprocessed,30-60 s,removed by min duration,2,0.03636363636363636,0.046511627906976744
+SVC,unanimous,1.0,postprocessed,30-60 s,lost to smoothing,19,0.34545454545454546,0.4418604651162791
+SVC,unanimous,1.0,postprocessed,30-60 s,"high, below threshold",12,0.21818181818181817,0.27906976744186046
+SVC,unanimous,1.0,postprocessed,30-60 s,low score,10,0.18181818181818182,0.23255813953488372
+SVC,unanimous,1.0,postprocessed,60-120 s,detected,42,0.5833333333333334,
+SVC,unanimous,1.0,postprocessed,60-120 s,removed by min duration,1,0.013888888888888888,0.03333333333333333
+SVC,unanimous,1.0,postprocessed,60-120 s,lost to smoothing,21,0.2916666666666667,0.7
+SVC,unanimous,1.0,postprocessed,60-120 s,"high, below threshold",6,0.08333333333333333,0.2
+SVC,unanimous,1.0,postprocessed,60-120 s,low score,2,0.027777777777777776,0.06666666666666667
+SVC,unanimous,1.0,postprocessed,>=120 s,detected,61,0.6039603960396039,
+SVC,unanimous,1.0,postprocessed,>=120 s,removed by min duration,5,0.04950495049504951,0.125
+SVC,unanimous,1.0,postprocessed,>=120 s,lost to smoothing,24,0.2376237623762376,0.6
+SVC,unanimous,1.0,postprocessed,>=120 s,"high, below threshold",8,0.07920792079207921,0.2
+SVC,unanimous,1.0,postprocessed,>=120 s,low score,3,0.0297029702970297,0.075
+SVC,unanimous,1.0,postprocessed,< 60 s,detected,28,0.16470588235294117,
+SVC,unanimous,1.0,postprocessed,< 60 s,removed by min duration,9,0.052941176470588235,0.06338028169014084
+SVC,unanimous,1.0,postprocessed,< 60 s,lost to smoothing,50,0.29411764705882354,0.352112676056338
+SVC,unanimous,1.0,postprocessed,< 60 s,"high, below threshold",27,0.1588235294117647,0.19014084507042253
+SVC,unanimous,1.0,postprocessed,< 60 s,low score,56,0.32941176470588235,0.39436619718309857
+SVC,unanimous,1.0,postprocessed,all,detected,131,0.3819241982507289,
+SVC,unanimous,1.0,postprocessed,all,removed by min duration,15,0.043731778425655975,0.07075471698113207
+SVC,unanimous,1.0,postprocessed,all,lost to smoothing,95,0.27696793002915454,0.4481132075471698
+SVC,unanimous,1.0,postprocessed,all,"high, below threshold",41,0.119533527696793,0.19339622641509435
+SVC,unanimous,1.0,postprocessed,all,low score,61,0.17784256559766765,0.28773584905660377
+SVC,unanimous,0.5,baseline,<12 s,detected,1,0.043478260869565216,
+SVC,unanimous,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,0.5,baseline,<12 s,"high, below threshold",6,0.2608695652173913,0.2727272727272727
+SVC,unanimous,0.5,baseline,<12 s,low score,16,0.6956521739130435,0.7272727272727273
+SVC,unanimous,0.5,baseline,12-30 s,detected,1,0.010869565217391304,
+SVC,unanimous,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,0.5,baseline,12-30 s,"high, below threshold",59,0.6413043478260869,0.6483516483516484
+SVC,unanimous,0.5,baseline,12-30 s,low score,32,0.34782608695652173,0.3516483516483517
+SVC,unanimous,0.5,baseline,30-60 s,detected,6,0.10909090909090909,
+SVC,unanimous,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,0.5,baseline,30-60 s,"high, below threshold",39,0.7090909090909091,0.7959183673469388
+SVC,unanimous,0.5,baseline,30-60 s,low score,10,0.18181818181818182,0.20408163265306123
+SVC,unanimous,0.5,baseline,60-120 s,detected,34,0.4722222222222222,
+SVC,unanimous,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,0.5,baseline,60-120 s,"high, below threshold",36,0.5,0.9473684210526315
+SVC,unanimous,0.5,baseline,60-120 s,low score,2,0.027777777777777776,0.05263157894736842
+SVC,unanimous,0.5,baseline,>=120 s,detected,55,0.5445544554455446,
+SVC,unanimous,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,0.5,baseline,>=120 s,"high, below threshold",43,0.42574257425742573,0.9347826086956522
+SVC,unanimous,0.5,baseline,>=120 s,low score,3,0.0297029702970297,0.06521739130434782
+SVC,unanimous,0.5,baseline,< 60 s,detected,8,0.047058823529411764,
+SVC,unanimous,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+SVC,unanimous,0.5,baseline,< 60 s,"high, below threshold",104,0.611764705882353,0.6419753086419753
+SVC,unanimous,0.5,baseline,< 60 s,low score,58,0.3411764705882353,0.35802469135802467
+SVC,unanimous,0.5,baseline,all,detected,97,0.282798833819242,
+SVC,unanimous,0.5,baseline,all,removed by min duration,0,0.0,0.0
+SVC,unanimous,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+SVC,unanimous,0.5,baseline,all,"high, below threshold",183,0.5335276967930029,0.7439024390243902
+SVC,unanimous,0.5,baseline,all,low score,63,0.1836734693877551,0.25609756097560976
+SVC,unanimous,0.5,postprocessed,<12 s,detected,1,0.043478260869565216,
+SVC,unanimous,0.5,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+SVC,unanimous,0.5,postprocessed,<12 s,lost to smoothing,4,0.17391304347826086,0.18181818181818182
+SVC,unanimous,0.5,postprocessed,<12 s,"high, below threshold",2,0.08695652173913043,0.09090909090909091
+SVC,unanimous,0.5,postprocessed,<12 s,low score,16,0.6956521739130435,0.7272727272727273
+SVC,unanimous,0.5,postprocessed,12-30 s,detected,5,0.05434782608695652,
+SVC,unanimous,0.5,postprocessed,12-30 s,removed by min duration,4,0.043478260869565216,0.04597701149425287
+SVC,unanimous,0.5,postprocessed,12-30 s,lost to smoothing,21,0.22826086956521738,0.2413793103448276
+SVC,unanimous,0.5,postprocessed,12-30 s,"high, below threshold",30,0.32608695652173914,0.3448275862068966
+SVC,unanimous,0.5,postprocessed,12-30 s,low score,32,0.34782608695652173,0.367816091954023
+SVC,unanimous,0.5,postprocessed,30-60 s,detected,5,0.09090909090909091,
+SVC,unanimous,0.5,postprocessed,30-60 s,removed by min duration,3,0.05454545454545454,0.06
+SVC,unanimous,0.5,postprocessed,30-60 s,lost to smoothing,13,0.23636363636363636,0.26
+SVC,unanimous,0.5,postprocessed,30-60 s,"high, below threshold",24,0.43636363636363634,0.48
+SVC,unanimous,0.5,postprocessed,30-60 s,low score,10,0.18181818181818182,0.2
+SVC,unanimous,0.5,postprocessed,60-120 s,detected,37,0.5138888888888888,
+SVC,unanimous,0.5,postprocessed,60-120 s,removed by min duration,2,0.027777777777777776,0.05714285714285714
+SVC,unanimous,0.5,postprocessed,60-120 s,lost to smoothing,12,0.16666666666666666,0.34285714285714286
+SVC,unanimous,0.5,postprocessed,60-120 s,"high, below threshold",19,0.2638888888888889,0.5428571428571428
+SVC,unanimous,0.5,postprocessed,60-120 s,low score,2,0.027777777777777776,0.05714285714285714
+SVC,unanimous,0.5,postprocessed,>=120 s,detected,57,0.5643564356435643,
+SVC,unanimous,0.5,postprocessed,>=120 s,removed by min duration,6,0.0594059405940594,0.13636363636363635
+SVC,unanimous,0.5,postprocessed,>=120 s,lost to smoothing,23,0.22772277227722773,0.5227272727272727
+SVC,unanimous,0.5,postprocessed,>=120 s,"high, below threshold",12,0.1188118811881188,0.2727272727272727
+SVC,unanimous,0.5,postprocessed,>=120 s,low score,3,0.0297029702970297,0.06818181818181818
+SVC,unanimous,0.5,postprocessed,< 60 s,detected,11,0.06470588235294118,
+SVC,unanimous,0.5,postprocessed,< 60 s,removed by min duration,7,0.041176470588235294,0.0440251572327044
+SVC,unanimous,0.5,postprocessed,< 60 s,lost to smoothing,38,0.2235294117647059,0.2389937106918239
+SVC,unanimous,0.5,postprocessed,< 60 s,"high, below threshold",56,0.32941176470588235,0.3522012578616352
+SVC,unanimous,0.5,postprocessed,< 60 s,low score,58,0.3411764705882353,0.36477987421383645
+SVC,unanimous,0.5,postprocessed,all,detected,105,0.30612244897959184,
+SVC,unanimous,0.5,postprocessed,all,removed by min duration,15,0.043731778425655975,0.06302521008403361
+SVC,unanimous,0.5,postprocessed,all,lost to smoothing,73,0.21282798833819241,0.3067226890756303
+SVC,unanimous,0.5,postprocessed,all,"high, below threshold",87,0.2536443148688047,0.36554621848739494
+SVC,unanimous,0.5,postprocessed,all,low score,63,0.1836734693877551,0.2647058823529412
+SVC,published,1.0,baseline,<12 s,detected,1,0.1,
+SVC,published,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+SVC,published,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+SVC,published,1.0,baseline,<12 s,"high, below threshold",2,0.2,0.2222222222222222
+SVC,published,1.0,baseline,<12 s,low score,7,0.7,0.7777777777777778
+SVC,published,1.0,baseline,12-30 s,detected,5,0.05434782608695652,
+SVC,published,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+SVC,published,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+SVC,published,1.0,baseline,12-30 s,"high, below threshold",55,0.5978260869565217,0.632183908045977
+SVC,published,1.0,baseline,12-30 s,low score,32,0.34782608695652173,0.367816091954023
+SVC,published,1.0,baseline,30-60 s,detected,8,0.14545454545454545,
+SVC,published,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+SVC,published,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+SVC,published,1.0,baseline,30-60 s,"high, below threshold",37,0.6727272727272727,0.7872340425531915
+SVC,published,1.0,baseline,30-60 s,low score,10,0.18181818181818182,0.2127659574468085
+SVC,published,1.0,baseline,60-120 s,detected,41,0.5694444444444444,
+SVC,published,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+SVC,published,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+SVC,published,1.0,baseline,60-120 s,"high, below threshold",29,0.4027777777777778,0.9354838709677419
+SVC,published,1.0,baseline,60-120 s,low score,2,0.027777777777777776,0.06451612903225806
+SVC,published,1.0,baseline,>=120 s,detected,60,0.594059405940594,
+SVC,published,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+SVC,published,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+SVC,published,1.0,baseline,>=120 s,"high, below threshold",38,0.37623762376237624,0.926829268292683
+SVC,published,1.0,baseline,>=120 s,low score,3,0.0297029702970297,0.07317073170731707
+SVC,published,1.0,baseline,< 60 s,detected,14,0.08917197452229299,
+SVC,published,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+SVC,published,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+SVC,published,1.0,baseline,< 60 s,"high, below threshold",94,0.5987261146496815,0.6573426573426573
+SVC,published,1.0,baseline,< 60 s,low score,49,0.31210191082802546,0.34265734265734266
+SVC,published,1.0,baseline,all,detected,115,0.3484848484848485,
+SVC,published,1.0,baseline,all,removed by min duration,0,0.0,0.0
+SVC,published,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+SVC,published,1.0,baseline,all,"high, below threshold",161,0.48787878787878786,0.7488372093023256
+SVC,published,1.0,baseline,all,low score,54,0.16363636363636364,0.25116279069767444
+SVC,published,1.0,postprocessed,<12 s,detected,2,0.2,
+SVC,published,1.0,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+SVC,published,1.0,postprocessed,<12 s,lost to smoothing,1,0.1,0.125
+SVC,published,1.0,postprocessed,<12 s,"high, below threshold",0,0.0,0.0
+SVC,published,1.0,postprocessed,<12 s,low score,7,0.7,0.875
+SVC,published,1.0,postprocessed,12-30 s,detected,28,0.30434782608695654,
+SVC,published,1.0,postprocessed,12-30 s,removed by min duration,3,0.03260869565217391,0.046875
+SVC,published,1.0,postprocessed,12-30 s,lost to smoothing,26,0.2826086956521739,0.40625
+SVC,published,1.0,postprocessed,12-30 s,"high, below threshold",7,0.07608695652173914,0.109375
+SVC,published,1.0,postprocessed,12-30 s,low score,28,0.30434782608695654,0.4375
+SVC,published,1.0,postprocessed,30-60 s,detected,15,0.2727272727272727,
+SVC,published,1.0,postprocessed,30-60 s,removed by min duration,2,0.03636363636363636,0.05
+SVC,published,1.0,postprocessed,30-60 s,lost to smoothing,22,0.4,0.55
+SVC,published,1.0,postprocessed,30-60 s,"high, below threshold",6,0.10909090909090909,0.15
+SVC,published,1.0,postprocessed,30-60 s,low score,10,0.18181818181818182,0.25
+SVC,published,1.0,postprocessed,60-120 s,detected,45,0.625,
+SVC,published,1.0,postprocessed,60-120 s,removed by min duration,4,0.05555555555555555,0.14814814814814814
+SVC,published,1.0,postprocessed,60-120 s,lost to smoothing,19,0.2638888888888889,0.7037037037037037
+SVC,published,1.0,postprocessed,60-120 s,"high, below threshold",3,0.041666666666666664,0.1111111111111111
+SVC,published,1.0,postprocessed,60-120 s,low score,1,0.013888888888888888,0.037037037037037035
+SVC,published,1.0,postprocessed,>=120 s,detected,66,0.6534653465346535,
+SVC,published,1.0,postprocessed,>=120 s,removed by min duration,7,0.06930693069306931,0.2
+SVC,published,1.0,postprocessed,>=120 s,lost to smoothing,24,0.2376237623762376,0.6857142857142857
+SVC,published,1.0,postprocessed,>=120 s,"high, below threshold",2,0.019801980198019802,0.05714285714285714
+SVC,published,1.0,postprocessed,>=120 s,low score,2,0.019801980198019802,0.05714285714285714
+SVC,published,1.0,postprocessed,< 60 s,detected,45,0.28662420382165604,
+SVC,published,1.0,postprocessed,< 60 s,removed by min duration,5,0.03184713375796178,0.044642857142857144
+SVC,published,1.0,postprocessed,< 60 s,lost to smoothing,49,0.31210191082802546,0.4375
+SVC,published,1.0,postprocessed,< 60 s,"high, below threshold",13,0.08280254777070063,0.11607142857142858
+SVC,published,1.0,postprocessed,< 60 s,low score,45,0.28662420382165604,0.4017857142857143
+SVC,published,1.0,postprocessed,all,detected,156,0.4727272727272727,
+SVC,published,1.0,postprocessed,all,removed by min duration,16,0.048484848484848485,0.09195402298850575
+SVC,published,1.0,postprocessed,all,lost to smoothing,92,0.2787878787878788,0.5287356321839081
+SVC,published,1.0,postprocessed,all,"high, below threshold",18,0.05454545454545454,0.10344827586206896
+SVC,published,1.0,postprocessed,all,low score,48,0.14545454545454545,0.27586206896551724
+SVC,published,0.5,baseline,<12 s,detected,1,0.1,
+SVC,published,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+SVC,published,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+SVC,published,0.5,baseline,<12 s,"high, below threshold",2,0.2,0.2222222222222222
+SVC,published,0.5,baseline,<12 s,low score,7,0.7,0.7777777777777778
+SVC,published,0.5,baseline,12-30 s,detected,3,0.03260869565217391,
+SVC,published,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+SVC,published,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+SVC,published,0.5,baseline,12-30 s,"high, below threshold",57,0.6195652173913043,0.6404494382022472
+SVC,published,0.5,baseline,12-30 s,low score,32,0.34782608695652173,0.3595505617977528
+SVC,published,0.5,baseline,30-60 s,detected,6,0.10909090909090909,
+SVC,published,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+SVC,published,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+SVC,published,0.5,baseline,30-60 s,"high, below threshold",39,0.7090909090909091,0.7959183673469388
+SVC,published,0.5,baseline,30-60 s,low score,10,0.18181818181818182,0.20408163265306123
+SVC,published,0.5,baseline,60-120 s,detected,37,0.5138888888888888,
+SVC,published,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+SVC,published,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+SVC,published,0.5,baseline,60-120 s,"high, below threshold",33,0.4583333333333333,0.9428571428571428
+SVC,published,0.5,baseline,60-120 s,low score,2,0.027777777777777776,0.05714285714285714
+SVC,published,0.5,baseline,>=120 s,detected,60,0.594059405940594,
+SVC,published,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+SVC,published,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+SVC,published,0.5,baseline,>=120 s,"high, below threshold",38,0.37623762376237624,0.926829268292683
+SVC,published,0.5,baseline,>=120 s,low score,3,0.0297029702970297,0.07317073170731707
+SVC,published,0.5,baseline,< 60 s,detected,10,0.06369426751592357,
+SVC,published,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+SVC,published,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+SVC,published,0.5,baseline,< 60 s,"high, below threshold",98,0.6242038216560509,0.6666666666666666
+SVC,published,0.5,baseline,< 60 s,low score,49,0.31210191082802546,0.3333333333333333
+SVC,published,0.5,baseline,all,detected,107,0.3242424242424242,
+SVC,published,0.5,baseline,all,removed by min duration,0,0.0,0.0
+SVC,published,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+SVC,published,0.5,baseline,all,"high, below threshold",169,0.5121212121212121,0.757847533632287
+SVC,published,0.5,baseline,all,low score,54,0.16363636363636364,0.242152466367713
+SVC,published,0.5,postprocessed,<12 s,detected,1,0.1,
+SVC,published,0.5,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+SVC,published,0.5,postprocessed,<12 s,lost to smoothing,2,0.2,0.2222222222222222
+SVC,published,0.5,postprocessed,<12 s,"high, below threshold",0,0.0,0.0
+SVC,published,0.5,postprocessed,<12 s,low score,7,0.7,0.7777777777777778
+SVC,published,0.5,postprocessed,12-30 s,detected,13,0.14130434782608695,
+SVC,published,0.5,postprocessed,12-30 s,removed by min duration,3,0.03260869565217391,0.0379746835443038
+SVC,published,0.5,postprocessed,12-30 s,lost to smoothing,26,0.2826086956521739,0.3291139240506329
+SVC,published,0.5,postprocessed,12-30 s,"high, below threshold",19,0.20652173913043478,0.24050632911392406
+SVC,published,0.5,postprocessed,12-30 s,low score,31,0.33695652173913043,0.3924050632911392
+SVC,published,0.5,postprocessed,30-60 s,detected,8,0.14545454545454545,
+SVC,published,0.5,postprocessed,30-60 s,removed by min duration,3,0.05454545454545454,0.06382978723404255
+SVC,published,0.5,postprocessed,30-60 s,lost to smoothing,21,0.38181818181818183,0.44680851063829785
+SVC,published,0.5,postprocessed,30-60 s,"high, below threshold",13,0.23636363636363636,0.2765957446808511
+SVC,published,0.5,postprocessed,30-60 s,low score,10,0.18181818181818182,0.2127659574468085
+SVC,published,0.5,postprocessed,60-120 s,detected,41,0.5694444444444444,
+SVC,published,0.5,postprocessed,60-120 s,removed by min duration,2,0.027777777777777776,0.06451612903225806
+SVC,published,0.5,postprocessed,60-120 s,lost to smoothing,19,0.2638888888888889,0.6129032258064516
+SVC,published,0.5,postprocessed,60-120 s,"high, below threshold",8,0.1111111111111111,0.25806451612903225
+SVC,published,0.5,postprocessed,60-120 s,low score,2,0.027777777777777776,0.06451612903225806
+SVC,published,0.5,postprocessed,>=120 s,detected,62,0.6138613861386139,
+SVC,published,0.5,postprocessed,>=120 s,removed by min duration,5,0.04950495049504951,0.1282051282051282
+SVC,published,0.5,postprocessed,>=120 s,lost to smoothing,22,0.21782178217821782,0.5641025641025641
+SVC,published,0.5,postprocessed,>=120 s,"high, below threshold",9,0.0891089108910891,0.23076923076923078
+SVC,published,0.5,postprocessed,>=120 s,low score,3,0.0297029702970297,0.07692307692307693
+SVC,published,0.5,postprocessed,< 60 s,detected,22,0.14012738853503184,
+SVC,published,0.5,postprocessed,< 60 s,removed by min duration,6,0.03821656050955414,0.044444444444444446
+SVC,published,0.5,postprocessed,< 60 s,lost to smoothing,49,0.31210191082802546,0.362962962962963
+SVC,published,0.5,postprocessed,< 60 s,"high, below threshold",32,0.20382165605095542,0.23703703703703705
+SVC,published,0.5,postprocessed,< 60 s,low score,48,0.3057324840764331,0.35555555555555557
+SVC,published,0.5,postprocessed,all,detected,125,0.3787878787878788,
+SVC,published,0.5,postprocessed,all,removed by min duration,13,0.03939393939393939,0.06341463414634146
+SVC,published,0.5,postprocessed,all,lost to smoothing,90,0.2727272727272727,0.43902439024390244
+SVC,published,0.5,postprocessed,all,"high, below threshold",49,0.1484848484848485,0.23902439024390243
+SVC,published,0.5,postprocessed,all,low score,53,0.1606060606060606,0.25853658536585367
+RF,majority,1.0,baseline,<12 s,detected,0,0.0,
+RF,majority,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+RF,majority,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+RF,majority,1.0,baseline,<12 s,"high, below threshold",6,0.3,0.3
+RF,majority,1.0,baseline,<12 s,low score,14,0.7,0.7
+RF,majority,1.0,baseline,12-30 s,detected,6,0.03614457831325301,
+RF,majority,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+RF,majority,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+RF,majority,1.0,baseline,12-30 s,"high, below threshold",101,0.608433734939759,0.63125
+RF,majority,1.0,baseline,12-30 s,low score,59,0.35542168674698793,0.36875
+RF,majority,1.0,baseline,30-60 s,detected,6,0.06521739130434782,
+RF,majority,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+RF,majority,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+RF,majority,1.0,baseline,30-60 s,"high, below threshold",49,0.532608695652174,0.5697674418604651
+RF,majority,1.0,baseline,30-60 s,low score,37,0.40217391304347827,0.43023255813953487
+RF,majority,1.0,baseline,60-120 s,detected,30,0.3225806451612903,
+RF,majority,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+RF,majority,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+RF,majority,1.0,baseline,60-120 s,"high, below threshold",54,0.5806451612903226,0.8571428571428571
+RF,majority,1.0,baseline,60-120 s,low score,9,0.0967741935483871,0.14285714285714285
+RF,majority,1.0,baseline,>=120 s,detected,57,0.47107438016528924,
+RF,majority,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+RF,majority,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+RF,majority,1.0,baseline,>=120 s,"high, below threshold",59,0.48760330578512395,0.921875
+RF,majority,1.0,baseline,>=120 s,low score,5,0.04132231404958678,0.078125
+RF,majority,1.0,baseline,< 60 s,detected,12,0.04316546762589928,
+RF,majority,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+RF,majority,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+RF,majority,1.0,baseline,< 60 s,"high, below threshold",156,0.5611510791366906,0.5864661654135338
+RF,majority,1.0,baseline,< 60 s,low score,110,0.39568345323741005,0.41353383458646614
+RF,majority,1.0,baseline,all,detected,99,0.20121951219512196,
+RF,majority,1.0,baseline,all,removed by min duration,0,0.0,0.0
+RF,majority,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+RF,majority,1.0,baseline,all,"high, below threshold",269,0.5467479674796748,0.6844783715012722
+RF,majority,1.0,baseline,all,low score,124,0.25203252032520324,0.3155216284987277
+RF,majority,1.0,postprocessed,<12 s,detected,0,0.0,
+RF,majority,1.0,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+RF,majority,1.0,postprocessed,<12 s,lost to smoothing,4,0.2,0.2
+RF,majority,1.0,postprocessed,<12 s,"high, below threshold",3,0.15,0.15
+RF,majority,1.0,postprocessed,<12 s,low score,13,0.65,0.65
+RF,majority,1.0,postprocessed,12-30 s,detected,14,0.08433734939759036,
+RF,majority,1.0,postprocessed,12-30 s,removed by min duration,5,0.030120481927710843,0.03289473684210526
+RF,majority,1.0,postprocessed,12-30 s,lost to smoothing,39,0.23493975903614459,0.2565789473684211
+RF,majority,1.0,postprocessed,12-30 s,"high, below threshold",50,0.30120481927710846,0.32894736842105265
+RF,majority,1.0,postprocessed,12-30 s,low score,58,0.3493975903614458,0.3815789473684211
+RF,majority,1.0,postprocessed,30-60 s,detected,12,0.13043478260869565,
+RF,majority,1.0,postprocessed,30-60 s,removed by min duration,3,0.03260869565217391,0.0375
+RF,majority,1.0,postprocessed,30-60 s,lost to smoothing,18,0.1956521739130435,0.225
+RF,majority,1.0,postprocessed,30-60 s,"high, below threshold",24,0.2608695652173913,0.3
+RF,majority,1.0,postprocessed,30-60 s,low score,35,0.3804347826086957,0.4375
+RF,majority,1.0,postprocessed,60-120 s,detected,36,0.3870967741935484,
+RF,majority,1.0,postprocessed,60-120 s,removed by min duration,3,0.03225806451612903,0.05263157894736842
+RF,majority,1.0,postprocessed,60-120 s,lost to smoothing,31,0.3333333333333333,0.543859649122807
+RF,majority,1.0,postprocessed,60-120 s,"high, below threshold",14,0.15053763440860216,0.24561403508771928
+RF,majority,1.0,postprocessed,60-120 s,low score,9,0.0967741935483871,0.15789473684210525
+RF,majority,1.0,postprocessed,>=120 s,detected,69,0.5702479338842975,
+RF,majority,1.0,postprocessed,>=120 s,removed by min duration,5,0.04132231404958678,0.09615384615384616
+RF,majority,1.0,postprocessed,>=120 s,lost to smoothing,28,0.23140495867768596,0.5384615384615384
+RF,majority,1.0,postprocessed,>=120 s,"high, below threshold",14,0.11570247933884298,0.2692307692307692
+RF,majority,1.0,postprocessed,>=120 s,low score,5,0.04132231404958678,0.09615384615384616
+RF,majority,1.0,postprocessed,< 60 s,detected,26,0.09352517985611511,
+RF,majority,1.0,postprocessed,< 60 s,removed by min duration,8,0.02877697841726619,0.031746031746031744
+RF,majority,1.0,postprocessed,< 60 s,lost to smoothing,61,0.21942446043165467,0.24206349206349206
+RF,majority,1.0,postprocessed,< 60 s,"high, below threshold",77,0.27697841726618705,0.3055555555555556
+RF,majority,1.0,postprocessed,< 60 s,low score,106,0.381294964028777,0.42063492063492064
+RF,majority,1.0,postprocessed,all,detected,131,0.266260162601626,
+RF,majority,1.0,postprocessed,all,removed by min duration,16,0.032520325203252036,0.0443213296398892
+RF,majority,1.0,postprocessed,all,lost to smoothing,120,0.24390243902439024,0.33240997229916897
+RF,majority,1.0,postprocessed,all,"high, below threshold",105,0.21341463414634146,0.29085872576177285
+RF,majority,1.0,postprocessed,all,low score,120,0.24390243902439024,0.33240997229916897
+RF,majority,0.5,baseline,<12 s,detected,0,0.0,
+RF,majority,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+RF,majority,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+RF,majority,0.5,baseline,<12 s,"high, below threshold",6,0.3,0.3
+RF,majority,0.5,baseline,<12 s,low score,14,0.7,0.7
+RF,majority,0.5,baseline,12-30 s,detected,4,0.024096385542168676,
+RF,majority,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+RF,majority,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+RF,majority,0.5,baseline,12-30 s,"high, below threshold",103,0.6204819277108434,0.6358024691358025
+RF,majority,0.5,baseline,12-30 s,low score,59,0.35542168674698793,0.36419753086419754
+RF,majority,0.5,baseline,30-60 s,detected,6,0.06521739130434782,
+RF,majority,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+RF,majority,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+RF,majority,0.5,baseline,30-60 s,"high, below threshold",49,0.532608695652174,0.5697674418604651
+RF,majority,0.5,baseline,30-60 s,low score,37,0.40217391304347827,0.43023255813953487
+RF,majority,0.5,baseline,60-120 s,detected,27,0.2903225806451613,
+RF,majority,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+RF,majority,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+RF,majority,0.5,baseline,60-120 s,"high, below threshold",57,0.6129032258064516,0.8636363636363636
+RF,majority,0.5,baseline,60-120 s,low score,9,0.0967741935483871,0.13636363636363635
+RF,majority,0.5,baseline,>=120 s,detected,48,0.39669421487603307,
+RF,majority,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+RF,majority,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+RF,majority,0.5,baseline,>=120 s,"high, below threshold",68,0.5619834710743802,0.9315068493150684
+RF,majority,0.5,baseline,>=120 s,low score,5,0.04132231404958678,0.0684931506849315
+RF,majority,0.5,baseline,< 60 s,detected,10,0.03597122302158273,
+RF,majority,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+RF,majority,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+RF,majority,0.5,baseline,< 60 s,"high, below threshold",158,0.5683453237410072,0.5895522388059702
+RF,majority,0.5,baseline,< 60 s,low score,110,0.39568345323741005,0.41044776119402987
+RF,majority,0.5,baseline,all,detected,85,0.17276422764227642,
+RF,majority,0.5,baseline,all,removed by min duration,0,0.0,0.0
+RF,majority,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+RF,majority,0.5,baseline,all,"high, below threshold",283,0.5752032520325203,0.6953316953316954
+RF,majority,0.5,baseline,all,low score,124,0.25203252032520324,0.3046683046683047
+RF,majority,0.5,postprocessed,<12 s,detected,1,0.05,
+RF,majority,0.5,postprocessed,<12 s,removed by min duration,0,0.0,0.0
+RF,majority,0.5,postprocessed,<12 s,lost to smoothing,1,0.05,0.05263157894736842
+RF,majority,0.5,postprocessed,<12 s,"high, below threshold",4,0.2,0.21052631578947367
+RF,majority,0.5,postprocessed,<12 s,low score,14,0.7,0.7368421052631579
+RF,majority,0.5,postprocessed,12-30 s,detected,7,0.04216867469879518,
+RF,majority,0.5,postprocessed,12-30 s,removed by min duration,15,0.09036144578313253,0.09433962264150944
+RF,majority,0.5,postprocessed,12-30 s,lost to smoothing,35,0.21084337349397592,0.22012578616352202
+RF,majority,0.5,postprocessed,12-30 s,"high, below threshold",50,0.30120481927710846,0.31446540880503143
+RF,majority,0.5,postprocessed,12-30 s,low score,59,0.35542168674698793,0.3710691823899371
+RF,majority,0.5,postprocessed,30-60 s,detected,4,0.043478260869565216,
+RF,majority,0.5,postprocessed,30-60 s,removed by min duration,16,0.17391304347826086,0.18181818181818182
+RF,majority,0.5,postprocessed,30-60 s,lost to smoothing,10,0.10869565217391304,0.11363636363636363
+RF,majority,0.5,postprocessed,30-60 s,"high, below threshold",25,0.2717391304347826,0.2840909090909091
+RF,majority,0.5,postprocessed,30-60 s,low score,37,0.40217391304347827,0.42045454545454547
+RF,majority,0.5,postprocessed,60-120 s,detected,33,0.3548387096774194,
+RF,majority,0.5,postprocessed,60-120 s,removed by min duration,8,0.08602150537634409,0.13333333333333333
+RF,majority,0.5,postprocessed,60-120 s,lost to smoothing,23,0.24731182795698925,0.38333333333333336
+RF,majority,0.5,postprocessed,60-120 s,"high, below threshold",20,0.21505376344086022,0.3333333333333333
+RF,majority,0.5,postprocessed,60-120 s,low score,9,0.0967741935483871,0.15
+RF,majority,0.5,postprocessed,>=120 s,detected,63,0.5206611570247934,
+RF,majority,0.5,postprocessed,>=120 s,removed by min duration,12,0.09917355371900827,0.20689655172413793
+RF,majority,0.5,postprocessed,>=120 s,lost to smoothing,20,0.1652892561983471,0.3448275862068966
+RF,majority,0.5,postprocessed,>=120 s,"high, below threshold",21,0.17355371900826447,0.3620689655172414
+RF,majority,0.5,postprocessed,>=120 s,low score,5,0.04132231404958678,0.08620689655172414
+RF,majority,0.5,postprocessed,< 60 s,detected,12,0.04316546762589928,
+RF,majority,0.5,postprocessed,< 60 s,removed by min duration,31,0.11151079136690648,0.11654135338345864
+RF,majority,0.5,postprocessed,< 60 s,lost to smoothing,46,0.16546762589928057,0.17293233082706766
+RF,majority,0.5,postprocessed,< 60 s,"high, below threshold",79,0.2841726618705036,0.29699248120300753
+RF,majority,0.5,postprocessed,< 60 s,low score,110,0.39568345323741005,0.41353383458646614
+RF,majority,0.5,postprocessed,all,detected,108,0.21951219512195122,
+RF,majority,0.5,postprocessed,all,removed by min duration,51,0.10365853658536585,0.1328125
+RF,majority,0.5,postprocessed,all,lost to smoothing,89,0.18089430894308944,0.23177083333333334
+RF,majority,0.5,postprocessed,all,"high, below threshold",120,0.24390243902439024,0.3125
+RF,majority,0.5,postprocessed,all,low score,124,0.25203252032520324,0.3229166666666667
+RF,unanimous,1.0,baseline,<12 s,detected,0,0.0,
+RF,unanimous,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+RF,unanimous,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,1.0,baseline,<12 s,"high, below threshold",10,0.43478260869565216,0.43478260869565216
+RF,unanimous,1.0,baseline,<12 s,low score,13,0.5652173913043478,0.5652173913043478
+RF,unanimous,1.0,baseline,12-30 s,detected,2,0.021739130434782608,
+RF,unanimous,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+RF,unanimous,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,1.0,baseline,12-30 s,"high, below threshold",57,0.6195652173913043,0.6333333333333333
+RF,unanimous,1.0,baseline,12-30 s,low score,33,0.358695652173913,0.36666666666666664
+RF,unanimous,1.0,baseline,30-60 s,detected,7,0.12727272727272726,
+RF,unanimous,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+RF,unanimous,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,1.0,baseline,30-60 s,"high, below threshold",29,0.5272727272727272,0.6041666666666666
+RF,unanimous,1.0,baseline,30-60 s,low score,19,0.34545454545454546,0.3958333333333333
+RF,unanimous,1.0,baseline,60-120 s,detected,33,0.4583333333333333,
+RF,unanimous,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+RF,unanimous,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,1.0,baseline,60-120 s,"high, below threshold",34,0.4722222222222222,0.8717948717948718
+RF,unanimous,1.0,baseline,60-120 s,low score,5,0.06944444444444445,0.1282051282051282
+RF,unanimous,1.0,baseline,>=120 s,detected,47,0.46534653465346537,
+RF,unanimous,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+RF,unanimous,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,1.0,baseline,>=120 s,"high, below threshold",50,0.49504950495049505,0.9259259259259259
+RF,unanimous,1.0,baseline,>=120 s,low score,4,0.039603960396039604,0.07407407407407407
+RF,unanimous,1.0,baseline,< 60 s,detected,9,0.052941176470588235,
+RF,unanimous,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+RF,unanimous,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,1.0,baseline,< 60 s,"high, below threshold",96,0.5647058823529412,0.5962732919254659
+RF,unanimous,1.0,baseline,< 60 s,low score,65,0.38235294117647056,0.40372670807453415
+RF,unanimous,1.0,baseline,all,detected,89,0.2594752186588921,
+RF,unanimous,1.0,baseline,all,removed by min duration,0,0.0,0.0
+RF,unanimous,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+RF,unanimous,1.0,baseline,all,"high, below threshold",180,0.5247813411078717,0.7086614173228346
+RF,unanimous,1.0,baseline,all,low score,74,0.21574344023323616,0.29133858267716534
+RF,unanimous,1.0,postprocessed,<12 s,detected,0,0.0,
+RF,unanimous,1.0,postprocessed,<12 s,removed by min duration,3,0.13043478260869565,0.13043478260869565
+RF,unanimous,1.0,postprocessed,<12 s,lost to smoothing,2,0.08695652173913043,0.08695652173913043
+RF,unanimous,1.0,postprocessed,<12 s,"high, below threshold",5,0.21739130434782608,0.21739130434782608
+RF,unanimous,1.0,postprocessed,<12 s,low score,13,0.5652173913043478,0.5652173913043478
+RF,unanimous,1.0,postprocessed,12-30 s,detected,3,0.03260869565217391,
+RF,unanimous,1.0,postprocessed,12-30 s,removed by min duration,11,0.11956521739130435,0.12359550561797752
+RF,unanimous,1.0,postprocessed,12-30 s,lost to smoothing,16,0.17391304347826086,0.1797752808988764
+RF,unanimous,1.0,postprocessed,12-30 s,"high, below threshold",29,0.31521739130434784,0.3258426966292135
+RF,unanimous,1.0,postprocessed,12-30 s,low score,33,0.358695652173913,0.3707865168539326
+RF,unanimous,1.0,postprocessed,30-60 s,detected,5,0.09090909090909091,
+RF,unanimous,1.0,postprocessed,30-60 s,removed by min duration,13,0.23636363636363636,0.26
+RF,unanimous,1.0,postprocessed,30-60 s,lost to smoothing,6,0.10909090909090909,0.12
+RF,unanimous,1.0,postprocessed,30-60 s,"high, below threshold",12,0.21818181818181817,0.24
+RF,unanimous,1.0,postprocessed,30-60 s,low score,19,0.34545454545454546,0.38
+RF,unanimous,1.0,postprocessed,60-120 s,detected,37,0.5138888888888888,
+RF,unanimous,1.0,postprocessed,60-120 s,removed by min duration,17,0.2361111111111111,0.4857142857142857
+RF,unanimous,1.0,postprocessed,60-120 s,lost to smoothing,2,0.027777777777777776,0.05714285714285714
+RF,unanimous,1.0,postprocessed,60-120 s,"high, below threshold",11,0.1527777777777778,0.3142857142857143
+RF,unanimous,1.0,postprocessed,60-120 s,low score,5,0.06944444444444445,0.14285714285714285
+RF,unanimous,1.0,postprocessed,>=120 s,detected,61,0.6039603960396039,
+RF,unanimous,1.0,postprocessed,>=120 s,removed by min duration,25,0.24752475247524752,0.625
+RF,unanimous,1.0,postprocessed,>=120 s,lost to smoothing,2,0.019801980198019802,0.05
+RF,unanimous,1.0,postprocessed,>=120 s,"high, below threshold",9,0.0891089108910891,0.225
+RF,unanimous,1.0,postprocessed,>=120 s,low score,4,0.039603960396039604,0.1
+RF,unanimous,1.0,postprocessed,< 60 s,detected,8,0.047058823529411764,
+RF,unanimous,1.0,postprocessed,< 60 s,removed by min duration,27,0.1588235294117647,0.16666666666666666
+RF,unanimous,1.0,postprocessed,< 60 s,lost to smoothing,24,0.1411764705882353,0.14814814814814814
+RF,unanimous,1.0,postprocessed,< 60 s,"high, below threshold",46,0.27058823529411763,0.2839506172839506
+RF,unanimous,1.0,postprocessed,< 60 s,low score,65,0.38235294117647056,0.4012345679012346
+RF,unanimous,1.0,postprocessed,all,detected,106,0.30903790087463556,
+RF,unanimous,1.0,postprocessed,all,removed by min duration,69,0.20116618075801748,0.2911392405063291
+RF,unanimous,1.0,postprocessed,all,lost to smoothing,28,0.08163265306122448,0.11814345991561181
+RF,unanimous,1.0,postprocessed,all,"high, below threshold",66,0.1924198250728863,0.27848101265822783
+RF,unanimous,1.0,postprocessed,all,low score,74,0.21574344023323616,0.31223628691983124
+RF,unanimous,0.5,baseline,<12 s,detected,0,0.0,
+RF,unanimous,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+RF,unanimous,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,0.5,baseline,<12 s,"high, below threshold",10,0.43478260869565216,0.43478260869565216
+RF,unanimous,0.5,baseline,<12 s,low score,13,0.5652173913043478,0.5652173913043478
+RF,unanimous,0.5,baseline,12-30 s,detected,1,0.010869565217391304,
+RF,unanimous,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+RF,unanimous,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,0.5,baseline,12-30 s,"high, below threshold",58,0.6304347826086957,0.6373626373626373
+RF,unanimous,0.5,baseline,12-30 s,low score,33,0.358695652173913,0.3626373626373626
+RF,unanimous,0.5,baseline,30-60 s,detected,7,0.12727272727272726,
+RF,unanimous,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+RF,unanimous,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,0.5,baseline,30-60 s,"high, below threshold",29,0.5272727272727272,0.6041666666666666
+RF,unanimous,0.5,baseline,30-60 s,low score,19,0.34545454545454546,0.3958333333333333
+RF,unanimous,0.5,baseline,60-120 s,detected,30,0.4166666666666667,
+RF,unanimous,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+RF,unanimous,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,0.5,baseline,60-120 s,"high, below threshold",37,0.5138888888888888,0.8809523809523809
+RF,unanimous,0.5,baseline,60-120 s,low score,5,0.06944444444444445,0.11904761904761904
+RF,unanimous,0.5,baseline,>=120 s,detected,44,0.43564356435643564,
+RF,unanimous,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+RF,unanimous,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,0.5,baseline,>=120 s,"high, below threshold",53,0.5247524752475248,0.9298245614035088
+RF,unanimous,0.5,baseline,>=120 s,low score,4,0.039603960396039604,0.07017543859649122
+RF,unanimous,0.5,baseline,< 60 s,detected,8,0.047058823529411764,
+RF,unanimous,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+RF,unanimous,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+RF,unanimous,0.5,baseline,< 60 s,"high, below threshold",97,0.5705882352941176,0.5987654320987654
+RF,unanimous,0.5,baseline,< 60 s,low score,65,0.38235294117647056,0.4012345679012346
+RF,unanimous,0.5,baseline,all,detected,82,0.239067055393586,
+RF,unanimous,0.5,baseline,all,removed by min duration,0,0.0,0.0
+RF,unanimous,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+RF,unanimous,0.5,baseline,all,"high, below threshold",187,0.5451895043731778,0.7164750957854407
+RF,unanimous,0.5,baseline,all,low score,74,0.21574344023323616,0.2835249042145594
+RF,unanimous,0.5,postprocessed,<12 s,detected,0,0.0,
+RF,unanimous,0.5,postprocessed,<12 s,removed by min duration,1,0.043478260869565216,0.043478260869565216
+RF,unanimous,0.5,postprocessed,<12 s,lost to smoothing,3,0.13043478260869565,0.13043478260869565
+RF,unanimous,0.5,postprocessed,<12 s,"high, below threshold",6,0.2608695652173913,0.2608695652173913
+RF,unanimous,0.5,postprocessed,<12 s,low score,13,0.5652173913043478,0.5652173913043478
+RF,unanimous,0.5,postprocessed,12-30 s,detected,0,0.0,
+RF,unanimous,0.5,postprocessed,12-30 s,removed by min duration,1,0.010869565217391304,0.010869565217391304
+RF,unanimous,0.5,postprocessed,12-30 s,lost to smoothing,16,0.17391304347826086,0.17391304347826086
+RF,unanimous,0.5,postprocessed,12-30 s,"high, below threshold",42,0.45652173913043476,0.45652173913043476
+RF,unanimous,0.5,postprocessed,12-30 s,low score,33,0.358695652173913,0.358695652173913
+RF,unanimous,0.5,postprocessed,30-60 s,detected,4,0.07272727272727272,
+RF,unanimous,0.5,postprocessed,30-60 s,removed by min duration,1,0.01818181818181818,0.0196078431372549
+RF,unanimous,0.5,postprocessed,30-60 s,lost to smoothing,16,0.2909090909090909,0.3137254901960784
+RF,unanimous,0.5,postprocessed,30-60 s,"high, below threshold",15,0.2727272727272727,0.29411764705882354
+RF,unanimous,0.5,postprocessed,30-60 s,low score,19,0.34545454545454546,0.37254901960784315
+RF,unanimous,0.5,postprocessed,60-120 s,detected,35,0.4861111111111111,
+RF,unanimous,0.5,postprocessed,60-120 s,removed by min duration,2,0.027777777777777776,0.05405405405405406
+RF,unanimous,0.5,postprocessed,60-120 s,lost to smoothing,15,0.20833333333333334,0.40540540540540543
+RF,unanimous,0.5,postprocessed,60-120 s,"high, below threshold",15,0.20833333333333334,0.40540540540540543
+RF,unanimous,0.5,postprocessed,60-120 s,low score,5,0.06944444444444445,0.13513513513513514
+RF,unanimous,0.5,postprocessed,>=120 s,detected,55,0.5445544554455446,
+RF,unanimous,0.5,postprocessed,>=120 s,removed by min duration,4,0.039603960396039604,0.08695652173913043
+RF,unanimous,0.5,postprocessed,>=120 s,lost to smoothing,25,0.24752475247524752,0.5434782608695652
+RF,unanimous,0.5,postprocessed,>=120 s,"high, below threshold",13,0.12871287128712872,0.2826086956521739
+RF,unanimous,0.5,postprocessed,>=120 s,low score,4,0.039603960396039604,0.08695652173913043
+RF,unanimous,0.5,postprocessed,< 60 s,detected,4,0.023529411764705882,
+RF,unanimous,0.5,postprocessed,< 60 s,removed by min duration,3,0.01764705882352941,0.018072289156626505
+RF,unanimous,0.5,postprocessed,< 60 s,lost to smoothing,35,0.20588235294117646,0.21084337349397592
+RF,unanimous,0.5,postprocessed,< 60 s,"high, below threshold",63,0.37058823529411766,0.3795180722891566
+RF,unanimous,0.5,postprocessed,< 60 s,low score,65,0.38235294117647056,0.39156626506024095
+RF,unanimous,0.5,postprocessed,all,detected,94,0.27405247813411077,
+RF,unanimous,0.5,postprocessed,all,removed by min duration,9,0.026239067055393587,0.03614457831325301
+RF,unanimous,0.5,postprocessed,all,lost to smoothing,75,0.21865889212827988,0.30120481927710846
+RF,unanimous,0.5,postprocessed,all,"high, below threshold",91,0.2653061224489796,0.3654618473895582
+RF,unanimous,0.5,postprocessed,all,low score,74,0.21574344023323616,0.2971887550200803
+RF,published,1.0,baseline,<12 s,detected,0,0.0,
+RF,published,1.0,baseline,<12 s,removed by min duration,0,0.0,0.0
+RF,published,1.0,baseline,<12 s,lost to smoothing,0,0.0,0.0
+RF,published,1.0,baseline,<12 s,"high, below threshold",4,0.4,0.4
+RF,published,1.0,baseline,<12 s,low score,6,0.6,0.6
+RF,published,1.0,baseline,12-30 s,detected,2,0.021739130434782608,
+RF,published,1.0,baseline,12-30 s,removed by min duration,0,0.0,0.0
+RF,published,1.0,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+RF,published,1.0,baseline,12-30 s,"high, below threshold",57,0.6195652173913043,0.6333333333333333
+RF,published,1.0,baseline,12-30 s,low score,33,0.358695652173913,0.36666666666666664
+RF,published,1.0,baseline,30-60 s,detected,7,0.12727272727272726,
+RF,published,1.0,baseline,30-60 s,removed by min duration,0,0.0,0.0
+RF,published,1.0,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+RF,published,1.0,baseline,30-60 s,"high, below threshold",29,0.5272727272727272,0.6041666666666666
+RF,published,1.0,baseline,30-60 s,low score,19,0.34545454545454546,0.3958333333333333
+RF,published,1.0,baseline,60-120 s,detected,34,0.4722222222222222,
+RF,published,1.0,baseline,60-120 s,removed by min duration,0,0.0,0.0
+RF,published,1.0,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+RF,published,1.0,baseline,60-120 s,"high, below threshold",33,0.4583333333333333,0.868421052631579
+RF,published,1.0,baseline,60-120 s,low score,5,0.06944444444444445,0.13157894736842105
+RF,published,1.0,baseline,>=120 s,detected,51,0.504950495049505,
+RF,published,1.0,baseline,>=120 s,removed by min duration,0,0.0,0.0
+RF,published,1.0,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+RF,published,1.0,baseline,>=120 s,"high, below threshold",46,0.45544554455445546,0.92
+RF,published,1.0,baseline,>=120 s,low score,4,0.039603960396039604,0.08
+RF,published,1.0,baseline,< 60 s,detected,9,0.05732484076433121,
+RF,published,1.0,baseline,< 60 s,removed by min duration,0,0.0,0.0
+RF,published,1.0,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+RF,published,1.0,baseline,< 60 s,"high, below threshold",90,0.5732484076433121,0.6081081081081081
+RF,published,1.0,baseline,< 60 s,low score,58,0.36942675159235666,0.3918918918918919
+RF,published,1.0,baseline,all,detected,94,0.28484848484848485,
+RF,published,1.0,baseline,all,removed by min duration,0,0.0,0.0
+RF,published,1.0,baseline,all,lost to smoothing,0,0.0,0.0
+RF,published,1.0,baseline,all,"high, below threshold",169,0.5121212121212121,0.7161016949152542
+RF,published,1.0,baseline,all,low score,67,0.20303030303030303,0.2838983050847458
+RF,published,1.0,postprocessed,<12 s,detected,0,0.0,
+RF,published,1.0,postprocessed,<12 s,removed by min duration,1,0.1,0.1
+RF,published,1.0,postprocessed,<12 s,lost to smoothing,0,0.0,0.0
+RF,published,1.0,postprocessed,<12 s,"high, below threshold",3,0.3,0.3
+RF,published,1.0,postprocessed,<12 s,low score,6,0.6,0.6
+RF,published,1.0,postprocessed,12-30 s,detected,3,0.03260869565217391,
+RF,published,1.0,postprocessed,12-30 s,removed by min duration,8,0.08695652173913043,0.0898876404494382
+RF,published,1.0,postprocessed,12-30 s,lost to smoothing,17,0.18478260869565216,0.19101123595505617
+RF,published,1.0,postprocessed,12-30 s,"high, below threshold",31,0.33695652173913043,0.34831460674157305
+RF,published,1.0,postprocessed,12-30 s,low score,33,0.358695652173913,0.3707865168539326
+RF,published,1.0,postprocessed,30-60 s,detected,10,0.18181818181818182,
+RF,published,1.0,postprocessed,30-60 s,removed by min duration,5,0.09090909090909091,0.1111111111111111
+RF,published,1.0,postprocessed,30-60 s,lost to smoothing,9,0.16363636363636364,0.2
+RF,published,1.0,postprocessed,30-60 s,"high, below threshold",13,0.23636363636363636,0.28888888888888886
+RF,published,1.0,postprocessed,30-60 s,low score,18,0.32727272727272727,0.4
+RF,published,1.0,postprocessed,60-120 s,detected,40,0.5555555555555556,
+RF,published,1.0,postprocessed,60-120 s,removed by min duration,9,0.125,0.28125
+RF,published,1.0,postprocessed,60-120 s,lost to smoothing,12,0.16666666666666666,0.375
+RF,published,1.0,postprocessed,60-120 s,"high, below threshold",6,0.08333333333333333,0.1875
+RF,published,1.0,postprocessed,60-120 s,low score,5,0.06944444444444445,0.15625
+RF,published,1.0,postprocessed,>=120 s,detected,63,0.6237623762376238,
+RF,published,1.0,postprocessed,>=120 s,removed by min duration,12,0.1188118811881188,0.3157894736842105
+RF,published,1.0,postprocessed,>=120 s,lost to smoothing,15,0.1485148514851485,0.39473684210526316
+RF,published,1.0,postprocessed,>=120 s,"high, below threshold",7,0.06930693069306931,0.18421052631578946
+RF,published,1.0,postprocessed,>=120 s,low score,4,0.039603960396039604,0.10526315789473684
+RF,published,1.0,postprocessed,< 60 s,detected,13,0.08280254777070063,
+RF,published,1.0,postprocessed,< 60 s,removed by min duration,14,0.08917197452229299,0.09722222222222222
+RF,published,1.0,postprocessed,< 60 s,lost to smoothing,26,0.16560509554140126,0.18055555555555555
+RF,published,1.0,postprocessed,< 60 s,"high, below threshold",47,0.29936305732484075,0.3263888888888889
+RF,published,1.0,postprocessed,< 60 s,low score,57,0.3630573248407643,0.3958333333333333
+RF,published,1.0,postprocessed,all,detected,116,0.3515151515151515,
+RF,published,1.0,postprocessed,all,removed by min duration,35,0.10606060606060606,0.16355140186915887
+RF,published,1.0,postprocessed,all,lost to smoothing,53,0.1606060606060606,0.24766355140186916
+RF,published,1.0,postprocessed,all,"high, below threshold",60,0.18181818181818182,0.2803738317757009
+RF,published,1.0,postprocessed,all,low score,66,0.2,0.308411214953271
+RF,published,0.5,baseline,<12 s,detected,0,0.0,
+RF,published,0.5,baseline,<12 s,removed by min duration,0,0.0,0.0
+RF,published,0.5,baseline,<12 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,baseline,<12 s,"high, below threshold",4,0.4,0.4
+RF,published,0.5,baseline,<12 s,low score,6,0.6,0.6
+RF,published,0.5,baseline,12-30 s,detected,1,0.010869565217391304,
+RF,published,0.5,baseline,12-30 s,removed by min duration,0,0.0,0.0
+RF,published,0.5,baseline,12-30 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,baseline,12-30 s,"high, below threshold",58,0.6304347826086957,0.6373626373626373
+RF,published,0.5,baseline,12-30 s,low score,33,0.358695652173913,0.3626373626373626
+RF,published,0.5,baseline,30-60 s,detected,7,0.12727272727272726,
+RF,published,0.5,baseline,30-60 s,removed by min duration,0,0.0,0.0
+RF,published,0.5,baseline,30-60 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,baseline,30-60 s,"high, below threshold",29,0.5272727272727272,0.6041666666666666
+RF,published,0.5,baseline,30-60 s,low score,19,0.34545454545454546,0.3958333333333333
+RF,published,0.5,baseline,60-120 s,detected,30,0.4166666666666667,
+RF,published,0.5,baseline,60-120 s,removed by min duration,0,0.0,0.0
+RF,published,0.5,baseline,60-120 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,baseline,60-120 s,"high, below threshold",37,0.5138888888888888,0.8809523809523809
+RF,published,0.5,baseline,60-120 s,low score,5,0.06944444444444445,0.11904761904761904
+RF,published,0.5,baseline,>=120 s,detected,45,0.44554455445544555,
+RF,published,0.5,baseline,>=120 s,removed by min duration,0,0.0,0.0
+RF,published,0.5,baseline,>=120 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,baseline,>=120 s,"high, below threshold",52,0.5148514851485149,0.9285714285714286
+RF,published,0.5,baseline,>=120 s,low score,4,0.039603960396039604,0.07142857142857142
+RF,published,0.5,baseline,< 60 s,detected,8,0.050955414012738856,
+RF,published,0.5,baseline,< 60 s,removed by min duration,0,0.0,0.0
+RF,published,0.5,baseline,< 60 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,baseline,< 60 s,"high, below threshold",91,0.5796178343949044,0.610738255033557
+RF,published,0.5,baseline,< 60 s,low score,58,0.36942675159235666,0.38926174496644295
+RF,published,0.5,baseline,all,detected,83,0.2515151515151515,
+RF,published,0.5,baseline,all,removed by min duration,0,0.0,0.0
+RF,published,0.5,baseline,all,lost to smoothing,0,0.0,0.0
+RF,published,0.5,baseline,all,"high, below threshold",180,0.5454545454545454,0.728744939271255
+RF,published,0.5,baseline,all,low score,67,0.20303030303030303,0.27125506072874495
+RF,published,0.5,postprocessed,<12 s,detected,0,0.0,
+RF,published,0.5,postprocessed,<12 s,removed by min duration,1,0.1,0.1
+RF,published,0.5,postprocessed,<12 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,postprocessed,<12 s,"high, below threshold",3,0.3,0.3
+RF,published,0.5,postprocessed,<12 s,low score,6,0.6,0.6
+RF,published,0.5,postprocessed,12-30 s,detected,2,0.021739130434782608,
+RF,published,0.5,postprocessed,12-30 s,removed by min duration,21,0.22826086956521738,0.23333333333333334
+RF,published,0.5,postprocessed,12-30 s,lost to smoothing,1,0.010869565217391304,0.011111111111111112
+RF,published,0.5,postprocessed,12-30 s,"high, below threshold",35,0.3804347826086957,0.3888888888888889
+RF,published,0.5,postprocessed,12-30 s,low score,33,0.358695652173913,0.36666666666666664
+RF,published,0.5,postprocessed,30-60 s,detected,7,0.12727272727272726,
+RF,published,0.5,postprocessed,30-60 s,removed by min duration,17,0.3090909090909091,0.3541666666666667
+RF,published,0.5,postprocessed,30-60 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,postprocessed,30-60 s,"high, below threshold",12,0.21818181818181817,0.25
+RF,published,0.5,postprocessed,30-60 s,low score,19,0.34545454545454546,0.3958333333333333
+RF,published,0.5,postprocessed,60-120 s,detected,36,0.5,
+RF,published,0.5,postprocessed,60-120 s,removed by min duration,20,0.2777777777777778,0.5555555555555556
+RF,published,0.5,postprocessed,60-120 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,postprocessed,60-120 s,"high, below threshold",11,0.1527777777777778,0.3055555555555556
+RF,published,0.5,postprocessed,60-120 s,low score,5,0.06944444444444445,0.1388888888888889
+RF,published,0.5,postprocessed,>=120 s,detected,60,0.594059405940594,
+RF,published,0.5,postprocessed,>=120 s,removed by min duration,28,0.27722772277227725,0.6829268292682927
+RF,published,0.5,postprocessed,>=120 s,lost to smoothing,0,0.0,0.0
+RF,published,0.5,postprocessed,>=120 s,"high, below threshold",9,0.0891089108910891,0.21951219512195122
+RF,published,0.5,postprocessed,>=120 s,low score,4,0.039603960396039604,0.0975609756097561
+RF,published,0.5,postprocessed,< 60 s,detected,9,0.05732484076433121,
+RF,published,0.5,postprocessed,< 60 s,removed by min duration,39,0.2484076433121019,0.2635135135135135
+RF,published,0.5,postprocessed,< 60 s,lost to smoothing,1,0.006369426751592357,0.006756756756756757
+RF,published,0.5,postprocessed,< 60 s,"high, below threshold",50,0.3184713375796178,0.33783783783783783
+RF,published,0.5,postprocessed,< 60 s,low score,58,0.36942675159235666,0.3918918918918919
+RF,published,0.5,postprocessed,all,detected,105,0.3181818181818182,
+RF,published,0.5,postprocessed,all,removed by min duration,87,0.2636363636363636,0.38666666666666666
+RF,published,0.5,postprocessed,all,lost to smoothing,1,0.0030303030303030303,0.0044444444444444444
+RF,published,0.5,postprocessed,all,"high, below threshold",70,0.21212121212121213,0.3111111111111111
+RF,published,0.5,postprocessed,all,low score,67,0.20303030303030303,0.29777777777777775

@@ -1,0 +1,48 @@
+{
+  "criteria": {
+    "comparison": "LGBM-TB minus SVC T-B",
+    "primary": {
+      "protocol": "majority",
+      "fa_target": 1.0,
+      "fa_point": "lowest_realised",
+      "min_d_sensitivity": 0.03,
+      "d_sensitivity_ci_low_above": 0.0,
+      "min_d_sensitivity_short_ci_low": -0.02,
+      "max_realised_fa_per_h": 1.1
+    },
+    "robustness": {
+      "exclusions_point_estimate_above": 0.0,
+      "exclusions": [
+        "without 16",
+        "without 41",
+        "without 16 and 41"
+      ],
+      "min_folds_ahead": 3,
+      "max_top_patient_share": 0.4
+    },
+    "deferred": {
+      "other_arms": [
+        "LGBM-C1",
+        "LGBM-TBD"
+      ],
+      "all_positive_rows_control": true
+    },
+    "classifier": {
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "class_weight": "balanced",
+      "random_state": 0,
+      "n_jobs": 4,
+      "deterministic": true,
+      "force_row_wise": true,
+      "verbose": -1
+    },
+    "max_positive_rows": 10000
+  },
+  "sha256": "7cd7678cd32e734167bc88a3e230d1c9967e4583ac96a864eecd93332123f647"
+}
