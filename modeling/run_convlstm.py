@@ -91,8 +91,6 @@ def to_numpy(t: torch.Tensor) -> np.ndarray:
     return np.asarray(t.detach().tolist())
 
 
-# ---- data -----------------------------------------------------------------------
-
 def load_data():
     """Window table (with folds) and row-aligned per-channel features (NaN where a channel is invalid)."""
     df = add_folds(load_feature_table())
@@ -145,8 +143,6 @@ def scaled_inputs(feats: np.ndarray, valid: np.ndarray, fit_rows: np.ndarray) ->
     return to_torch(out)
 
 
-# ---- model ----------------------------------------------------------------------
-
 class ConvLSTMCell(nn.Module):
     """LSTM whose gates are 1-D convolutions across the 18 bipolar channels."""
 
@@ -181,8 +177,6 @@ class ConvLSTM(nn.Module):
         pooled = torch.cat([h.mean(dim=2), h.amax(dim=2)], dim=1)
         return self.head(self.dropout(pooled)).squeeze(1)
 
-
-# ---- training -------------------------------------------------------------------
 
 def split_validation(df: pd.DataFrame, train_subjects: np.ndarray, seed: int) -> np.ndarray:
     """VAL_FRACTION of the seizure and of the non-seizure training subjects (deterministic)."""

@@ -1,0 +1,64 @@
+# requirements-lock.txt - CURRENT ENVIRONMENT SNAPSHOT
+#
+# This file is `pip freeze` of the project .venv, captured on 2026-11-08
+# (Python 3.13.7, macOS arm64). The editable `helsinki` package is left out:
+# install it with `pip install -e .` from the repository root. A fresh install
+# from this file has not been tested.
+#
+# Used for: the Phase 2 feature build, the training of arms A1, S, C0 and C1, the
+# A0 fold-0 reproduction check and the Phase 2 evaluation, all run on 2026-11-08.
+# No package in this .venv was changed on or after 2026-11-08 00:00.
+#
+# HISTORICALLY RECORDED TRAINING VERSIONS - NOT what this file pins
+# The committed baseline results, including A0 (results/predictions_SVC_set2.parquet),
+# were produced with the versions recorded in modeling/README.md: Python 3.11.9,
+# numpy 2.4.6, scipy 1.17.1, pandas 3.0.6, scikit-learn 1.9.1, mne 1.13.2,
+# PyWavelets 1.9.0, pyarrow 26.0.0, matplotlib 3.11.2, torch 2.2.2.
+# No lockfile exists for that environment, so those versions are as documented only.
+# Retraining A0 on fold 0 in the snapshot below reproduced its scores to within
+# 5.41e-09 (results/phase2/a0_check.json); folds 1-4 were not retrained.
+# torch is not in this snapshot, so the ConvLSTM cannot be rerun from this file.
+#
+# 2026-11-29: lightgbm==4.6.0 added (pip install lightgbm==4.6.0, no other package
+# changed) for modeling/lgbm_channels.py and modeling/seizure_weighting.py. Esther's
+# esther-fa-reduction LightGBM version was not recorded; lgbm_channels.py checks that
+# this version reproduces her saved window-level LightGBM predictions.
+
+certifi==2026.10.23
+charset-normalizer==3.5.2
+cloudpickle==3.1.2
+contourpy==1.4.0
+cycler==0.12.1
+decorator==5.3.1
+fonttools==4.68.0
+idna==3.20
+iniconfig==2.3.1
+Jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+lazy-loader==0.6
+lightgbm==4.6.0
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mne==1.13.2
+narwhals==2.28.0
+numpy==2.5.4
+packaging==26.3
+pandas==3.1.1
+pillow==13.0.0
+platformdirs==4.14.5
+pluggy==1.7.0
+pooch==1.9.0
+pyarrow==26.0.1
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+PyWavelets==1.10.0
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1
+threadpoolctl==3.8.0
+tqdm==4.70.1
+tzdata==2026.6
+urllib3==2.8.0

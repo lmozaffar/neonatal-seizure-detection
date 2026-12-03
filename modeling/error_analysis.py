@@ -61,8 +61,6 @@ STEPS = ("baseline", "threshold + smoothing", "+ min duration", "+ merge (select
 KEYS = ["smooth", "min_duration_s", "merge_gap_s"]
 
 
-# ---- operating points and timelines -----------------------------------------------
-
 def operating_points(pp_dir: Path, model: str, feature_set: str, fa_target: float):
     """{"baseline": {fold: (config, threshold)}, "postprocessed": {...}} from the postprocessing outputs."""
     fc = pd.read_parquet(pp_dir / "fold_curves.parquet")
@@ -96,8 +94,6 @@ def percentile_of(sorted_background: np.ndarray, values) -> np.ndarray:
     """Share of background seconds scoring strictly below each value."""
     return np.searchsorted(sorted_background, np.asarray(values, float), side="left") / len(sorted_background)
 
-
-# ---- per-event table --------------------------------------------------------------
 
 def duration_bin(duration_s) -> pd.Categorical:
     return pd.cut(np.asarray(duration_s, float), DURATION_BINS, right=False, labels=DURATION_LABELS)
@@ -154,8 +150,6 @@ def patient_table(timelines: dict, events: pd.DataFrame, assignment: dict) -> pd
         rows.append(p.merge(level, on="subject_id", how="left"))
     return pd.concat(rows, ignore_index=True)
 
-
-# ---- summaries --------------------------------------------------------------------
 
 def sensitivity_by_duration(ev: pd.DataFrame) -> pd.DataFrame:
     return (ev.groupby(["model", "operating_point", "duration_bin"], observed=False)
@@ -229,8 +223,6 @@ def postprocessing_events(ev: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-# ---- plots ------------------------------------------------------------------------
-
 def _figure(n_panels, width=4.4, height=4.2):
     import matplotlib
     matplotlib.use("Agg")
@@ -247,20 +239,12 @@ def _figure(n_panels, width=4.4, height=4.2):
     return plt, fig, axes[0]
 
 
-def _save(plt, fig, out_path, note):
-    from modeling.plot_results import SURFACE, TEXT_MUTED
-    fig.text(0.01, 0.01, note, fontsize=7.5, color=TEXT_MUTED)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
-    fig.savefig(out_path, dpi=150, facecolor=SURFACE, bbox_inches="tight")
-    plt.close(fig)
-
-
 # Ordinal ramp for ordered categories, light (better) to dark (worse); one hue, so it reads as order.
 RAMP = ["#c9dcf5", "#8fb8ec", "#4f8fdf", "#2a78d6", "#1a4f94"]
 
 
 def plot_sensitivity_by_duration(table: pd.DataFrame, models, out_path, fa_target) -> None:
-    from modeling.plot_results import TEXT, TEXT_MUTED
+    from modeling.plot_results import TEXT, TEXT_MUTED, save_with_note
     plt, fig, axes = _figure(2)
     x = np.arange(len(DURATION_LABELS))
     width = 0.8 / len(models)
@@ -277,12 +261,12 @@ def plot_sensitivity_by_duration(table: pd.DataFrame, models, out_path, fa_targe
         ax.set_xlabel("Seizure duration (consensus)", color=TEXT)
     axes[0].set_ylabel("Seizure events detected (%)", color=TEXT)
     axes[0].legend(frameon=False, fontsize=9, labelcolor=TEXT, loc="upper left")
-    _save(plt, fig, out_path, "Held-out predictions; thresholds (and postprocessing) chosen on the other 4 folds. "
+    save_with_note(fig, out_path, "Held-out predictions; thresholds (and postprocessing) chosen on the other 4 folds. "
           "n = evaluable reference events in each duration bin.")
 
 
 def plot_missed_scores(ev: pd.DataFrame, cats: pd.DataFrame, models, out_path, fa_target) -> None:
-    from modeling.plot_results import TEXT, TEXT_MUTED
+    from modeling.plot_results import TEXT, TEXT_MUTED, save_with_note
     plt, fig, axes = _figure(2, width=5.2)
     ax = axes[0]
     labels, y = [], 0
@@ -325,12 +309,12 @@ def plot_missed_scores(ev: pd.DataFrame, cats: pd.DataFrame, models, out_path, f
     ax.set_ylabel("Seizures at or below (%)", color=TEXT)
     ax.set_title("Peak scores, baseline", color=TEXT, loc="left", fontsize=11)
     ax.legend(frameon=False, fontsize=7, labelcolor=TEXT, loc="upper left")
-    _save(plt, fig, out_path, f"<= {fa_target:g} FA/h. Percentiles of the held-out fold's own background seconds "
+    save_with_note(fig, out_path, f"<= {fa_target:g} FA/h. Percentiles of the held-out fold's own background seconds "
           "(descriptive). 'Crossed, too short': score reached the threshold but not for the minimum duration.")
 
 
 def plot_false_alarms_by_patient(patients: pd.DataFrame, models, out_path, fa_target) -> None:
-    from modeling.plot_results import TEXT
+    from modeling.plot_results import TEXT, save_with_note
     plt, fig, axes = _figure(2, width=5.0)
     ax = axes[0]
     for i, model in enumerate(models):
@@ -362,12 +346,12 @@ def plot_false_alarms_by_patient(patients: pd.DataFrame, models, out_path, fa_ta
     ax.set_ylabel("False alarms per hour", color=TEXT)
     ax.set_title("More high background scores, more false alarms (baseline)", color=TEXT, loc="left", fontsize=11)
     ax.legend(frameon=False, fontsize=6.5, labelcolor=TEXT, loc="upper left")
-    _save(plt, fig, out_path, f"<= {fa_target:g} FA/h, held-out operating points. A patient at 1% has background "
+    save_with_note(fig, out_path, f"<= {fa_target:g} FA/h, held-out operating points. A patient at 1% has background "
           "scoring like the top 1% of the fold (descriptive).")
 
 
 def plot_model_agreement(agree: pd.DataFrame, n_models, out_path, fa_target) -> None:
-    from modeling.plot_results import TEXT
+    from modeling.plot_results import TEXT, save_with_note
     plt, fig, axes = _figure(2)
     colors = RAMP[::-1][:n_models + 1][::-1]       # 0 models darkest
     x = np.arange(len(DURATION_LABELS))
@@ -393,11 +377,11 @@ def plot_model_agreement(agree: pd.DataFrame, n_models, out_path, fa_target) -> 
     axes[0].set_ylabel("Share of seizures (%)", color=TEXT)
     axes[1].legend(frameon=False, fontsize=8, labelcolor=TEXT, loc="upper left", bbox_to_anchor=(1.0, 1.0),
                    title=f"of {n_models} models", title_fontsize=8)
-    _save(plt, fig, out_path, "Held-out operating points of ConvLSTM, SVC and RF (feature set 2).")
+    save_with_note(fig, out_path, "Held-out operating points of ConvLSTM, SVC and RF (feature set 2).")
 
 
 def plot_postprocessing_steps(steps: pd.DataFrame, models, out_path, fa_target) -> None:
-    from modeling.plot_results import TEXT
+    from modeling.plot_results import TEXT, save_with_note
     plt, fig, axes = _figure(3, width=4.0)
     metrics = [("sensitivity", 100, "Seizure events detected (%)"), ("fa_per_h", 1, "False alarms per hour"),
                ("background_flagged_frac", 100, "Non-seizure time flagged (%)")]
@@ -413,12 +397,10 @@ def plot_postprocessing_steps(steps: pd.DataFrame, models, out_path, fa_target) 
         ax.set_ylim(bottom=0)
     axes[1].axhline(fa_target, color="#52514e", linestyle="--", linewidth=1)
     axes[0].legend(frameon=False, fontsize=8, labelcolor=TEXT, loc="lower right")
-    _save(plt, fig, out_path, "Each step uses the postprocessed operating point's own per-fold thresholds (chosen on "
+    save_with_note(fig, out_path, "Each step uses the postprocessed operating point's own per-fold thresholds (chosen on "
           "the other folds). Merging cannot change which seizures are detected; minimum duration can only remove "
           "detections.")
 
-
-# ---- command line -----------------------------------------------------------------
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])

@@ -26,6 +26,13 @@ SET_COLORS = {"set1": "#2a78d6", "set2": "#eb6834"}   # categorical slots 1 and 
 TEXT, TEXT_MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 
 
+def save_with_note(fig, out_path, note: str) -> None:
+    fig.text(0.01, 0.01, note, fontsize=7.5, color=TEXT_MUTED)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.savefig(out_path, dpi=150, facecolor=SURFACE, bbox_inches="tight")
+    plt.close(fig)
+
+
 def summary_table(cv: pd.DataFrame) -> pd.DataFrame:
     """Mean and std of AUROC across folds, one row per model and feature set."""
     models = [m for m in MODEL_ORDER if m in set(cv.model)] + sorted(set(cv.model) - set(MODEL_ORDER))
