@@ -1,0 +1,14 @@
+{
+  "git_head": "80038ab004ad1f4e6f765ac3fc8dfbf89fe99c80",
+  "targets": [
+    0.25,
+    0.5,
+    1.0,
+    1.25,
+    1.5,
+    1.75
+  ],
+  "fa_limit": 2.0,
+  "minutes": 3.3,
+  "label": "EXPLORATORY additional operating point (cross-fitted selection; not pre-specified)"
+}

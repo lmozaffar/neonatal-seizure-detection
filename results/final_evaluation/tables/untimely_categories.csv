@@ -1,0 +1,65 @@
+model,protocol,fa_target,dimension,level,category,n,n_detected_untimely_in_level
+T-B,majority,1.0,all,all,L1 ongoing alarm only (raised before onset),53,101
+T-B,majority,1.0,all,all,"L2 evidence during the seizure, confirmed after it ended",48,101
+T-B,majority,1.0,duration_bin,120-180 s,L1 ongoing alarm only (raised before onset),3,4
+T-B,majority,1.0,duration_bin,120-180 s,"L2 evidence during the seizure, confirmed after it ended",1,4
+T-B,majority,1.0,duration_bin,180+ s,L1 ongoing alarm only (raised before onset),5,5
+T-B,majority,1.0,duration_bin,30-60 s,"L2 evidence during the seizure, confirmed after it ended",14,25
+T-B,majority,1.0,duration_bin,30-60 s,L1 ongoing alarm only (raised before onset),11,25
+T-B,majority,1.0,duration_bin,60-120 s,L1 ongoing alarm only (raised before onset),10,11
+T-B,majority,1.0,duration_bin,60-120 s,"L2 evidence during the seizure, confirmed after it ended",1,11
+T-B,majority,1.0,duration_bin,<30 s,"L2 evidence during the seizure, confirmed after it ended",32,56
+T-B,majority,1.0,duration_bin,<30 s,L1 ongoing alarm only (raised before onset),24,56
+T-B,published,1.0,all,all,L1 ongoing alarm only (raised before onset),68,101
+T-B,published,1.0,all,all,"L2 evidence during the seizure, confirmed after it ended",33,101
+T-B,published,1.0,duration_bin,120-180 s,L1 ongoing alarm only (raised before onset),8,9
+T-B,published,1.0,duration_bin,120-180 s,"L2 evidence during the seizure, confirmed after it ended",1,9
+T-B,published,1.0,duration_bin,180+ s,L1 ongoing alarm only (raised before onset),10,10
+T-B,published,1.0,duration_bin,30-60 s,L1 ongoing alarm only (raised before onset),10,18
+T-B,published,1.0,duration_bin,30-60 s,"L2 evidence during the seizure, confirmed after it ended",8,18
+T-B,published,1.0,duration_bin,60-120 s,L1 ongoing alarm only (raised before onset),10,14
+T-B,published,1.0,duration_bin,60-120 s,"L2 evidence during the seizure, confirmed after it ended",4,14
+T-B,published,1.0,duration_bin,<30 s,L1 ongoing alarm only (raised before onset),30,50
+T-B,published,1.0,duration_bin,<30 s,"L2 evidence during the seizure, confirmed after it ended",20,50
+T-BD,majority,1.0,all,all,"L2 evidence during the seizure, confirmed after it ended",57,100
+T-BD,majority,1.0,all,all,L1 ongoing alarm only (raised before onset),43,100
+T-BD,majority,1.0,duration_bin,120-180 s,L1 ongoing alarm only (raised before onset),4,4
+T-BD,majority,1.0,duration_bin,180+ s,L1 ongoing alarm only (raised before onset),3,4
+T-BD,majority,1.0,duration_bin,180+ s,"L2 evidence during the seizure, confirmed after it ended",1,4
+T-BD,majority,1.0,duration_bin,30-60 s,"L2 evidence during the seizure, confirmed after it ended",21,31
+T-BD,majority,1.0,duration_bin,30-60 s,L1 ongoing alarm only (raised before onset),10,31
+T-BD,majority,1.0,duration_bin,60-120 s,L1 ongoing alarm only (raised before onset),7,9
+T-BD,majority,1.0,duration_bin,60-120 s,"L2 evidence during the seizure, confirmed after it ended",2,9
+T-BD,majority,1.0,duration_bin,<30 s,"L2 evidence during the seizure, confirmed after it ended",33,52
+T-BD,majority,1.0,duration_bin,<30 s,L1 ongoing alarm only (raised before onset),19,52
+T-BD,published,1.0,all,all,L1 ongoing alarm only (raised before onset),51,84
+T-BD,published,1.0,all,all,"L2 evidence during the seizure, confirmed after it ended",33,84
+T-BD,published,1.0,duration_bin,120-180 s,L1 ongoing alarm only (raised before onset),7,8
+T-BD,published,1.0,duration_bin,120-180 s,"L2 evidence during the seizure, confirmed after it ended",1,8
+T-BD,published,1.0,duration_bin,180+ s,L1 ongoing alarm only (raised before onset),9,9
+T-BD,published,1.0,duration_bin,30-60 s,"L2 evidence during the seizure, confirmed after it ended",11,16
+T-BD,published,1.0,duration_bin,30-60 s,L1 ongoing alarm only (raised before onset),5,16
+T-BD,published,1.0,duration_bin,60-120 s,L1 ongoing alarm only (raised before onset),9,11
+T-BD,published,1.0,duration_bin,60-120 s,"L2 evidence during the seizure, confirmed after it ended",2,11
+T-BD,published,1.0,duration_bin,<30 s,L1 ongoing alarm only (raised before onset),21,40
+T-BD,published,1.0,duration_bin,<30 s,"L2 evidence during the seizure, confirmed after it ended",19,40
+LGBM-TB,majority,1.0,all,all,L1 ongoing alarm only (raised before onset),62,116
+LGBM-TB,majority,1.0,all,all,"L2 evidence during the seizure, confirmed after it ended",54,116
+LGBM-TB,majority,1.0,duration_bin,120-180 s,L1 ongoing alarm only (raised before onset),5,5
+LGBM-TB,majority,1.0,duration_bin,180+ s,L1 ongoing alarm only (raised before onset),5,5
+LGBM-TB,majority,1.0,duration_bin,30-60 s,"L2 evidence during the seizure, confirmed after it ended",25,33
+LGBM-TB,majority,1.0,duration_bin,30-60 s,L1 ongoing alarm only (raised before onset),8,33
+LGBM-TB,majority,1.0,duration_bin,60-120 s,L1 ongoing alarm only (raised before onset),8,9
+LGBM-TB,majority,1.0,duration_bin,60-120 s,"L2 evidence during the seizure, confirmed after it ended",1,9
+LGBM-TB,majority,1.0,duration_bin,<30 s,L1 ongoing alarm only (raised before onset),36,64
+LGBM-TB,majority,1.0,duration_bin,<30 s,"L2 evidence during the seizure, confirmed after it ended",28,64
+LGBM-TB,published,1.0,all,all,L1 ongoing alarm only (raised before onset),86,114
+LGBM-TB,published,1.0,all,all,"L2 evidence during the seizure, confirmed after it ended",28,114
+LGBM-TB,published,1.0,duration_bin,120-180 s,L1 ongoing alarm only (raised before onset),11,11
+LGBM-TB,published,1.0,duration_bin,180+ s,L1 ongoing alarm only (raised before onset),14,14
+LGBM-TB,published,1.0,duration_bin,30-60 s,"L2 evidence during the seizure, confirmed after it ended",11,18
+LGBM-TB,published,1.0,duration_bin,30-60 s,L1 ongoing alarm only (raised before onset),7,18
+LGBM-TB,published,1.0,duration_bin,60-120 s,L1 ongoing alarm only (raised before onset),14,17
+LGBM-TB,published,1.0,duration_bin,60-120 s,"L2 evidence during the seizure, confirmed after it ended",3,17
+LGBM-TB,published,1.0,duration_bin,<30 s,L1 ongoing alarm only (raised before onset),40,54
+LGBM-TB,published,1.0,duration_bin,<30 s,"L2 evidence during the seizure, confirmed after it ended",14,54

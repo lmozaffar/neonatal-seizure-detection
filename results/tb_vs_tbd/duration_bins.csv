@@ -1,0 +1,29 @@
+arm,reference,protocol,fa_target,dimension,level,n_events,n_detected_arm,n_detected_ref,n_patients
+T-B,T-BD,majority,1.0,duration_bin,<30 s,186,76,70,25
+T-B,T-BD,majority,1.0,duration_bin,30-60 s,92,54,55,28
+T-B,T-BD,majority,1.0,duration_bin,60-120 s,93,78,80,23
+T-B,T-BD,majority,1.0,duration_bin,120-180 s,55,49,42,20
+T-B,T-BD,majority,1.0,duration_bin,180+ s,66,63,61,23
+T-B,T-BD,majority,1.0,agreement,2 of 3 only,192,104,100,29
+T-B,T-BD,majority,1.0,agreement,mostly all 3 (>50%),279,207,201,37
+T-B,T-BD,majority,1.0,agreement,partly all 3 (<=50%),21,9,7,9
+T-B,T-BD,majority,0.5,duration_bin,<30 s,186,52,33,25
+T-B,T-BD,majority,0.5,duration_bin,30-60 s,92,38,40,28
+T-B,T-BD,majority,0.5,duration_bin,60-120 s,93,70,66,23
+T-B,T-BD,majority,0.5,duration_bin,120-180 s,55,43,34,20
+T-B,T-BD,majority,0.5,duration_bin,180+ s,66,60,52,23
+T-B,T-BD,majority,0.5,agreement,2 of 3 only,192,78,65,29
+T-B,T-BD,majority,0.5,agreement,mostly all 3 (>50%),279,177,154,37
+T-B,T-BD,majority,0.5,agreement,partly all 3 (<=50%),21,8,6,9
+T-B,T-BD,published,1.0,duration_bin,<30 s,102,55,47,16
+T-B,T-BD,published,1.0,duration_bin,30-60 s,55,40,39,18
+T-B,T-BD,published,1.0,duration_bin,60-120 s,72,67,65,19
+T-B,T-BD,published,1.0,duration_bin,120-180 s,43,42,39,12
+T-B,T-BD,published,1.0,duration_bin,180+ s,58,58,57,21
+T-B,T-BD,published,1.0,agreement,mostly all 3 (>50%),330,262,247,39
+T-B,T-BD,published,0.5,duration_bin,<30 s,102,38,37,16
+T-B,T-BD,published,0.5,duration_bin,30-60 s,55,32,35,18
+T-B,T-BD,published,0.5,duration_bin,60-120 s,72,64,58,19
+T-B,T-BD,published,0.5,duration_bin,120-180 s,43,37,28,12
+T-B,T-BD,published,0.5,duration_bin,180+ s,58,57,54,21
+T-B,T-BD,published,0.5,agreement,mostly all 3 (>50%),330,228,212,39

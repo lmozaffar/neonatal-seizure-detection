@@ -1,0 +1,508 @@
+model,protocol,fa_target,dimension,level,category,n,n_missed_in_level
+T-B,majority,1.0,all,all,M2 strong but brief (raw only),79,172
+T-B,majority,1.0,all,all,M6 no meaningful elevation,55,172
+T-B,majority,1.0,all,all,M1 crossing suppressed by minimum duration,24,172
+T-B,majority,1.0,all,all,M4 evidence only after termination,13,172
+T-B,majority,1.0,all,all,M5 weak transient elevation,1,172
+T-B,majority,1.0,duration_bin,120-180 s,M2 strong but brief (raw only),3,6
+T-B,majority,1.0,duration_bin,120-180 s,M1 crossing suppressed by minimum duration,2,6
+T-B,majority,1.0,duration_bin,120-180 s,M6 no meaningful elevation,1,6
+T-B,majority,1.0,duration_bin,180+ s,M1 crossing suppressed by minimum duration,2,3
+T-B,majority,1.0,duration_bin,180+ s,M6 no meaningful elevation,1,3
+T-B,majority,1.0,duration_bin,30-60 s,M2 strong but brief (raw only),18,38
+T-B,majority,1.0,duration_bin,30-60 s,M6 no meaningful elevation,14,38
+T-B,majority,1.0,duration_bin,30-60 s,M1 crossing suppressed by minimum duration,6,38
+T-B,majority,1.0,duration_bin,60-120 s,M2 strong but brief (raw only),7,15
+T-B,majority,1.0,duration_bin,60-120 s,M1 crossing suppressed by minimum duration,5,15
+T-B,majority,1.0,duration_bin,60-120 s,M6 no meaningful elevation,2,15
+T-B,majority,1.0,duration_bin,60-120 s,M5 weak transient elevation,1,15
+T-B,majority,1.0,duration_bin,<30 s,M2 strong but brief (raw only),51,110
+T-B,majority,1.0,duration_bin,<30 s,M6 no meaningful elevation,37,110
+T-B,majority,1.0,duration_bin,<30 s,M4 evidence only after termination,13,110
+T-B,majority,1.0,duration_bin,<30 s,M1 crossing suppressed by minimum duration,9,110
+T-B,majority,1.0,agreement,2 of 3 only,M6 no meaningful elevation,38,88
+T-B,majority,1.0,agreement,2 of 3 only,M2 strong but brief (raw only),35,88
+T-B,majority,1.0,agreement,2 of 3 only,M4 evidence only after termination,9,88
+T-B,majority,1.0,agreement,2 of 3 only,M1 crossing suppressed by minimum duration,5,88
+T-B,majority,1.0,agreement,2 of 3 only,M5 weak transient elevation,1,88
+T-B,majority,1.0,agreement,mostly all 3 (>50%),M2 strong but brief (raw only),38,72
+T-B,majority,1.0,agreement,mostly all 3 (>50%),M1 crossing suppressed by minimum duration,16,72
+T-B,majority,1.0,agreement,mostly all 3 (>50%),M6 no meaningful elevation,15,72
+T-B,majority,1.0,agreement,mostly all 3 (>50%),M4 evidence only after termination,3,72
+T-B,majority,1.0,agreement,partly all 3 (<=50%),M2 strong but brief (raw only),6,12
+T-B,majority,1.0,agreement,partly all 3 (<=50%),M1 crossing suppressed by minimum duration,3,12
+T-B,majority,1.0,agreement,partly all 3 (<=50%),M6 no meaningful elevation,2,12
+T-B,majority,1.0,agreement,partly all 3 (<=50%),M4 evidence only after termination,1,12
+T-B,majority,1.0,fold,0,M2 strong but brief (raw only),16,22
+T-B,majority,1.0,fold,0,M6 no meaningful elevation,3,22
+T-B,majority,1.0,fold,0,M4 evidence only after termination,2,22
+T-B,majority,1.0,fold,0,M1 crossing suppressed by minimum duration,1,22
+T-B,majority,1.0,fold,1,M6 no meaningful elevation,16,26
+T-B,majority,1.0,fold,1,M2 strong but brief (raw only),8,26
+T-B,majority,1.0,fold,1,M4 evidence only after termination,1,26
+T-B,majority,1.0,fold,1,M1 crossing suppressed by minimum duration,1,26
+T-B,majority,1.0,fold,2,M6 no meaningful elevation,9,18
+T-B,majority,1.0,fold,2,M2 strong but brief (raw only),8,18
+T-B,majority,1.0,fold,2,M1 crossing suppressed by minimum duration,1,18
+T-B,majority,1.0,fold,3,M2 strong but brief (raw only),24,59
+T-B,majority,1.0,fold,3,M6 no meaningful elevation,17,59
+T-B,majority,1.0,fold,3,M1 crossing suppressed by minimum duration,13,59
+T-B,majority,1.0,fold,3,M4 evidence only after termination,4,59
+T-B,majority,1.0,fold,3,M5 weak transient elevation,1,59
+T-B,majority,1.0,fold,4,M2 strong but brief (raw only),23,47
+T-B,majority,1.0,fold,4,M6 no meaningful elevation,10,47
+T-B,majority,1.0,fold,4,M1 crossing suppressed by minimum duration,8,47
+T-B,majority,1.0,fold,4,M4 evidence only after termination,6,47
+T-B,majority,1.0,subject_id,1,M2 strong but brief (raw only),13,23
+T-B,majority,1.0,subject_id,1,M1 crossing suppressed by minimum duration,5,23
+T-B,majority,1.0,subject_id,1,M6 no meaningful elevation,5,23
+T-B,majority,1.0,subject_id,4,M6 no meaningful elevation,1,1
+T-B,majority,1.0,subject_id,7,M4 evidence only after termination,1,1
+T-B,majority,1.0,subject_id,9,M2 strong but brief (raw only),1,1
+T-B,majority,1.0,subject_id,11,M6 no meaningful elevation,2,3
+T-B,majority,1.0,subject_id,11,M2 strong but brief (raw only),1,3
+T-B,majority,1.0,subject_id,14,M2 strong but brief (raw only),11,18
+T-B,majority,1.0,subject_id,14,M1 crossing suppressed by minimum duration,6,18
+T-B,majority,1.0,subject_id,14,M6 no meaningful elevation,1,18
+T-B,majority,1.0,subject_id,15,M2 strong but brief (raw only),4,5
+T-B,majority,1.0,subject_id,15,M1 crossing suppressed by minimum duration,1,5
+T-B,majority,1.0,subject_id,16,M2 strong but brief (raw only),8,16
+T-B,majority,1.0,subject_id,16,M4 evidence only after termination,5,16
+T-B,majority,1.0,subject_id,16,M6 no meaningful elevation,3,16
+T-B,majority,1.0,subject_id,17,M2 strong but brief (raw only),5,5
+T-B,majority,1.0,subject_id,19,M2 strong but brief (raw only),3,4
+T-B,majority,1.0,subject_id,19,M6 no meaningful elevation,1,4
+T-B,majority,1.0,subject_id,20,M6 no meaningful elevation,12,15
+T-B,majority,1.0,subject_id,20,M2 strong but brief (raw only),1,15
+T-B,majority,1.0,subject_id,20,M5 weak transient elevation,1,15
+T-B,majority,1.0,subject_id,20,M1 crossing suppressed by minimum duration,1,15
+T-B,majority,1.0,subject_id,22,M6 no meaningful elevation,3,5
+T-B,majority,1.0,subject_id,22,M2 strong but brief (raw only),2,5
+T-B,majority,1.0,subject_id,23,M2 strong but brief (raw only),2,5
+T-B,majority,1.0,subject_id,23,M4 evidence only after termination,1,5
+T-B,majority,1.0,subject_id,23,M1 crossing suppressed by minimum duration,1,5
+T-B,majority,1.0,subject_id,23,M6 no meaningful elevation,1,5
+T-B,majority,1.0,subject_id,25,M6 no meaningful elevation,9,10
+T-B,majority,1.0,subject_id,25,M2 strong but brief (raw only),1,10
+T-B,majority,1.0,subject_id,33,M6 no meaningful elevation,5,5
+T-B,majority,1.0,subject_id,38,M6 no meaningful elevation,1,3
+T-B,majority,1.0,subject_id,38,M1 crossing suppressed by minimum duration,1,3
+T-B,majority,1.0,subject_id,38,M2 strong but brief (raw only),1,3
+T-B,majority,1.0,subject_id,40,M2 strong but brief (raw only),7,9
+T-B,majority,1.0,subject_id,40,M6 no meaningful elevation,2,9
+T-B,majority,1.0,subject_id,41,M2 strong but brief (raw only),5,13
+T-B,majority,1.0,subject_id,41,M1 crossing suppressed by minimum duration,5,13
+T-B,majority,1.0,subject_id,41,M4 evidence only after termination,2,13
+T-B,majority,1.0,subject_id,41,M6 no meaningful elevation,1,13
+T-B,majority,1.0,subject_id,44,M2 strong but brief (raw only),3,3
+T-B,majority,1.0,subject_id,52,M1 crossing suppressed by minimum duration,1,1
+T-B,majority,1.0,subject_id,54,M2 strong but brief (raw only),1,1
+T-B,majority,1.0,subject_id,63,M2 strong but brief (raw only),4,8
+T-B,majority,1.0,subject_id,63,M4 evidence only after termination,2,8
+T-B,majority,1.0,subject_id,63,M6 no meaningful elevation,2,8
+T-B,majority,1.0,subject_id,67,M4 evidence only after termination,2,3
+T-B,majority,1.0,subject_id,67,M1 crossing suppressed by minimum duration,1,3
+T-B,majority,1.0,subject_id,68,M2 strong but brief (raw only),1,1
+T-B,majority,1.0,subject_id,69,M6 no meaningful elevation,1,1
+T-B,majority,1.0,subject_id,71,M2 strong but brief (raw only),2,2
+T-B,majority,1.0,subject_id,74,M6 no meaningful elevation,3,4
+T-B,majority,1.0,subject_id,74,M2 strong but brief (raw only),1,4
+T-B,majority,1.0,subject_id,78,M1 crossing suppressed by minimum duration,2,3
+T-B,majority,1.0,subject_id,78,M6 no meaningful elevation,1,3
+T-B,majority,1.0,subject_id,79,M2 strong but brief (raw only),2,3
+T-B,majority,1.0,subject_id,79,M6 no meaningful elevation,1,3
+T-B,published,1.0,all,all,M2 strong but brief (raw only),36,68
+T-B,published,1.0,all,all,M6 no meaningful elevation,17,68
+T-B,published,1.0,all,all,M1 crossing suppressed by minimum duration,13,68
+T-B,published,1.0,all,all,M4 evidence only after termination,2,68
+T-B,published,1.0,duration_bin,120-180 s,M1 crossing suppressed by minimum duration,1,1
+T-B,published,1.0,duration_bin,30-60 s,M2 strong but brief (raw only),7,15
+T-B,published,1.0,duration_bin,30-60 s,M6 no meaningful elevation,6,15
+T-B,published,1.0,duration_bin,30-60 s,M1 crossing suppressed by minimum duration,2,15
+T-B,published,1.0,duration_bin,60-120 s,M2 strong but brief (raw only),2,5
+T-B,published,1.0,duration_bin,60-120 s,M1 crossing suppressed by minimum duration,2,5
+T-B,published,1.0,duration_bin,60-120 s,M6 no meaningful elevation,1,5
+T-B,published,1.0,duration_bin,<30 s,M2 strong but brief (raw only),27,47
+T-B,published,1.0,duration_bin,<30 s,M6 no meaningful elevation,10,47
+T-B,published,1.0,duration_bin,<30 s,M1 crossing suppressed by minimum duration,8,47
+T-B,published,1.0,duration_bin,<30 s,M4 evidence only after termination,2,47
+T-B,published,1.0,agreement,mostly all 3 (>50%),M2 strong but brief (raw only),36,68
+T-B,published,1.0,agreement,mostly all 3 (>50%),M6 no meaningful elevation,17,68
+T-B,published,1.0,agreement,mostly all 3 (>50%),M1 crossing suppressed by minimum duration,13,68
+T-B,published,1.0,agreement,mostly all 3 (>50%),M4 evidence only after termination,2,68
+T-B,published,1.0,fold,0,M2 strong but brief (raw only),6,7
+T-B,published,1.0,fold,0,M6 no meaningful elevation,1,7
+T-B,published,1.0,fold,1,M6 no meaningful elevation,2,4
+T-B,published,1.0,fold,1,M1 crossing suppressed by minimum duration,2,4
+T-B,published,1.0,fold,2,M2 strong but brief (raw only),4,7
+T-B,published,1.0,fold,2,M6 no meaningful elevation,3,7
+T-B,published,1.0,fold,3,M2 strong but brief (raw only),10,29
+T-B,published,1.0,fold,3,M6 no meaningful elevation,10,29
+T-B,published,1.0,fold,3,M1 crossing suppressed by minimum duration,7,29
+T-B,published,1.0,fold,3,M4 evidence only after termination,2,29
+T-B,published,1.0,fold,4,M2 strong but brief (raw only),16,21
+T-B,published,1.0,fold,4,M1 crossing suppressed by minimum duration,4,21
+T-B,published,1.0,fold,4,M6 no meaningful elevation,1,21
+T-B,published,1.0,subject_id,1,M2 strong but brief (raw only),13,16
+T-B,published,1.0,subject_id,1,M1 crossing suppressed by minimum duration,2,16
+T-B,published,1.0,subject_id,1,M6 no meaningful elevation,1,16
+T-B,published,1.0,subject_id,11,M6 no meaningful elevation,1,1
+T-B,published,1.0,subject_id,14,M2 strong but brief (raw only),7,10
+T-B,published,1.0,subject_id,14,M1 crossing suppressed by minimum duration,2,10
+T-B,published,1.0,subject_id,14,M6 no meaningful elevation,1,10
+T-B,published,1.0,subject_id,15,M2 strong but brief (raw only),3,3
+T-B,published,1.0,subject_id,16,M2 strong but brief (raw only),2,3
+T-B,published,1.0,subject_id,16,M1 crossing suppressed by minimum duration,1,3
+T-B,published,1.0,subject_id,17,M2 strong but brief (raw only),1,1
+T-B,published,1.0,subject_id,19,M2 strong but brief (raw only),2,3
+T-B,published,1.0,subject_id,19,M6 no meaningful elevation,1,3
+T-B,published,1.0,subject_id,20,M6 no meaningful elevation,9,9
+T-B,published,1.0,subject_id,22,M6 no meaningful elevation,2,3
+T-B,published,1.0,subject_id,22,M2 strong but brief (raw only),1,3
+T-B,published,1.0,subject_id,25,M6 no meaningful elevation,2,2
+T-B,published,1.0,subject_id,38,M2 strong but brief (raw only),1,1
+T-B,published,1.0,subject_id,41,M1 crossing suppressed by minimum duration,4,8
+T-B,published,1.0,subject_id,41,M2 strong but brief (raw only),3,8
+T-B,published,1.0,subject_id,41,M4 evidence only after termination,1,8
+T-B,published,1.0,subject_id,44,M2 strong but brief (raw only),3,3
+T-B,published,1.0,subject_id,67,M4 evidence only after termination,1,2
+T-B,published,1.0,subject_id,67,M1 crossing suppressed by minimum duration,1,2
+T-B,published,1.0,subject_id,78,M1 crossing suppressed by minimum duration,1,1
+T-B,published,1.0,subject_id,79,M1 crossing suppressed by minimum duration,2,2
+T-BD,majority,1.0,all,all,M2 strong but brief (raw only),76,184
+T-BD,majority,1.0,all,all,M6 no meaningful elevation,70,184
+T-BD,majority,1.0,all,all,M1 crossing suppressed by minimum duration,24,184
+T-BD,majority,1.0,all,all,M4 evidence only after termination,12,184
+T-BD,majority,1.0,all,all,M5 weak transient elevation,2,184
+T-BD,majority,1.0,duration_bin,120-180 s,M2 strong but brief (raw only),7,13
+T-BD,majority,1.0,duration_bin,120-180 s,M1 crossing suppressed by minimum duration,5,13
+T-BD,majority,1.0,duration_bin,120-180 s,M6 no meaningful elevation,1,13
+T-BD,majority,1.0,duration_bin,180+ s,M2 strong but brief (raw only),3,5
+T-BD,majority,1.0,duration_bin,180+ s,M6 no meaningful elevation,1,5
+T-BD,majority,1.0,duration_bin,180+ s,M1 crossing suppressed by minimum duration,1,5
+T-BD,majority,1.0,duration_bin,30-60 s,M2 strong but brief (raw only),18,37
+T-BD,majority,1.0,duration_bin,30-60 s,M6 no meaningful elevation,14,37
+T-BD,majority,1.0,duration_bin,30-60 s,M1 crossing suppressed by minimum duration,4,37
+T-BD,majority,1.0,duration_bin,30-60 s,M4 evidence only after termination,1,37
+T-BD,majority,1.0,duration_bin,60-120 s,M6 no meaningful elevation,5,13
+T-BD,majority,1.0,duration_bin,60-120 s,M2 strong but brief (raw only),5,13
+T-BD,majority,1.0,duration_bin,60-120 s,M1 crossing suppressed by minimum duration,3,13
+T-BD,majority,1.0,duration_bin,<30 s,M6 no meaningful elevation,49,116
+T-BD,majority,1.0,duration_bin,<30 s,M2 strong but brief (raw only),43,116
+T-BD,majority,1.0,duration_bin,<30 s,M4 evidence only after termination,11,116
+T-BD,majority,1.0,duration_bin,<30 s,M1 crossing suppressed by minimum duration,11,116
+T-BD,majority,1.0,duration_bin,<30 s,M5 weak transient elevation,2,116
+T-BD,majority,1.0,agreement,2 of 3 only,M6 no meaningful elevation,47,92
+T-BD,majority,1.0,agreement,2 of 3 only,M2 strong but brief (raw only),28,92
+T-BD,majority,1.0,agreement,2 of 3 only,M4 evidence only after termination,9,92
+T-BD,majority,1.0,agreement,2 of 3 only,M1 crossing suppressed by minimum duration,8,92
+T-BD,majority,1.0,agreement,mostly all 3 (>50%),M2 strong but brief (raw only),40,78
+T-BD,majority,1.0,agreement,mostly all 3 (>50%),M6 no meaningful elevation,21,78
+T-BD,majority,1.0,agreement,mostly all 3 (>50%),M1 crossing suppressed by minimum duration,13,78
+T-BD,majority,1.0,agreement,mostly all 3 (>50%),M5 weak transient elevation,2,78
+T-BD,majority,1.0,agreement,mostly all 3 (>50%),M4 evidence only after termination,2,78
+T-BD,majority,1.0,agreement,partly all 3 (<=50%),M2 strong but brief (raw only),8,14
+T-BD,majority,1.0,agreement,partly all 3 (<=50%),M1 crossing suppressed by minimum duration,3,14
+T-BD,majority,1.0,agreement,partly all 3 (<=50%),M6 no meaningful elevation,2,14
+T-BD,majority,1.0,agreement,partly all 3 (<=50%),M4 evidence only after termination,1,14
+T-BD,majority,1.0,fold,0,M2 strong but brief (raw only),9,24
+T-BD,majority,1.0,fold,0,M6 no meaningful elevation,9,24
+T-BD,majority,1.0,fold,0,M1 crossing suppressed by minimum duration,3,24
+T-BD,majority,1.0,fold,0,M4 evidence only after termination,3,24
+T-BD,majority,1.0,fold,1,M6 no meaningful elevation,16,25
+T-BD,majority,1.0,fold,1,M2 strong but brief (raw only),5,25
+T-BD,majority,1.0,fold,1,M4 evidence only after termination,2,25
+T-BD,majority,1.0,fold,1,M1 crossing suppressed by minimum duration,2,25
+T-BD,majority,1.0,fold,2,M6 no meaningful elevation,11,17
+T-BD,majority,1.0,fold,2,M2 strong but brief (raw only),5,17
+T-BD,majority,1.0,fold,2,M1 crossing suppressed by minimum duration,1,17
+T-BD,majority,1.0,fold,3,M2 strong but brief (raw only),34,71
+T-BD,majority,1.0,fold,3,M6 no meaningful elevation,23,71
+T-BD,majority,1.0,fold,3,M1 crossing suppressed by minimum duration,9,71
+T-BD,majority,1.0,fold,3,M4 evidence only after termination,3,71
+T-BD,majority,1.0,fold,3,M5 weak transient elevation,2,71
+T-BD,majority,1.0,fold,4,M2 strong but brief (raw only),23,47
+T-BD,majority,1.0,fold,4,M6 no meaningful elevation,11,47
+T-BD,majority,1.0,fold,4,M1 crossing suppressed by minimum duration,9,47
+T-BD,majority,1.0,fold,4,M4 evidence only after termination,4,47
+T-BD,majority,1.0,subject_id,1,M2 strong but brief (raw only),10,23
+T-BD,majority,1.0,subject_id,1,M6 no meaningful elevation,8,23
+T-BD,majority,1.0,subject_id,1,M1 crossing suppressed by minimum duration,5,23
+T-BD,majority,1.0,subject_id,4,M6 no meaningful elevation,1,1
+T-BD,majority,1.0,subject_id,7,M2 strong but brief (raw only),1,1
+T-BD,majority,1.0,subject_id,9,M2 strong but brief (raw only),1,1
+T-BD,majority,1.0,subject_id,11,M6 no meaningful elevation,3,3
+T-BD,majority,1.0,subject_id,14,M2 strong but brief (raw only),12,18
+T-BD,majority,1.0,subject_id,14,M6 no meaningful elevation,3,18
+T-BD,majority,1.0,subject_id,14,M5 weak transient elevation,2,18
+T-BD,majority,1.0,subject_id,14,M1 crossing suppressed by minimum duration,1,18
+T-BD,majority,1.0,subject_id,15,M2 strong but brief (raw only),4,4
+T-BD,majority,1.0,subject_id,16,M2 strong but brief (raw only),10,18
+T-BD,majority,1.0,subject_id,16,M4 evidence only after termination,4,18
+T-BD,majority,1.0,subject_id,16,M6 no meaningful elevation,2,18
+T-BD,majority,1.0,subject_id,16,M1 crossing suppressed by minimum duration,2,18
+T-BD,majority,1.0,subject_id,17,M2 strong but brief (raw only),4,5
+T-BD,majority,1.0,subject_id,17,M1 crossing suppressed by minimum duration,1,5
+T-BD,majority,1.0,subject_id,19,M6 no meaningful elevation,3,4
+T-BD,majority,1.0,subject_id,19,M2 strong but brief (raw only),1,4
+T-BD,majority,1.0,subject_id,20,M6 no meaningful elevation,12,13
+T-BD,majority,1.0,subject_id,20,M2 strong but brief (raw only),1,13
+T-BD,majority,1.0,subject_id,22,M6 no meaningful elevation,3,5
+T-BD,majority,1.0,subject_id,22,M1 crossing suppressed by minimum duration,1,5
+T-BD,majority,1.0,subject_id,22,M2 strong but brief (raw only),1,5
+T-BD,majority,1.0,subject_id,23,M4 evidence only after termination,1,4
+T-BD,majority,1.0,subject_id,23,M1 crossing suppressed by minimum duration,1,4
+T-BD,majority,1.0,subject_id,23,M2 strong but brief (raw only),1,4
+T-BD,majority,1.0,subject_id,23,M6 no meaningful elevation,1,4
+T-BD,majority,1.0,subject_id,25,M6 no meaningful elevation,9,10
+T-BD,majority,1.0,subject_id,25,M4 evidence only after termination,1,10
+T-BD,majority,1.0,subject_id,33,M6 no meaningful elevation,5,5
+T-BD,majority,1.0,subject_id,38,M2 strong but brief (raw only),1,2
+T-BD,majority,1.0,subject_id,38,M1 crossing suppressed by minimum duration,1,2
+T-BD,majority,1.0,subject_id,40,M2 strong but brief (raw only),7,14
+T-BD,majority,1.0,subject_id,40,M6 no meaningful elevation,5,14
+T-BD,majority,1.0,subject_id,40,M1 crossing suppressed by minimum duration,2,14
+T-BD,majority,1.0,subject_id,41,M2 strong but brief (raw only),14,23
+T-BD,majority,1.0,subject_id,41,M1 crossing suppressed by minimum duration,6,23
+T-BD,majority,1.0,subject_id,41,M6 no meaningful elevation,2,23
+T-BD,majority,1.0,subject_id,41,M4 evidence only after termination,1,23
+T-BD,majority,1.0,subject_id,44,M2 strong but brief (raw only),3,5
+T-BD,majority,1.0,subject_id,44,M6 no meaningful elevation,2,5
+T-BD,majority,1.0,subject_id,52,M1 crossing suppressed by minimum duration,1,1
+T-BD,majority,1.0,subject_id,54,M2 strong but brief (raw only),1,1
+T-BD,majority,1.0,subject_id,63,M6 no meaningful elevation,4,8
+T-BD,majority,1.0,subject_id,63,M4 evidence only after termination,3,8
+T-BD,majority,1.0,subject_id,63,M1 crossing suppressed by minimum duration,1,8
+T-BD,majority,1.0,subject_id,67,M4 evidence only after termination,2,2
+T-BD,majority,1.0,subject_id,68,M2 strong but brief (raw only),1,1
+T-BD,majority,1.0,subject_id,69,M6 no meaningful elevation,1,1
+T-BD,majority,1.0,subject_id,71,M2 strong but brief (raw only),2,2
+T-BD,majority,1.0,subject_id,74,M6 no meaningful elevation,4,4
+T-BD,majority,1.0,subject_id,78,M1 crossing suppressed by minimum duration,1,2
+T-BD,majority,1.0,subject_id,78,M6 no meaningful elevation,1,2
+T-BD,majority,1.0,subject_id,79,M2 strong but brief (raw only),1,3
+T-BD,majority,1.0,subject_id,79,M6 no meaningful elevation,1,3
+T-BD,majority,1.0,subject_id,79,M1 crossing suppressed by minimum duration,1,3
+T-BD,published,1.0,all,all,M2 strong but brief (raw only),47,83
+T-BD,published,1.0,all,all,M6 no meaningful elevation,20,83
+T-BD,published,1.0,all,all,M1 crossing suppressed by minimum duration,12,83
+T-BD,published,1.0,all,all,M4 evidence only after termination,3,83
+T-BD,published,1.0,all,all,M5 weak transient elevation,1,83
+T-BD,published,1.0,duration_bin,120-180 s,M1 crossing suppressed by minimum duration,4,4
+T-BD,published,1.0,duration_bin,180+ s,M1 crossing suppressed by minimum duration,1,1
+T-BD,published,1.0,duration_bin,30-60 s,M2 strong but brief (raw only),7,16
+T-BD,published,1.0,duration_bin,30-60 s,M6 no meaningful elevation,6,16
+T-BD,published,1.0,duration_bin,30-60 s,M1 crossing suppressed by minimum duration,2,16
+T-BD,published,1.0,duration_bin,30-60 s,M5 weak transient elevation,1,16
+T-BD,published,1.0,duration_bin,60-120 s,M1 crossing suppressed by minimum duration,3,7
+T-BD,published,1.0,duration_bin,60-120 s,M2 strong but brief (raw only),3,7
+T-BD,published,1.0,duration_bin,60-120 s,M6 no meaningful elevation,1,7
+T-BD,published,1.0,duration_bin,<30 s,M2 strong but brief (raw only),37,55
+T-BD,published,1.0,duration_bin,<30 s,M6 no meaningful elevation,13,55
+T-BD,published,1.0,duration_bin,<30 s,M4 evidence only after termination,3,55
+T-BD,published,1.0,duration_bin,<30 s,M1 crossing suppressed by minimum duration,2,55
+T-BD,published,1.0,agreement,mostly all 3 (>50%),M2 strong but brief (raw only),47,83
+T-BD,published,1.0,agreement,mostly all 3 (>50%),M6 no meaningful elevation,20,83
+T-BD,published,1.0,agreement,mostly all 3 (>50%),M1 crossing suppressed by minimum duration,12,83
+T-BD,published,1.0,agreement,mostly all 3 (>50%),M4 evidence only after termination,3,83
+T-BD,published,1.0,agreement,mostly all 3 (>50%),M5 weak transient elevation,1,83
+T-BD,published,1.0,fold,0,M2 strong but brief (raw only),5,8
+T-BD,published,1.0,fold,0,M6 no meaningful elevation,2,8
+T-BD,published,1.0,fold,0,M1 crossing suppressed by minimum duration,1,8
+T-BD,published,1.0,fold,1,M6 no meaningful elevation,2,4
+T-BD,published,1.0,fold,1,M2 strong but brief (raw only),2,4
+T-BD,published,1.0,fold,2,M6 no meaningful elevation,3,6
+T-BD,published,1.0,fold,2,M2 strong but brief (raw only),3,6
+T-BD,published,1.0,fold,3,M2 strong but brief (raw only),17,44
+T-BD,published,1.0,fold,3,M6 no meaningful elevation,12,44
+T-BD,published,1.0,fold,3,M1 crossing suppressed by minimum duration,11,44
+T-BD,published,1.0,fold,3,M4 evidence only after termination,3,44
+T-BD,published,1.0,fold,3,M5 weak transient elevation,1,44
+T-BD,published,1.0,fold,4,M2 strong but brief (raw only),20,21
+T-BD,published,1.0,fold,4,M6 no meaningful elevation,1,21
+T-BD,published,1.0,subject_id,1,M2 strong but brief (raw only),14,15
+T-BD,published,1.0,subject_id,1,M6 no meaningful elevation,1,15
+T-BD,published,1.0,subject_id,11,M6 no meaningful elevation,1,1
+T-BD,published,1.0,subject_id,14,M2 strong but brief (raw only),11,15
+T-BD,published,1.0,subject_id,14,M1 crossing suppressed by minimum duration,2,15
+T-BD,published,1.0,subject_id,14,M6 no meaningful elevation,2,15
+T-BD,published,1.0,subject_id,15,M2 strong but brief (raw only),3,3
+T-BD,published,1.0,subject_id,16,M2 strong but brief (raw only),4,4
+T-BD,published,1.0,subject_id,17,M2 strong but brief (raw only),1,1
+T-BD,published,1.0,subject_id,19,M2 strong but brief (raw only),2,3
+T-BD,published,1.0,subject_id,19,M1 crossing suppressed by minimum duration,1,3
+T-BD,published,1.0,subject_id,20,M6 no meaningful elevation,9,9
+T-BD,published,1.0,subject_id,22,M6 no meaningful elevation,2,2
+T-BD,published,1.0,subject_id,25,M6 no meaningful elevation,2,2
+T-BD,published,1.0,subject_id,38,M2 strong but brief (raw only),1,1
+T-BD,published,1.0,subject_id,40,M4 evidence only after termination,1,2
+T-BD,published,1.0,subject_id,40,M2 strong but brief (raw only),1,2
+T-BD,published,1.0,subject_id,41,M1 crossing suppressed by minimum duration,9,17
+T-BD,published,1.0,subject_id,41,M2 strong but brief (raw only),5,17
+T-BD,published,1.0,subject_id,41,M4 evidence only after termination,1,17
+T-BD,published,1.0,subject_id,41,M6 no meaningful elevation,1,17
+T-BD,published,1.0,subject_id,41,M5 weak transient elevation,1,17
+T-BD,published,1.0,subject_id,44,M6 no meaningful elevation,2,4
+T-BD,published,1.0,subject_id,44,M2 strong but brief (raw only),2,4
+T-BD,published,1.0,subject_id,67,M4 evidence only after termination,1,1
+T-BD,published,1.0,subject_id,73,M2 strong but brief (raw only),1,1
+T-BD,published,1.0,subject_id,79,M2 strong but brief (raw only),2,2
+LGBM-TB,majority,1.0,all,all,M2 strong but brief (raw only),99,165
+LGBM-TB,majority,1.0,all,all,M1 crossing suppressed by minimum duration,39,165
+LGBM-TB,majority,1.0,all,all,M6 no meaningful elevation,22,165
+LGBM-TB,majority,1.0,all,all,M4 evidence only after termination,3,165
+LGBM-TB,majority,1.0,all,all,M5 weak transient elevation,2,165
+LGBM-TB,majority,1.0,duration_bin,120-180 s,M1 crossing suppressed by minimum duration,3,4
+LGBM-TB,majority,1.0,duration_bin,120-180 s,M2 strong but brief (raw only),1,4
+LGBM-TB,majority,1.0,duration_bin,180+ s,M2 strong but brief (raw only),1,2
+LGBM-TB,majority,1.0,duration_bin,180+ s,M1 crossing suppressed by minimum duration,1,2
+LGBM-TB,majority,1.0,duration_bin,30-60 s,M2 strong but brief (raw only),20,40
+LGBM-TB,majority,1.0,duration_bin,30-60 s,M1 crossing suppressed by minimum duration,16,40
+LGBM-TB,majority,1.0,duration_bin,30-60 s,M6 no meaningful elevation,4,40
+LGBM-TB,majority,1.0,duration_bin,60-120 s,M1 crossing suppressed by minimum duration,6,12
+LGBM-TB,majority,1.0,duration_bin,60-120 s,M2 strong but brief (raw only),4,12
+LGBM-TB,majority,1.0,duration_bin,60-120 s,M5 weak transient elevation,1,12
+LGBM-TB,majority,1.0,duration_bin,60-120 s,M6 no meaningful elevation,1,12
+LGBM-TB,majority,1.0,duration_bin,<30 s,M2 strong but brief (raw only),73,107
+LGBM-TB,majority,1.0,duration_bin,<30 s,M6 no meaningful elevation,17,107
+LGBM-TB,majority,1.0,duration_bin,<30 s,M1 crossing suppressed by minimum duration,13,107
+LGBM-TB,majority,1.0,duration_bin,<30 s,M4 evidence only after termination,3,107
+LGBM-TB,majority,1.0,duration_bin,<30 s,M5 weak transient elevation,1,107
+LGBM-TB,majority,1.0,agreement,2 of 3 only,M2 strong but brief (raw only),60,95
+LGBM-TB,majority,1.0,agreement,2 of 3 only,M1 crossing suppressed by minimum duration,16,95
+LGBM-TB,majority,1.0,agreement,2 of 3 only,M6 no meaningful elevation,14,95
+LGBM-TB,majority,1.0,agreement,2 of 3 only,M4 evidence only after termination,3,95
+LGBM-TB,majority,1.0,agreement,2 of 3 only,M5 weak transient elevation,2,95
+LGBM-TB,majority,1.0,agreement,mostly all 3 (>50%),M2 strong but brief (raw only),33,58
+LGBM-TB,majority,1.0,agreement,mostly all 3 (>50%),M1 crossing suppressed by minimum duration,17,58
+LGBM-TB,majority,1.0,agreement,mostly all 3 (>50%),M6 no meaningful elevation,8,58
+LGBM-TB,majority,1.0,agreement,partly all 3 (<=50%),M1 crossing suppressed by minimum duration,6,12
+LGBM-TB,majority,1.0,agreement,partly all 3 (<=50%),M2 strong but brief (raw only),6,12
+LGBM-TB,majority,1.0,fold,0,M2 strong but brief (raw only),12,19
+LGBM-TB,majority,1.0,fold,0,M1 crossing suppressed by minimum duration,3,19
+LGBM-TB,majority,1.0,fold,0,M6 no meaningful elevation,2,19
+LGBM-TB,majority,1.0,fold,0,M4 evidence only after termination,2,19
+LGBM-TB,majority,1.0,fold,1,M2 strong but brief (raw only),15,21
+LGBM-TB,majority,1.0,fold,1,M6 no meaningful elevation,5,21
+LGBM-TB,majority,1.0,fold,1,M1 crossing suppressed by minimum duration,1,21
+LGBM-TB,majority,1.0,fold,2,M2 strong but brief (raw only),8,18
+LGBM-TB,majority,1.0,fold,2,M1 crossing suppressed by minimum duration,7,18
+LGBM-TB,majority,1.0,fold,2,M6 no meaningful elevation,3,18
+LGBM-TB,majority,1.0,fold,3,M2 strong but brief (raw only),28,55
+LGBM-TB,majority,1.0,fold,3,M1 crossing suppressed by minimum duration,13,55
+LGBM-TB,majority,1.0,fold,3,M6 no meaningful elevation,11,55
+LGBM-TB,majority,1.0,fold,3,M5 weak transient elevation,2,55
+LGBM-TB,majority,1.0,fold,3,M4 evidence only after termination,1,55
+LGBM-TB,majority,1.0,fold,4,M2 strong but brief (raw only),36,52
+LGBM-TB,majority,1.0,fold,4,M1 crossing suppressed by minimum duration,15,52
+LGBM-TB,majority,1.0,fold,4,M6 no meaningful elevation,1,52
+LGBM-TB,majority,1.0,subject_id,1,M2 strong but brief (raw only),17,22
+LGBM-TB,majority,1.0,subject_id,1,M1 crossing suppressed by minimum duration,4,22
+LGBM-TB,majority,1.0,subject_id,1,M6 no meaningful elevation,1,22
+LGBM-TB,majority,1.0,subject_id,4,M2 strong but brief (raw only),1,1
+LGBM-TB,majority,1.0,subject_id,7,M1 crossing suppressed by minimum duration,1,2
+LGBM-TB,majority,1.0,subject_id,7,M2 strong but brief (raw only),1,2
+LGBM-TB,majority,1.0,subject_id,9,M2 strong but brief (raw only),1,1
+LGBM-TB,majority,1.0,subject_id,11,M2 strong but brief (raw only),2,3
+LGBM-TB,majority,1.0,subject_id,11,M1 crossing suppressed by minimum duration,1,3
+LGBM-TB,majority,1.0,subject_id,14,M2 strong but brief (raw only),4,6
+LGBM-TB,majority,1.0,subject_id,14,M1 crossing suppressed by minimum duration,2,6
+LGBM-TB,majority,1.0,subject_id,15,M1 crossing suppressed by minimum duration,4,4
+LGBM-TB,majority,1.0,subject_id,16,M2 strong but brief (raw only),14,19
+LGBM-TB,majority,1.0,subject_id,16,M1 crossing suppressed by minimum duration,5,19
+LGBM-TB,majority,1.0,subject_id,17,M2 strong but brief (raw only),3,5
+LGBM-TB,majority,1.0,subject_id,17,M1 crossing suppressed by minimum duration,1,5
+LGBM-TB,majority,1.0,subject_id,17,M6 no meaningful elevation,1,5
+LGBM-TB,majority,1.0,subject_id,19,M2 strong but brief (raw only),1,1
+LGBM-TB,majority,1.0,subject_id,20,M6 no meaningful elevation,8,20
+LGBM-TB,majority,1.0,subject_id,20,M2 strong but brief (raw only),7,20
+LGBM-TB,majority,1.0,subject_id,20,M1 crossing suppressed by minimum duration,3,20
+LGBM-TB,majority,1.0,subject_id,20,M5 weak transient elevation,2,20
+LGBM-TB,majority,1.0,subject_id,22,M2 strong but brief (raw only),3,4
+LGBM-TB,majority,1.0,subject_id,22,M6 no meaningful elevation,1,4
+LGBM-TB,majority,1.0,subject_id,23,M2 strong but brief (raw only),1,1
+LGBM-TB,majority,1.0,subject_id,25,M2 strong but brief (raw only),5,10
+LGBM-TB,majority,1.0,subject_id,25,M6 no meaningful elevation,5,10
+LGBM-TB,majority,1.0,subject_id,33,M2 strong but brief (raw only),4,5
+LGBM-TB,majority,1.0,subject_id,33,M1 crossing suppressed by minimum duration,1,5
+LGBM-TB,majority,1.0,subject_id,38,M1 crossing suppressed by minimum duration,2,2
+LGBM-TB,majority,1.0,subject_id,40,M2 strong but brief (raw only),10,13
+LGBM-TB,majority,1.0,subject_id,40,M6 no meaningful elevation,2,13
+LGBM-TB,majority,1.0,subject_id,40,M1 crossing suppressed by minimum duration,1,13
+LGBM-TB,majority,1.0,subject_id,41,M2 strong but brief (raw only),5,9
+LGBM-TB,majority,1.0,subject_id,41,M1 crossing suppressed by minimum duration,4,9
+LGBM-TB,majority,1.0,subject_id,44,M2 strong but brief (raw only),4,4
+LGBM-TB,majority,1.0,subject_id,63,M2 strong but brief (raw only),3,8
+LGBM-TB,majority,1.0,subject_id,63,M4 evidence only after termination,2,8
+LGBM-TB,majority,1.0,subject_id,63,M1 crossing suppressed by minimum duration,2,8
+LGBM-TB,majority,1.0,subject_id,63,M6 no meaningful elevation,1,8
+LGBM-TB,majority,1.0,subject_id,64,M1 crossing suppressed by minimum duration,2,2
+LGBM-TB,majority,1.0,subject_id,67,M1 crossing suppressed by minimum duration,3,6
+LGBM-TB,majority,1.0,subject_id,67,M6 no meaningful elevation,1,6
+LGBM-TB,majority,1.0,subject_id,67,M4 evidence only after termination,1,6
+LGBM-TB,majority,1.0,subject_id,67,M2 strong but brief (raw only),1,6
+LGBM-TB,majority,1.0,subject_id,68,M2 strong but brief (raw only),1,1
+LGBM-TB,majority,1.0,subject_id,69,M6 no meaningful elevation,1,1
+LGBM-TB,majority,1.0,subject_id,71,M2 strong but brief (raw only),2,2
+LGBM-TB,majority,1.0,subject_id,73,M2 strong but brief (raw only),1,2
+LGBM-TB,majority,1.0,subject_id,73,M1 crossing suppressed by minimum duration,1,2
+LGBM-TB,majority,1.0,subject_id,74,M2 strong but brief (raw only),3,4
+LGBM-TB,majority,1.0,subject_id,74,M6 no meaningful elevation,1,4
+LGBM-TB,majority,1.0,subject_id,78,M1 crossing suppressed by minimum duration,2,4
+LGBM-TB,majority,1.0,subject_id,78,M2 strong but brief (raw only),2,4
+LGBM-TB,majority,1.0,subject_id,79,M2 strong but brief (raw only),3,3
+LGBM-TB,published,1.0,all,all,M2 strong but brief (raw only),35,59
+LGBM-TB,published,1.0,all,all,M1 crossing suppressed by minimum duration,13,59
+LGBM-TB,published,1.0,all,all,M6 no meaningful elevation,10,59
+LGBM-TB,published,1.0,all,all,M4 evidence only after termination,1,59
+LGBM-TB,published,1.0,duration_bin,30-60 s,M2 strong but brief (raw only),8,13
+LGBM-TB,published,1.0,duration_bin,30-60 s,M1 crossing suppressed by minimum duration,3,13
+LGBM-TB,published,1.0,duration_bin,30-60 s,M6 no meaningful elevation,2,13
+LGBM-TB,published,1.0,duration_bin,60-120 s,M2 strong but brief (raw only),1,2
+LGBM-TB,published,1.0,duration_bin,60-120 s,M1 crossing suppressed by minimum duration,1,2
+LGBM-TB,published,1.0,duration_bin,<30 s,M2 strong but brief (raw only),26,44
+LGBM-TB,published,1.0,duration_bin,<30 s,M1 crossing suppressed by minimum duration,9,44
+LGBM-TB,published,1.0,duration_bin,<30 s,M6 no meaningful elevation,8,44
+LGBM-TB,published,1.0,duration_bin,<30 s,M4 evidence only after termination,1,44
+LGBM-TB,published,1.0,agreement,mostly all 3 (>50%),M2 strong but brief (raw only),35,59
+LGBM-TB,published,1.0,agreement,mostly all 3 (>50%),M1 crossing suppressed by minimum duration,13,59
+LGBM-TB,published,1.0,agreement,mostly all 3 (>50%),M6 no meaningful elevation,10,59
+LGBM-TB,published,1.0,agreement,mostly all 3 (>50%),M4 evidence only after termination,1,59
+LGBM-TB,published,1.0,fold,0,M2 strong but brief (raw only),6,6
+LGBM-TB,published,1.0,fold,1,M6 no meaningful elevation,2,4
+LGBM-TB,published,1.0,fold,1,M1 crossing suppressed by minimum duration,2,4
+LGBM-TB,published,1.0,fold,2,M2 strong but brief (raw only),3,4
+LGBM-TB,published,1.0,fold,2,M1 crossing suppressed by minimum duration,1,4
+LGBM-TB,published,1.0,fold,3,M2 strong but brief (raw only),8,23
+LGBM-TB,published,1.0,fold,3,M1 crossing suppressed by minimum duration,7,23
+LGBM-TB,published,1.0,fold,3,M6 no meaningful elevation,7,23
+LGBM-TB,published,1.0,fold,3,M4 evidence only after termination,1,23
+LGBM-TB,published,1.0,fold,4,M2 strong but brief (raw only),18,22
+LGBM-TB,published,1.0,fold,4,M1 crossing suppressed by minimum duration,3,22
+LGBM-TB,published,1.0,fold,4,M6 no meaningful elevation,1,22
+LGBM-TB,published,1.0,subject_id,1,M2 strong but brief (raw only),12,14
+LGBM-TB,published,1.0,subject_id,1,M1 crossing suppressed by minimum duration,1,14
+LGBM-TB,published,1.0,subject_id,1,M6 no meaningful elevation,1,14
+LGBM-TB,published,1.0,subject_id,7,M1 crossing suppressed by minimum duration,1,1
+LGBM-TB,published,1.0,subject_id,11,M1 crossing suppressed by minimum duration,1,1
+LGBM-TB,published,1.0,subject_id,14,M2 strong but brief (raw only),3,4
+LGBM-TB,published,1.0,subject_id,14,M1 crossing suppressed by minimum duration,1,4
+LGBM-TB,published,1.0,subject_id,15,M2 strong but brief (raw only),1,1
+LGBM-TB,published,1.0,subject_id,16,M1 crossing suppressed by minimum duration,1,2
+LGBM-TB,published,1.0,subject_id,16,M2 strong but brief (raw only),1,2
+LGBM-TB,published,1.0,subject_id,17,M2 strong but brief (raw only),1,1
+LGBM-TB,published,1.0,subject_id,19,M2 strong but brief (raw only),1,1
+LGBM-TB,published,1.0,subject_id,20,M6 no meaningful elevation,7,12
+LGBM-TB,published,1.0,subject_id,20,M1 crossing suppressed by minimum duration,3,12
+LGBM-TB,published,1.0,subject_id,20,M2 strong but brief (raw only),2,12
+LGBM-TB,published,1.0,subject_id,22,M2 strong but brief (raw only),2,2
+LGBM-TB,published,1.0,subject_id,25,M6 no meaningful elevation,2,2
+LGBM-TB,published,1.0,subject_id,40,M2 strong but brief (raw only),1,1
+LGBM-TB,published,1.0,subject_id,41,M2 strong but brief (raw only),2,3
+LGBM-TB,published,1.0,subject_id,41,M1 crossing suppressed by minimum duration,1,3
+LGBM-TB,published,1.0,subject_id,44,M2 strong but brief (raw only),4,4
+LGBM-TB,published,1.0,subject_id,67,M1 crossing suppressed by minimum duration,2,3
+LGBM-TB,published,1.0,subject_id,67,M4 evidence only after termination,1,3
+LGBM-TB,published,1.0,subject_id,73,M2 strong but brief (raw only),3,3
+LGBM-TB,published,1.0,subject_id,78,M2 strong but brief (raw only),2,2
+LGBM-TB,published,1.0,subject_id,79,M1 crossing suppressed by minimum duration,2,2

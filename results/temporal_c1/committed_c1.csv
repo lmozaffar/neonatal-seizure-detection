@@ -1,0 +1,5 @@
+model,protocol,fa_target,sensitivity_arm,sensitivity_short_arm,fa_per_h_arm,latency_median_arm_s,seizure_patients_none_detected_arm
+C1 committed (Phase 2),majority,1.0,0.4735772357723577,0.19424460431654678,0.9663597410885222,44.0,6
+C1 committed (Phase 2),majority,0.5,0.4024390243902439,0.1474820143884892,0.5196462758683563,46.0,10
+C1 committed (Phase 2),published,1.0,0.7545454545454545,0.5286624203821656,0.9283856405250869,38.0,4
+C1 committed (Phase 2),published,0.5,0.5909090909090909,0.3630573248407643,0.6089411190540892,30.0,7

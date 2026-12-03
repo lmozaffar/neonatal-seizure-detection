@@ -1,0 +1,48 @@
+{
+  "arm": "LGBM-TB",
+  "reference": "T-B",
+  "matched_fa_per_h": 1.0119427477436411,
+  "d_sensitivity": 0.009636332172215045,
+  "ci": [
+    -0.08493449362902937,
+    0.08383122538566638
+  ],
+  "d_short": -0.002361671530928644,
+  "d_short_ci": [
+    -0.13563950215268047,
+    0.10737742734199468
+  ],
+  "d_long": 0.0252225238987287,
+  "d_long_ci": [
+    -0.03829207604616197,
+    0.09336166174237723
+  ],
+  "realised_fa_per_h_arm": 1.0392925517367124,
+  "folds_ahead": 3,
+  "top_patient_share": 1.7142857142857142,
+  "primary_criteria": {
+    "d_sensitivity_at_least_min": false,
+    "d_sensitivity_ci_low_above_0": false,
+    "realised_fa_within_limit": true,
+    "short_ci_low_at_least_min": false
+  },
+  "primary_met": false,
+  "robustness_criteria": {
+    "positive_without_16": true,
+    "positive_without_41": true,
+    "positive_without_16_and_41": true,
+    "folds_ahead_at_least_min": true,
+    "top_patient_share_below_max": false
+  },
+  "robustness_met": false,
+  "deferred": {
+    "other_arms": [
+      "LGBM-C1",
+      "LGBM-TBD"
+    ],
+    "all_positive_rows_control": true
+  },
+  "interpretation": "not supported by the frozen criteria",
+  "label": "EXPLORATORY: patient-cross-fitted, not strictly nested; not independent confirmation",
+  "frozen_sha256": "7cd7678cd32e734167bc88a3e230d1c9967e4583ac96a864eecd93332123f647"
+}

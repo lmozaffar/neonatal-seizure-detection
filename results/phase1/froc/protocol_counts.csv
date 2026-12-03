@@ -1,0 +1,4 @@
+protocol,min_votes,min_event_s,false_alarm,hours_definition,n_events,n_events_unevaluable,n_patients_with_events,n_patients,hours,hours_agreed,ambiguous_hours,n_events_lt60s
+majority,2,0,overlaps no reference event,all evaluable seconds,492,0,46,79,109.69,103.34777777777778,6.342222222222222,278
+unanimous,3,0,overlaps no reference event,all evaluable seconds,343,0,39,79,109.69,100.2,9.49,170
+published,3,10,overlaps no expert-marked second,"evaluable, excluding expert disagreement",330,0,39,79,109.69,100.17388888888888,9.516111111111112,157

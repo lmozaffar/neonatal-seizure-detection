@@ -1,0 +1,4 @@
+model,both,new_with_postprocessing,lost_with_postprocessing,neither,new_median_duration_s,new_in_patients_without_baseline_detection
+ConvLSTM,93,59,2,338,87.0,21
+SVC,117,48,9,318,31.5,5
+RF,87,44,12,349,88.5,6

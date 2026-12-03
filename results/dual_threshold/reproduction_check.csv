@@ -1,0 +1,13 @@
+model,protocol,fa_target,diff_n_events,diff_n_detected,diff_sensitivity,diff_n_false_alarms_protocol,diff_hours_protocol,diff_fa_per_h_protocol,diff_latency_median_s,identical,note
+SVC,majority,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+SVC,majority,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+SVC,published,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+SVC,published,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+ConvLSTM,majority,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+ConvLSTM,majority,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+ConvLSTM,published,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+ConvLSTM,published,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+RF,majority,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+RF,majority,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+RF,published,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,
+RF,published,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,

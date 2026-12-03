@@ -1,0 +1,12 @@
+{
+  "git_head": "a0096a9e2ea165615d3c17b96b47ce45edd32969",
+  "minutes": 4.9,
+  "tbd_predictions_sha256": "8166c98e2871916a21bc8d68f50c2ab80cfbe72a5e8eff431f3efec52c4b7b69",
+  "read_from_saved": [
+    "fold_curves_T-BD.parquet (T-BD-S3 selection)",
+    "saved selections of T-BD, T-B, LGBM-TB"
+  ],
+  "re_evaluated": "every operating point, from its saved selection, gated on the saved counts",
+  "n_boot": 2000,
+  "seed": 0
+}

@@ -1,0 +1,117 @@
+model,feature_set,protocol,fa_target,scope,phase1_outcome,n_events,recovered,lost
+SVC,set2,majority,1.0,< 60 s,detected,46,0,0
+SVC,set2,majority,1.0,< 60 s,"high, below threshold",15,0,0
+SVC,set2,majority,1.0,< 60 s,lost to smoothing,97,0,0
+SVC,set2,majority,1.0,< 60 s,low score,99,0,0
+SVC,set2,majority,1.0,< 60 s,removed by min duration,21,0,0
+SVC,set2,majority,1.0,all,detected,165,0,0
+SVC,set2,majority,1.0,all,"high, below threshold",27,0,0
+SVC,set2,majority,1.0,all,lost to smoothing,151,0,0
+SVC,set2,majority,1.0,all,low score,107,0,0
+SVC,set2,majority,1.0,all,removed by min duration,42,0,0
+SVC,set2,majority,0.5,< 60 s,detected,21,0,0
+SVC,set2,majority,0.5,< 60 s,"high, below threshold",43,0,0
+SVC,set2,majority,0.5,< 60 s,lost to smoothing,96,0,0
+SVC,set2,majority,0.5,< 60 s,low score,101,0,0
+SVC,set2,majority,0.5,< 60 s,removed by min duration,17,0,0
+SVC,set2,majority,0.5,all,detected,128,0,0
+SVC,set2,majority,0.5,all,"high, below threshold",65,0,0
+SVC,set2,majority,0.5,all,lost to smoothing,164,1,0
+SVC,set2,majority,0.5,all,low score,110,0,0
+SVC,set2,majority,0.5,all,removed by min duration,25,0,0
+SVC,set2,published,1.0,< 60 s,detected,45,0,1
+SVC,set2,published,1.0,< 60 s,"high, below threshold",13,0,0
+SVC,set2,published,1.0,< 60 s,lost to smoothing,49,0,0
+SVC,set2,published,1.0,< 60 s,low score,45,0,0
+SVC,set2,published,1.0,< 60 s,removed by min duration,5,0,0
+SVC,set2,published,1.0,all,detected,156,0,1
+SVC,set2,published,1.0,all,"high, below threshold",18,0,0
+SVC,set2,published,1.0,all,lost to smoothing,92,0,0
+SVC,set2,published,1.0,all,low score,48,0,0
+SVC,set2,published,1.0,all,removed by min duration,16,0,0
+SVC,set2,published,0.5,< 60 s,detected,22,0,0
+SVC,set2,published,0.5,< 60 s,"high, below threshold",32,0,0
+SVC,set2,published,0.5,< 60 s,lost to smoothing,49,0,0
+SVC,set2,published,0.5,< 60 s,low score,48,0,0
+SVC,set2,published,0.5,< 60 s,removed by min duration,6,0,0
+SVC,set2,published,0.5,all,detected,125,0,0
+SVC,set2,published,0.5,all,"high, below threshold",49,0,0
+SVC,set2,published,0.5,all,lost to smoothing,90,0,0
+SVC,set2,published,0.5,all,low score,53,0,0
+SVC,set2,published,0.5,all,removed by min duration,13,0,0
+ConvLSTM,set2,majority,1.0,< 60 s,detected,30,0,0
+ConvLSTM,set2,majority,1.0,< 60 s,"high, below threshold",75,0,0
+ConvLSTM,set2,majority,1.0,< 60 s,lost to smoothing,4,0,0
+ConvLSTM,set2,majority,1.0,< 60 s,low score,150,0,0
+ConvLSTM,set2,majority,1.0,< 60 s,removed by min duration,19,0,0
+ConvLSTM,set2,majority,1.0,all,detected,152,0,0
+ConvLSTM,set2,majority,1.0,all,"high, below threshold",114,0,0
+ConvLSTM,set2,majority,1.0,all,lost to smoothing,13,0,0
+ConvLSTM,set2,majority,1.0,all,low score,175,0,0
+ConvLSTM,set2,majority,1.0,all,removed by min duration,38,0,0
+ConvLSTM,set2,majority,0.5,< 60 s,detected,22,0,0
+ConvLSTM,set2,majority,0.5,< 60 s,"high, below threshold",96,0,0
+ConvLSTM,set2,majority,0.5,< 60 s,lost to smoothing,7,0,0
+ConvLSTM,set2,majority,0.5,< 60 s,low score,150,0,0
+ConvLSTM,set2,majority,0.5,< 60 s,removed by min duration,3,0,0
+ConvLSTM,set2,majority,0.5,all,detected,137,0,0
+ConvLSTM,set2,majority,0.5,all,"high, below threshold",158,0,0
+ConvLSTM,set2,majority,0.5,all,lost to smoothing,14,0,0
+ConvLSTM,set2,majority,0.5,all,low score,175,0,0
+ConvLSTM,set2,majority,0.5,all,removed by min duration,8,0,0
+ConvLSTM,set2,published,1.0,< 60 s,detected,20,0,0
+ConvLSTM,set2,published,1.0,< 60 s,"high, below threshold",41,0,0
+ConvLSTM,set2,published,1.0,< 60 s,low score,79,0,0
+ConvLSTM,set2,published,1.0,< 60 s,removed by min duration,17,0,0
+ConvLSTM,set2,published,1.0,all,detected,132,0,0
+ConvLSTM,set2,published,1.0,all,"high, below threshold",72,0,0
+ConvLSTM,set2,published,1.0,all,low score,92,0,0
+ConvLSTM,set2,published,1.0,all,removed by min duration,34,0,0
+ConvLSTM,set2,published,0.5,< 60 s,detected,17,0,0
+ConvLSTM,set2,published,0.5,< 60 s,"high, below threshold",44,0,0
+ConvLSTM,set2,published,0.5,< 60 s,low score,79,0,0
+ConvLSTM,set2,published,0.5,< 60 s,removed by min duration,17,0,0
+ConvLSTM,set2,published,0.5,all,detected,124,0,0
+ConvLSTM,set2,published,0.5,all,"high, below threshold",79,0,0
+ConvLSTM,set2,published,0.5,all,low score,92,0,0
+ConvLSTM,set2,published,0.5,all,removed by min duration,35,0,0
+RF,set2,majority,1.0,< 60 s,detected,26,0,0
+RF,set2,majority,1.0,< 60 s,"high, below threshold",77,0,0
+RF,set2,majority,1.0,< 60 s,lost to smoothing,61,0,0
+RF,set2,majority,1.0,< 60 s,low score,106,0,0
+RF,set2,majority,1.0,< 60 s,removed by min duration,8,0,0
+RF,set2,majority,1.0,all,detected,131,0,0
+RF,set2,majority,1.0,all,"high, below threshold",105,0,0
+RF,set2,majority,1.0,all,lost to smoothing,120,0,0
+RF,set2,majority,1.0,all,low score,120,0,0
+RF,set2,majority,1.0,all,removed by min duration,16,0,0
+RF,set2,majority,0.5,< 60 s,detected,12,0,0
+RF,set2,majority,0.5,< 60 s,"high, below threshold",79,0,0
+RF,set2,majority,0.5,< 60 s,lost to smoothing,46,1,0
+RF,set2,majority,0.5,< 60 s,low score,110,0,0
+RF,set2,majority,0.5,< 60 s,removed by min duration,31,1,0
+RF,set2,majority,0.5,all,detected,108,0,0
+RF,set2,majority,0.5,all,"high, below threshold",120,0,0
+RF,set2,majority,0.5,all,lost to smoothing,89,1,0
+RF,set2,majority,0.5,all,low score,124,0,0
+RF,set2,majority,0.5,all,removed by min duration,51,1,0
+RF,set2,published,1.0,< 60 s,detected,13,0,0
+RF,set2,published,1.0,< 60 s,"high, below threshold",47,0,0
+RF,set2,published,1.0,< 60 s,lost to smoothing,26,0,0
+RF,set2,published,1.0,< 60 s,low score,57,0,0
+RF,set2,published,1.0,< 60 s,removed by min duration,14,0,0
+RF,set2,published,1.0,all,detected,116,0,0
+RF,set2,published,1.0,all,"high, below threshold",60,0,0
+RF,set2,published,1.0,all,lost to smoothing,53,0,0
+RF,set2,published,1.0,all,low score,66,0,0
+RF,set2,published,1.0,all,removed by min duration,35,0,0
+RF,set2,published,0.5,< 60 s,detected,9,0,0
+RF,set2,published,0.5,< 60 s,"high, below threshold",50,0,0
+RF,set2,published,0.5,< 60 s,lost to smoothing,1,0,0
+RF,set2,published,0.5,< 60 s,low score,58,0,0
+RF,set2,published,0.5,< 60 s,removed by min duration,39,0,0
+RF,set2,published,0.5,all,detected,105,0,0
+RF,set2,published,0.5,all,"high, below threshold",70,0,0
+RF,set2,published,0.5,all,lost to smoothing,1,0,0
+RF,set2,published,0.5,all,low score,67,0,0
+RF,set2,published,0.5,all,removed by min duration,87,0,0

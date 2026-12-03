@@ -1,0 +1,9 @@
+arm,reference,protocol,fa_target,net_detected,d_false_alarms,n_patients_gain,n_patients_loss,folds_ahead,folds_behind,top_patient,top_patient_share
+T-BD-S1,T-BD,majority,0.5,-47,-15,1,17,0,4,,
+T-BD-S3,T-BD,majority,0.5,-23,-14,1,11,0,4,,
+T-B-S1,T-B,majority,0.5,-53,20,3,12,1,4,,
+T-B-S3,T-B,majority,0.5,-50,11,5,14,1,4,,
+T-BD-S1,T-BD,majority,1.0,-18,0,3,8,1,4,,
+T-BD-S3,T-BD,majority,1.0,-4,-21,5,6,1,2,,
+T-B-S1,T-B,majority,1.0,-36,-5,0,13,0,5,,
+T-B-S3,T-B,majority,1.0,-5,-14,4,6,2,3,,

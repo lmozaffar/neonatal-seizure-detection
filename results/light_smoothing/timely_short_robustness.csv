@@ -1,0 +1,9 @@
+arm,reference,protocol,fa_target,net_timely_short,folds_ahead,folds_not_behind,top_patient,top_patient_share
+T-BD-S1,T-BD,majority,0.5,8,4,4,16,0.375
+T-BD-S3,T-BD,majority,0.5,3,3,4,15,0.3333333333333333
+T-B-S1,T-B,majority,0.5,25,4,4,16,0.48
+T-B-S3,T-B,majority,0.5,33,5,5,16,0.48484848484848486
+T-BD-S1,T-BD,majority,1.0,32,5,5,16,0.28125
+T-BD-S3,T-BD,majority,1.0,23,5,5,16,0.391304347826087
+T-B-S1,T-B,majority,1.0,27,5,5,16,0.4444444444444444
+T-B-S3,T-B,majority,1.0,14,4,5,16,0.5

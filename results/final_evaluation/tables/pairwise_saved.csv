@@ -1,0 +1,17 @@
+comparison,protocol,fa_target,point,d_sensitivity,ci_low,ci_high,source,d_short
+"C1 - A0 (E9, pre-specified at majority 1 FA/h)",majority,1.0,selected,0.1382113821138211,0.011355280748663146,0.26482808705176436,results/phase2/comparison.csv,
+"C1 - A0 (E9, pre-specified at majority 1 FA/h)",majority,0.5,selected,0.14227642276422764,0.04933458126057748,0.23852174999190415,results/phase2/comparison.csv,
+"C1 - A0 (E9, pre-specified at majority 1 FA/h)",published,1.0,selected,0.2818181818181818,0.10076673098405602,0.43243511368511367,results/phase2/comparison.csv,
+"C1 - A0 (E9, pre-specified at majority 1 FA/h)",published,0.5,selected,0.21212121212121215,0.13164711457644093,0.2773576463713065,results/phase2/comparison.csv,
+"T-BD - C1 (E14, pre-specified: short at matched FA)",majority,1.0,matched 0.966 FA/h,0.14817183191566313,-0.015073934529962843,0.32529343231243324,results/temporal_c1/matched_fa.csv,0.2516196786016299
+"T-BD - C1 (E14, pre-specified: short at matched FA)",majority,0.5,matched 0.511 FA/h,0.059049148379412775,-0.07613265744105309,0.19594628893880509,results/temporal_c1/matched_fa.csv,0.11829557219185338
+"T-BD - C1 (E14, pre-specified: short at matched FA)",published,1.0,matched 0.928 FA/h,-0.007599463736034595,-0.10370164407124743,0.1263099483407558,results/temporal_c1/matched_fa.csv,0.017746367997609314
+"T-BD - C1 (E14, pre-specified: short at matched FA)",published,0.5,matched 0.509 FA/h,0.06838286552323547,-0.026205843184308443,0.15062287554409462,results/temporal_c1/matched_fa.csv,0.11510246649740469
+T-B - T-BD (E18),majority,1.0,matched 0.985 FA/h,0.020787978716365063,-0.025012245117610764,0.08190791267178077,results/tb_vs_tbd/matched_fa.csv,0.014342621846765935
+T-B - T-BD (E18),majority,0.5,matched 0.438 FA/h,0.11278775429747906,0.01106324601184083,0.2504389819307349,results/tb_vs_tbd/matched_fa.csv,0.10405062568924062
+T-B - T-BD (E18),published,1.0,matched 0.938 FA/h,0.043506140352350786,-0.014361239861673671,0.09829061493080372,results/tb_vs_tbd/matched_fa.csv,0.05459459157654267
+T-B - T-BD (E18),published,0.5,matched 0.459 FA/h,0.07290630908846585,-0.05806668530100719,0.202529494205326,results/tb_vs_tbd/matched_fa.csv,0.020475796924365408
+LGBM-TB - SVC T-B (E19),majority,1.0,matched 1.012 FA/h,0.009636332172215045,-0.08493449362902937,0.08383122538566638,results/lgbm_channels/matched_fa.csv,-0.002361671530928644
+LGBM-TB - SVC T-B (E19),majority,0.5,matched 0.438 FA/h,-0.08803374142680037,-0.2168986919064892,0.018328675458023892,results/lgbm_channels/matched_fa.csv,-0.12826007334889528
+LGBM-TB - SVC T-B (E19),published,1.0,matched 0.948 FA/h,0.01281696892143458,-0.08172288679986538,0.09794605837649763,results/lgbm_channels/matched_fa.csv,0.008214577642260412
+LGBM-TB - SVC T-B (E19),published,0.5,matched 0.459 FA/h,-0.06652205069539796,-0.15979153107050365,0.028322675165457833,results/lgbm_channels/matched_fa.csv,-0.07964645198683384

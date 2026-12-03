@@ -1,0 +1,6 @@
+duration_bin,n_events,events_with_positive_train,events_without_positive_train,overlapping_windows,ambiguous_windows,positive_windows,negative_windows,ambiguous_share,median_positive_train_per_event,mean_covered_frac,median_best_window_overlap_s
+<12 s,20,18,2,64,33,31,0,0.515625,2.0,0.86,9.0
+12-30 s,166,166,0,869,275,594,0,0.31645569620253167,4.0,0.9989650911337659,12.0
+30-60 s,92,92,0,806,147,659,0,0.18238213399503722,7.0,0.9973151673011421,12.0
+60-120 s,93,93,0,1529,148,1381,0,0.09679529103989536,15.0,0.9972256319562568,12.0
+>=120 s,121,121,0,6051,174,5877,0,0.02875557759048091,31.0,0.9993777101079635,12.0

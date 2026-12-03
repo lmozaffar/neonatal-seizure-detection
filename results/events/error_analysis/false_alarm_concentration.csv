@@ -1,0 +1,7 @@
+model,operating_point,n_patients,n_false_alarms,patients_with_fa,top5_share,patients_for_50pct,patients_for_80pct,fa_in_seizure_patients,spearman_hot_background_vs_fa_per_h
+ConvLSTM,baseline,79,24,14,0.5833333333333334,4,10,15,0.5535583863467191
+ConvLSTM,postprocessed,79,108,29,0.4351851851851852,7,16,70,0.574899572667086
+SVC,baseline,79,74,27,0.5,5,14,62,0.7061743098778577
+SVC,postprocessed,79,110,30,0.44545454545454544,6,15,92,0.6552734498208814
+RF,baseline,79,86,23,0.5465116279069767,5,12,70,0.7429437437836199
+RF,postprocessed,79,134,25,0.5522388059701493,5,10,111,0.6811798732409299

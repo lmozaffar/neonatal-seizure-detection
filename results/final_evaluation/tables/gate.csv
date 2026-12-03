@@ -1,0 +1,21 @@
+model,protocol,fa_target,saved,here,passed
+A0,majority,1.0,"(165, 110)","(165, 110)",True
+C1,majority,1.0,"(233, 106)","(233, 106)",True
+T-BD,majority,1.0,"(308, 108)","(308, 108)",True
+T-B,majority,1.0,"(320, 111)","(320, 111)",True
+LGBM-TB,majority,1.0,"(327, 114)","(327, 114)",True
+A0,majority,0.5,"(128, 57)","(128, 57)",True
+C1,majority,0.5,"(198, 57)","(198, 57)",True
+T-BD,majority,0.5,"(225, 56)","(225, 56)",True
+T-B,majority,0.5,"(263, 48)","(263, 48)",True
+LGBM-TB,majority,0.5,"(239, 66)","(239, 66)",True
+A0,published,1.0,"(156, 105)","(156, 105)",True
+C1,published,1.0,"(249, 93)","(249, 93)",True
+T-BD,published,1.0,"(247, 94)","(247, 94)",True
+T-B,published,1.0,"(262, 95)","(262, 95)",True
+LGBM-TB,published,1.0,"(271, 102)","(271, 102)",True
+A0,published,0.5,"(125, 52)","(125, 52)",True
+C1,published,0.5,"(195, 61)","(195, 61)",True
+T-BD,published,0.5,"(212, 51)","(212, 51)",True
+T-B,published,0.5,"(228, 46)","(228, 46)",True
+LGBM-TB,published,0.5,"(232, 75)","(232, 75)",True

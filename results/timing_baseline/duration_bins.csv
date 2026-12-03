@@ -1,0 +1,337 @@
+arm,reference,protocol,fa_target,dimension,level,n_events,n_detected_arm,n_detected_ref,n_patients,metric
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,<30 s,186,32,33,25,timely
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,30-60 s,92,41,40,28,timely
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,60-120 s,93,67,67,23,timely
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,120-180 s,55,41,41,20,timely
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,180+ s,66,56,58,23,timely
+T-B two-threshold,T-B single-timing,majority,1.0,agreement,2 of 3 only,192,61,61,29,timely
+T-B two-threshold,T-B single-timing,majority,1.0,agreement,mostly all 3 (>50%),279,169,171,37,timely
+T-B two-threshold,T-B single-timing,majority,1.0,agreement,partly all 3 (<=50%),21,7,7,9,timely
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,<30 s,186,73,73,25,standard
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,30-60 s,92,52,52,28,standard
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,60-120 s,93,74,74,23,standard
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,120-180 s,55,45,45,20,standard
+T-B two-threshold,T-B single-timing,majority,1.0,duration_bin,180+ s,66,62,63,23,standard
+T-B two-threshold,T-B single-timing,majority,1.0,agreement,2 of 3 only,192,95,96,29,standard
+T-B two-threshold,T-B single-timing,majority,1.0,agreement,mostly all 3 (>50%),279,204,204,37,standard
+T-B two-threshold,T-B single-timing,majority,1.0,agreement,partly all 3 (<=50%),21,7,7,9,standard
+T-B single-timing,T-B existing,majority,1.0,duration_bin,<30 s,186,33,20,25,timely
+T-B single-timing,T-B existing,majority,1.0,duration_bin,30-60 s,92,40,29,28,timely
+T-B single-timing,T-B existing,majority,1.0,duration_bin,60-120 s,93,67,67,23,timely
+T-B single-timing,T-B existing,majority,1.0,duration_bin,120-180 s,55,41,45,20,timely
+T-B single-timing,T-B existing,majority,1.0,duration_bin,180+ s,66,58,58,23,timely
+T-B single-timing,T-B existing,majority,1.0,agreement,2 of 3 only,192,61,48,29,timely
+T-B single-timing,T-B existing,majority,1.0,agreement,mostly all 3 (>50%),279,171,164,37,timely
+T-B single-timing,T-B existing,majority,1.0,agreement,partly all 3 (<=50%),21,7,7,9,timely
+T-B single-timing,T-B existing,majority,1.0,duration_bin,<30 s,186,73,76,25,standard
+T-B single-timing,T-B existing,majority,1.0,duration_bin,30-60 s,92,52,54,28,standard
+T-B single-timing,T-B existing,majority,1.0,duration_bin,60-120 s,93,74,78,23,standard
+T-B single-timing,T-B existing,majority,1.0,duration_bin,120-180 s,55,45,49,20,standard
+T-B single-timing,T-B existing,majority,1.0,duration_bin,180+ s,66,63,63,23,standard
+T-B single-timing,T-B existing,majority,1.0,agreement,2 of 3 only,192,96,104,29,standard
+T-B single-timing,T-B existing,majority,1.0,agreement,mostly all 3 (>50%),279,204,207,37,standard
+T-B single-timing,T-B existing,majority,1.0,agreement,partly all 3 (<=50%),21,7,9,9,standard
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,<30 s,186,32,20,25,timely
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,30-60 s,92,41,29,28,timely
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,60-120 s,93,67,67,23,timely
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,120-180 s,55,41,45,20,timely
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,180+ s,66,56,58,23,timely
+T-B two-threshold,T-B existing,majority,1.0,agreement,2 of 3 only,192,61,48,29,timely
+T-B two-threshold,T-B existing,majority,1.0,agreement,mostly all 3 (>50%),279,169,164,37,timely
+T-B two-threshold,T-B existing,majority,1.0,agreement,partly all 3 (<=50%),21,7,7,9,timely
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,<30 s,186,73,76,25,standard
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,30-60 s,92,52,54,28,standard
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,60-120 s,93,74,78,23,standard
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,120-180 s,55,45,49,20,standard
+T-B two-threshold,T-B existing,majority,1.0,duration_bin,180+ s,66,62,63,23,standard
+T-B two-threshold,T-B existing,majority,1.0,agreement,2 of 3 only,192,95,104,29,standard
+T-B two-threshold,T-B existing,majority,1.0,agreement,mostly all 3 (>50%),279,204,207,37,standard
+T-B two-threshold,T-B existing,majority,1.0,agreement,partly all 3 (<=50%),21,7,9,9,standard
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,<30 s,186,32,32,25,timely
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,30-60 s,92,49,49,28,timely
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,60-120 s,93,71,71,23,timely
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,120-180 s,55,39,39,20,timely
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,180+ s,66,57,57,23,timely
+T-BD two-threshold,T-BD single-timing,majority,1.0,agreement,2 of 3 only,192,67,67,29,timely
+T-BD two-threshold,T-BD single-timing,majority,1.0,agreement,mostly all 3 (>50%),279,176,176,37,timely
+T-BD two-threshold,T-BD single-timing,majority,1.0,agreement,partly all 3 (<=50%),21,5,5,9,timely
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,<30 s,186,58,58,25,standard
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,30-60 s,92,54,54,28,standard
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,60-120 s,93,77,77,23,standard
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,120-180 s,55,41,41,20,standard
+T-BD two-threshold,T-BD single-timing,majority,1.0,duration_bin,180+ s,66,60,60,23,standard
+T-BD two-threshold,T-BD single-timing,majority,1.0,agreement,2 of 3 only,192,87,87,29,standard
+T-BD two-threshold,T-BD single-timing,majority,1.0,agreement,mostly all 3 (>50%),279,196,196,37,standard
+T-BD two-threshold,T-BD single-timing,majority,1.0,agreement,partly all 3 (<=50%),21,7,7,9,standard
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,<30 s,186,32,18,25,timely
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,30-60 s,92,49,24,28,timely
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,60-120 s,93,71,71,23,timely
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,120-180 s,55,39,38,20,timely
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,180+ s,66,57,57,23,timely
+T-BD single-timing,T-BD existing,majority,1.0,agreement,2 of 3 only,192,67,45,29,timely
+T-BD single-timing,T-BD existing,majority,1.0,agreement,mostly all 3 (>50%),279,176,158,37,timely
+T-BD single-timing,T-BD existing,majority,1.0,agreement,partly all 3 (<=50%),21,5,5,9,timely
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,<30 s,186,58,70,25,standard
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,30-60 s,92,54,55,28,standard
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,60-120 s,93,77,80,23,standard
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,120-180 s,55,41,42,20,standard
+T-BD single-timing,T-BD existing,majority,1.0,duration_bin,180+ s,66,60,61,23,standard
+T-BD single-timing,T-BD existing,majority,1.0,agreement,2 of 3 only,192,87,100,29,standard
+T-BD single-timing,T-BD existing,majority,1.0,agreement,mostly all 3 (>50%),279,196,201,37,standard
+T-BD single-timing,T-BD existing,majority,1.0,agreement,partly all 3 (<=50%),21,7,7,9,standard
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,<30 s,186,32,18,25,timely
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,30-60 s,92,49,24,28,timely
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,60-120 s,93,71,71,23,timely
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,120-180 s,55,39,38,20,timely
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,180+ s,66,57,57,23,timely
+T-BD two-threshold,T-BD existing,majority,1.0,agreement,2 of 3 only,192,67,45,29,timely
+T-BD two-threshold,T-BD existing,majority,1.0,agreement,mostly all 3 (>50%),279,176,158,37,timely
+T-BD two-threshold,T-BD existing,majority,1.0,agreement,partly all 3 (<=50%),21,5,5,9,timely
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,<30 s,186,58,70,25,standard
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,30-60 s,92,54,55,28,standard
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,60-120 s,93,77,80,23,standard
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,120-180 s,55,41,42,20,standard
+T-BD two-threshold,T-BD existing,majority,1.0,duration_bin,180+ s,66,60,61,23,standard
+T-BD two-threshold,T-BD existing,majority,1.0,agreement,2 of 3 only,192,87,100,29,standard
+T-BD two-threshold,T-BD existing,majority,1.0,agreement,mostly all 3 (>50%),279,196,201,37,standard
+T-BD two-threshold,T-BD existing,majority,1.0,agreement,partly all 3 (<=50%),21,7,7,9,standard
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,<30 s,186,16,17,25,timely
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,30-60 s,92,35,32,28,timely
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,60-120 s,93,58,55,23,timely
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,120-180 s,55,27,28,20,timely
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,180+ s,66,52,53,23,timely
+T-B two-threshold,T-B single-timing,majority,0.5,agreement,2 of 3 only,192,38,36,29,timely
+T-B two-threshold,T-B single-timing,majority,0.5,agreement,mostly all 3 (>50%),279,145,144,37,timely
+T-B two-threshold,T-B single-timing,majority,0.5,agreement,partly all 3 (<=50%),21,5,5,9,timely
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,<30 s,186,31,32,25,standard
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,30-60 s,92,40,37,28,standard
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,60-120 s,93,62,59,23,standard
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,120-180 s,55,29,29,20,standard
+T-B two-threshold,T-B single-timing,majority,0.5,duration_bin,180+ s,66,53,53,23,standard
+T-B two-threshold,T-B single-timing,majority,0.5,agreement,2 of 3 only,192,53,51,29,standard
+T-B two-threshold,T-B single-timing,majority,0.5,agreement,mostly all 3 (>50%),279,156,153,37,standard
+T-B two-threshold,T-B single-timing,majority,0.5,agreement,partly all 3 (<=50%),21,6,6,9,standard
+T-B single-timing,T-B existing,majority,0.5,duration_bin,<30 s,186,17,9,25,timely
+T-B single-timing,T-B existing,majority,0.5,duration_bin,30-60 s,92,32,15,28,timely
+T-B single-timing,T-B existing,majority,0.5,duration_bin,60-120 s,93,55,64,23,timely
+T-B single-timing,T-B existing,majority,0.5,duration_bin,120-180 s,55,28,38,20,timely
+T-B single-timing,T-B existing,majority,0.5,duration_bin,180+ s,66,53,56,23,timely
+T-B single-timing,T-B existing,majority,0.5,agreement,2 of 3 only,192,36,33,29,timely
+T-B single-timing,T-B existing,majority,0.5,agreement,mostly all 3 (>50%),279,144,145,37,timely
+T-B single-timing,T-B existing,majority,0.5,agreement,partly all 3 (<=50%),21,5,4,9,timely
+T-B single-timing,T-B existing,majority,0.5,duration_bin,<30 s,186,32,52,25,standard
+T-B single-timing,T-B existing,majority,0.5,duration_bin,30-60 s,92,37,38,28,standard
+T-B single-timing,T-B existing,majority,0.5,duration_bin,60-120 s,93,59,70,23,standard
+T-B single-timing,T-B existing,majority,0.5,duration_bin,120-180 s,55,29,43,20,standard
+T-B single-timing,T-B existing,majority,0.5,duration_bin,180+ s,66,53,60,23,standard
+T-B single-timing,T-B existing,majority,0.5,agreement,2 of 3 only,192,51,78,29,standard
+T-B single-timing,T-B existing,majority,0.5,agreement,mostly all 3 (>50%),279,153,177,37,standard
+T-B single-timing,T-B existing,majority,0.5,agreement,partly all 3 (<=50%),21,6,8,9,standard
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,<30 s,186,16,9,25,timely
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,30-60 s,92,35,15,28,timely
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,60-120 s,93,58,64,23,timely
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,120-180 s,55,27,38,20,timely
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,180+ s,66,52,56,23,timely
+T-B two-threshold,T-B existing,majority,0.5,agreement,2 of 3 only,192,38,33,29,timely
+T-B two-threshold,T-B existing,majority,0.5,agreement,mostly all 3 (>50%),279,145,145,37,timely
+T-B two-threshold,T-B existing,majority,0.5,agreement,partly all 3 (<=50%),21,5,4,9,timely
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,<30 s,186,31,52,25,standard
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,30-60 s,92,40,38,28,standard
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,60-120 s,93,62,70,23,standard
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,120-180 s,55,29,43,20,standard
+T-B two-threshold,T-B existing,majority,0.5,duration_bin,180+ s,66,53,60,23,standard
+T-B two-threshold,T-B existing,majority,0.5,agreement,2 of 3 only,192,53,78,29,standard
+T-B two-threshold,T-B existing,majority,0.5,agreement,mostly all 3 (>50%),279,156,177,37,standard
+T-B two-threshold,T-B existing,majority,0.5,agreement,partly all 3 (<=50%),21,6,8,9,standard
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,<30 s,186,9,9,25,timely
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,30-60 s,92,29,25,28,timely
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,60-120 s,93,54,56,23,timely
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,120-180 s,55,28,29,20,timely
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,180+ s,66,51,50,23,timely
+T-BD two-threshold,T-BD single-timing,majority,0.5,agreement,2 of 3 only,192,27,26,29,timely
+T-BD two-threshold,T-BD single-timing,majority,0.5,agreement,mostly all 3 (>50%),279,141,140,37,timely
+T-BD two-threshold,T-BD single-timing,majority,0.5,agreement,partly all 3 (<=50%),21,3,3,9,timely
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,<30 s,186,18,18,25,standard
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,30-60 s,92,32,31,28,standard
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,60-120 s,93,59,61,23,standard
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,120-180 s,55,29,30,20,standard
+T-BD two-threshold,T-BD single-timing,majority,0.5,duration_bin,180+ s,66,51,50,23,standard
+T-BD two-threshold,T-BD single-timing,majority,0.5,agreement,2 of 3 only,192,40,39,29,standard
+T-BD two-threshold,T-BD single-timing,majority,0.5,agreement,mostly all 3 (>50%),279,146,148,37,standard
+T-BD two-threshold,T-BD single-timing,majority,0.5,agreement,partly all 3 (<=50%),21,3,3,9,standard
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,<30 s,186,9,4,25,timely
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,30-60 s,92,25,18,28,timely
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,60-120 s,93,56,58,23,timely
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,120-180 s,55,29,32,20,timely
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,180+ s,66,50,51,23,timely
+T-BD single-timing,T-BD existing,majority,0.5,agreement,2 of 3 only,192,26,25,29,timely
+T-BD single-timing,T-BD existing,majority,0.5,agreement,mostly all 3 (>50%),279,140,135,37,timely
+T-BD single-timing,T-BD existing,majority,0.5,agreement,partly all 3 (<=50%),21,3,3,9,timely
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,<30 s,186,18,33,25,standard
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,30-60 s,92,31,40,28,standard
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,60-120 s,93,61,66,23,standard
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,120-180 s,55,30,34,20,standard
+T-BD single-timing,T-BD existing,majority,0.5,duration_bin,180+ s,66,50,52,23,standard
+T-BD single-timing,T-BD existing,majority,0.5,agreement,2 of 3 only,192,39,65,29,standard
+T-BD single-timing,T-BD existing,majority,0.5,agreement,mostly all 3 (>50%),279,148,154,37,standard
+T-BD single-timing,T-BD existing,majority,0.5,agreement,partly all 3 (<=50%),21,3,6,9,standard
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,<30 s,186,9,4,25,timely
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,30-60 s,92,29,18,28,timely
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,60-120 s,93,54,58,23,timely
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,120-180 s,55,28,32,20,timely
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,180+ s,66,51,51,23,timely
+T-BD two-threshold,T-BD existing,majority,0.5,agreement,2 of 3 only,192,27,25,29,timely
+T-BD two-threshold,T-BD existing,majority,0.5,agreement,mostly all 3 (>50%),279,141,135,37,timely
+T-BD two-threshold,T-BD existing,majority,0.5,agreement,partly all 3 (<=50%),21,3,3,9,timely
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,<30 s,186,18,33,25,standard
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,30-60 s,92,32,40,28,standard
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,60-120 s,93,59,66,23,standard
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,120-180 s,55,29,34,20,standard
+T-BD two-threshold,T-BD existing,majority,0.5,duration_bin,180+ s,66,51,52,23,standard
+T-BD two-threshold,T-BD existing,majority,0.5,agreement,2 of 3 only,192,40,65,29,standard
+T-BD two-threshold,T-BD existing,majority,0.5,agreement,mostly all 3 (>50%),279,146,154,37,standard
+T-BD two-threshold,T-BD existing,majority,0.5,agreement,partly all 3 (<=50%),21,3,6,9,standard
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,<30 s,102,17,17,16,timely
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,30-60 s,55,31,31,18,timely
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,60-120 s,72,58,58,19,timely
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,120-180 s,43,33,33,12,timely
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,180+ s,58,55,55,21,timely
+T-B two-threshold,T-B single-timing,published,1.0,agreement,mostly all 3 (>50%),330,194,194,39,timely
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,<30 s,102,41,41,16,standard
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,30-60 s,55,38,38,18,standard
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,60-120 s,72,65,65,19,standard
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,120-180 s,43,36,36,12,standard
+T-B two-threshold,T-B single-timing,published,1.0,duration_bin,180+ s,58,57,57,21,standard
+T-B two-threshold,T-B single-timing,published,1.0,agreement,mostly all 3 (>50%),330,237,237,39,standard
+T-B single-timing,T-B existing,published,1.0,duration_bin,<30 s,102,17,5,16,timely
+T-B single-timing,T-B existing,published,1.0,duration_bin,30-60 s,55,31,22,18,timely
+T-B single-timing,T-B existing,published,1.0,duration_bin,60-120 s,72,58,53,19,timely
+T-B single-timing,T-B existing,published,1.0,duration_bin,120-180 s,43,33,33,12,timely
+T-B single-timing,T-B existing,published,1.0,duration_bin,180+ s,58,55,48,21,timely
+T-B single-timing,T-B existing,published,1.0,agreement,mostly all 3 (>50%),330,194,161,39,timely
+T-B single-timing,T-B existing,published,1.0,duration_bin,<30 s,102,41,55,16,standard
+T-B single-timing,T-B existing,published,1.0,duration_bin,30-60 s,55,38,40,18,standard
+T-B single-timing,T-B existing,published,1.0,duration_bin,60-120 s,72,65,67,19,standard
+T-B single-timing,T-B existing,published,1.0,duration_bin,120-180 s,43,36,42,12,standard
+T-B single-timing,T-B existing,published,1.0,duration_bin,180+ s,58,57,58,21,standard
+T-B single-timing,T-B existing,published,1.0,agreement,mostly all 3 (>50%),330,237,262,39,standard
+T-B two-threshold,T-B existing,published,1.0,duration_bin,<30 s,102,17,5,16,timely
+T-B two-threshold,T-B existing,published,1.0,duration_bin,30-60 s,55,31,22,18,timely
+T-B two-threshold,T-B existing,published,1.0,duration_bin,60-120 s,72,58,53,19,timely
+T-B two-threshold,T-B existing,published,1.0,duration_bin,120-180 s,43,33,33,12,timely
+T-B two-threshold,T-B existing,published,1.0,duration_bin,180+ s,58,55,48,21,timely
+T-B two-threshold,T-B existing,published,1.0,agreement,mostly all 3 (>50%),330,194,161,39,timely
+T-B two-threshold,T-B existing,published,1.0,duration_bin,<30 s,102,41,55,16,standard
+T-B two-threshold,T-B existing,published,1.0,duration_bin,30-60 s,55,38,40,18,standard
+T-B two-threshold,T-B existing,published,1.0,duration_bin,60-120 s,72,65,67,19,standard
+T-B two-threshold,T-B existing,published,1.0,duration_bin,120-180 s,43,36,42,12,standard
+T-B two-threshold,T-B existing,published,1.0,duration_bin,180+ s,58,57,58,21,standard
+T-B two-threshold,T-B existing,published,1.0,agreement,mostly all 3 (>50%),330,237,262,39,standard
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,<30 s,102,14,14,16,timely
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,30-60 s,55,33,33,18,timely
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,60-120 s,72,53,53,19,timely
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,120-180 s,43,29,29,12,timely
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,180+ s,58,49,49,21,timely
+T-BD two-threshold,T-BD single-timing,published,1.0,agreement,mostly all 3 (>50%),330,178,178,39,timely
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,<30 s,102,41,41,16,standard
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,30-60 s,55,37,37,18,standard
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,60-120 s,72,60,60,19,standard
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,120-180 s,43,33,33,12,standard
+T-BD two-threshold,T-BD single-timing,published,1.0,duration_bin,180+ s,58,54,54,21,standard
+T-BD two-threshold,T-BD single-timing,published,1.0,agreement,mostly all 3 (>50%),330,225,225,39,standard
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,<30 s,102,14,7,16,timely
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,30-60 s,55,33,23,18,timely
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,60-120 s,72,53,54,19,timely
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,120-180 s,43,29,31,12,timely
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,180+ s,58,49,48,21,timely
+T-BD single-timing,T-BD existing,published,1.0,agreement,mostly all 3 (>50%),330,178,163,39,timely
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,<30 s,102,41,47,16,standard
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,30-60 s,55,37,39,18,standard
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,60-120 s,72,60,65,19,standard
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,120-180 s,43,33,39,12,standard
+T-BD single-timing,T-BD existing,published,1.0,duration_bin,180+ s,58,54,57,21,standard
+T-BD single-timing,T-BD existing,published,1.0,agreement,mostly all 3 (>50%),330,225,247,39,standard
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,<30 s,102,14,7,16,timely
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,30-60 s,55,33,23,18,timely
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,60-120 s,72,53,54,19,timely
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,120-180 s,43,29,31,12,timely
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,180+ s,58,49,48,21,timely
+T-BD two-threshold,T-BD existing,published,1.0,agreement,mostly all 3 (>50%),330,178,163,39,timely
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,<30 s,102,41,47,16,standard
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,30-60 s,55,37,39,18,standard
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,60-120 s,72,60,65,19,standard
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,120-180 s,43,33,39,12,standard
+T-BD two-threshold,T-BD existing,published,1.0,duration_bin,180+ s,58,54,57,21,standard
+T-BD two-threshold,T-BD existing,published,1.0,agreement,mostly all 3 (>50%),330,225,247,39,standard
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,<30 s,102,8,10,16,timely
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,30-60 s,55,25,25,18,timely
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,60-120 s,72,48,50,19,timely
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,120-180 s,43,21,23,12,timely
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,180+ s,58,53,52,21,timely
+T-B two-threshold,T-B single-timing,published,0.5,agreement,mostly all 3 (>50%),330,155,160,39,timely
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,<30 s,102,23,27,16,standard
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,30-60 s,55,32,32,18,standard
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,60-120 s,72,54,56,19,standard
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,120-180 s,43,25,27,12,standard
+T-B two-threshold,T-B single-timing,published,0.5,duration_bin,180+ s,58,54,53,21,standard
+T-B two-threshold,T-B single-timing,published,0.5,agreement,mostly all 3 (>50%),330,188,195,39,standard
+T-B single-timing,T-B existing,published,0.5,duration_bin,<30 s,102,10,7,16,timely
+T-B single-timing,T-B existing,published,0.5,duration_bin,30-60 s,55,25,17,18,timely
+T-B single-timing,T-B existing,published,0.5,duration_bin,60-120 s,72,50,56,19,timely
+T-B single-timing,T-B existing,published,0.5,duration_bin,120-180 s,43,23,31,12,timely
+T-B single-timing,T-B existing,published,0.5,duration_bin,180+ s,58,52,49,21,timely
+T-B single-timing,T-B existing,published,0.5,agreement,mostly all 3 (>50%),330,160,160,39,timely
+T-B single-timing,T-B existing,published,0.5,duration_bin,<30 s,102,27,38,16,standard
+T-B single-timing,T-B existing,published,0.5,duration_bin,30-60 s,55,32,32,18,standard
+T-B single-timing,T-B existing,published,0.5,duration_bin,60-120 s,72,56,64,19,standard
+T-B single-timing,T-B existing,published,0.5,duration_bin,120-180 s,43,27,37,12,standard
+T-B single-timing,T-B existing,published,0.5,duration_bin,180+ s,58,53,57,21,standard
+T-B single-timing,T-B existing,published,0.5,agreement,mostly all 3 (>50%),330,195,228,39,standard
+T-B two-threshold,T-B existing,published,0.5,duration_bin,<30 s,102,8,7,16,timely
+T-B two-threshold,T-B existing,published,0.5,duration_bin,30-60 s,55,25,17,18,timely
+T-B two-threshold,T-B existing,published,0.5,duration_bin,60-120 s,72,48,56,19,timely
+T-B two-threshold,T-B existing,published,0.5,duration_bin,120-180 s,43,21,31,12,timely
+T-B two-threshold,T-B existing,published,0.5,duration_bin,180+ s,58,53,49,21,timely
+T-B two-threshold,T-B existing,published,0.5,agreement,mostly all 3 (>50%),330,155,160,39,timely
+T-B two-threshold,T-B existing,published,0.5,duration_bin,<30 s,102,23,38,16,standard
+T-B two-threshold,T-B existing,published,0.5,duration_bin,30-60 s,55,32,32,18,standard
+T-B two-threshold,T-B existing,published,0.5,duration_bin,60-120 s,72,54,64,19,standard
+T-B two-threshold,T-B existing,published,0.5,duration_bin,120-180 s,43,25,37,12,standard
+T-B two-threshold,T-B existing,published,0.5,duration_bin,180+ s,58,54,57,21,standard
+T-B two-threshold,T-B existing,published,0.5,agreement,mostly all 3 (>50%),330,188,228,39,standard
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,<30 s,102,8,8,16,timely
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,30-60 s,55,26,26,18,timely
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,60-120 s,72,48,48,19,timely
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,120-180 s,43,23,23,12,timely
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,180+ s,58,49,49,21,timely
+T-BD two-threshold,T-BD single-timing,published,0.5,agreement,mostly all 3 (>50%),330,154,154,39,timely
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,<30 s,102,31,31,16,standard
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,30-60 s,55,35,35,18,standard
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,60-120 s,72,56,56,19,standard
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,120-180 s,43,25,25,12,standard
+T-BD two-threshold,T-BD single-timing,published,0.5,duration_bin,180+ s,58,53,53,21,standard
+T-BD two-threshold,T-BD single-timing,published,0.5,agreement,mostly all 3 (>50%),330,200,200,39,standard
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,<30 s,102,8,5,16,timely
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,30-60 s,55,26,20,18,timely
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,60-120 s,72,48,51,19,timely
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,120-180 s,43,23,23,12,timely
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,180+ s,58,49,50,21,timely
+T-BD single-timing,T-BD existing,published,0.5,agreement,mostly all 3 (>50%),330,154,149,39,timely
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,<30 s,102,31,37,16,standard
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,30-60 s,55,35,35,18,standard
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,60-120 s,72,56,58,19,standard
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,120-180 s,43,25,28,12,standard
+T-BD single-timing,T-BD existing,published,0.5,duration_bin,180+ s,58,53,54,21,standard
+T-BD single-timing,T-BD existing,published,0.5,agreement,mostly all 3 (>50%),330,200,212,39,standard
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,<30 s,102,8,5,16,timely
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,30-60 s,55,26,20,18,timely
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,60-120 s,72,48,51,19,timely
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,120-180 s,43,23,23,12,timely
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,180+ s,58,49,50,21,timely
+T-BD two-threshold,T-BD existing,published,0.5,agreement,mostly all 3 (>50%),330,154,149,39,timely
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,<30 s,102,31,37,16,standard
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,30-60 s,55,35,35,18,standard
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,60-120 s,72,56,58,19,standard
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,120-180 s,43,25,28,12,standard
+T-BD two-threshold,T-BD existing,published,0.5,duration_bin,180+ s,58,53,54,21,standard
+T-BD two-threshold,T-BD existing,published,0.5,agreement,mostly all 3 (>50%),330,200,212,39,standard

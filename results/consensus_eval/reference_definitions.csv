@@ -1,0 +1,3 @@
+reference,events,expected_evaluable_events,false_alarm,fa_hours
+R330_published_ge10s,"runs of seconds marked by all 3 experts, lasting at least 10 s; shorter runs are ambiguous",330,detection overlapping no second marked by any expert,evaluable seconds not ambiguous (R343: 0 or 3 votes; R330 also excludes all-3 runs under 10 s)
+R343_all3_no_min,"runs of seconds marked by all 3 experts, any length",343,detection overlapping no second marked by any expert,evaluable seconds not ambiguous (R343: 0 or 3 votes; R330 also excludes all-3 runs under 10 s)

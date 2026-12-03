@@ -1,0 +1,25 @@
+{
+  "git_head": "a0096a9e2ea165615d3c17b96b47ce45edd32969",
+  "minutes": 1.9,
+  "n_boot": 2000,
+  "seed": 0,
+  "models": {
+    "A0": "baseline",
+    "C1": "E9 pre-specified",
+    "T-BD": "PRIMARY (E14 pre-specified)",
+    "T-B": "exploratory",
+    "LGBM-TB": "exploratory"
+  },
+  "lookahead_bounds_s": [
+    0.0,
+    0.75,
+    1.75
+  ],
+  "inputs_sha256": {
+    "results/lgbm_channels/predictions/predictions_LGBM-TB.parquet": "85d3de15420eaf6a2413d8c68ba26537bffffb8de9b88f28182b8c210c48187b",
+    "results/phase2/predictions/predictions_C1_phase2.parquet": "53abf59729353a2987a81e282f0fb9d5e403d3f099b5ad3985f95b7657b5e9d1",
+    "results/predictions_SVC_set2.parquet": "4a077a3ee3c7014449c5f3ccf75a0058a9404cbb72a963bd7a721e6fb1f44371",
+    "results/temporal_c1/predictions/predictions_T-B.parquet": "4891ccc2f9178cf380dca204c1fe1cd5ac7ca08c7d5bc66133e23fe090b8b6f8",
+    "results/temporal_c1/predictions/predictions_T-BD.parquet": "8166c98e2871916a21bc8d68f50c2ab80cfbe72a5e8eff431f3efec52c4b7b69"
+  }
+}

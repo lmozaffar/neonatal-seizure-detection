@@ -1,0 +1,21 @@
+fold,config,smooth,min_duration_s,merge_gap_s,threshold,reference,threshold_source,model,fa_target
+0,"smooth 7, min 18 s, merge 30 s",7,18,30,0.44848722760695087,R330_published_ge10s,retuned_thresholds,A0,1.0
+1,"smooth 7, min 24 s, merge 30 s",7,24,30,0.32665893878409985,R330_published_ge10s,retuned_thresholds,A0,1.0
+2,"smooth 5, min 24 s, merge 30 s",5,24,30,0.48350822825925216,R330_published_ge10s,retuned_thresholds,A0,1.0
+3,"smooth 7, min 24 s, merge 30 s",7,24,30,0.44848722760695087,R330_published_ge10s,retuned_thresholds,A0,1.0
+4,"smooth 7, min 18 s, merge 30 s",7,18,30,0.44848722760695087,R330_published_ge10s,retuned_thresholds,A0,1.0
+0,"smooth 5, min 24 s, merge 30 s",5,24,30,1.0841774940490723,R330_published_ge10s,retuned_thresholds,C1,1.0
+1,"smooth 7, min 18 s, merge 30 s",7,18,30,1.0566094858305795,R330_published_ge10s,retuned_thresholds,C1,1.0
+2,"smooth 7, min 24 s, merge 30 s",7,24,30,1.0566094858305795,R330_published_ge10s,retuned_thresholds,C1,1.0
+3,"smooth 7, min 24 s, merge 30 s",7,24,30,1.0566094858305795,R330_published_ge10s,retuned_thresholds,C1,1.0
+4,"smooth 7, min 18 s, merge 30 s",7,18,30,1.0566094858305795,R330_published_ge10s,retuned_thresholds,C1,1.0
+0,"smooth 7, min 18 s, merge 30 s",7,18,30,0.8038106417320038,R330_published_ge10s,retuned_thresholds,A0,0.5
+1,"smooth 7, min 24 s, merge 30 s",7,24,30,0.5925476975411476,R330_published_ge10s,retuned_thresholds,A0,0.5
+2,"smooth 5, min 24 s, merge 30 s",5,24,30,0.8378283313180056,R330_published_ge10s,retuned_thresholds,A0,0.5
+3,"smooth 5, min 24 s, merge 30 s",5,24,30,0.8378283313180056,R330_published_ge10s,retuned_thresholds,A0,0.5
+4,"smooth 5, min 24 s, merge 30 s",5,24,30,0.8378283313180056,R330_published_ge10s,retuned_thresholds,A0,0.5
+0,"smooth 7, min 18 s, merge 30 s",7,18,30,1.4866669859204973,R330_published_ge10s,retuned_thresholds,C1,0.5
+1,"smooth 3, min 18 s, merge 30 s",3,18,30,1.5759260555108388,R330_published_ge10s,retuned_thresholds,C1,0.5
+2,"smooth 5, min 0 s, merge 30 s",5,0,30,1.888629925251007,R330_published_ge10s,retuned_thresholds,C1,0.5
+3,"smooth 1, min 18 s, merge 30 s",1,18,30,1.7639342546463013,R330_published_ge10s,retuned_thresholds,C1,0.5
+4,"smooth 1, min 12 s, merge 30 s",1,12,30,2.1605112552642822,R330_published_ge10s,retuned_thresholds,C1,0.5

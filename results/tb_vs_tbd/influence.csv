@@ -1,0 +1,5 @@
+arm,reference,protocol,fa_target,net_detected,n_patients_gain,n_patients_loss,sign_test_p,top_patient,top_patient_share,top3_share,min_d_sensitivity_leave_one_out,label
+T-B,T-BD,majority,1.0,12,4,6,0.75390625,41,0.8333333333333334,1.4166666666666667,0.004494382022471877,"RETROSPECTIVE, post hoc comparison on the patients that suggested it; patient-cross-fitted, not strictly nested; not independent confirmation"
+T-B,T-BD,majority,0.5,38,9,8,1.0,41,0.5263157894736842,0.9473684210526315,0.04044943820224722,"RETROSPECTIVE, post hoc comparison on the patients that suggested it; patient-cross-fitted, not strictly nested; not independent confirmation"
+T-B,T-BD,published,1.0,15,6,4,0.75390625,41,0.6,1.0666666666666667,0.021818181818181848,"RETROSPECTIVE, post hoc comparison on the patients that suggested it; patient-cross-fitted, not strictly nested; not independent confirmation"
+T-B,T-BD,published,0.5,16,4,6,0.75390625,41,1.25,1.5,-0.014545454545454528,"RETROSPECTIVE, post hoc comparison on the patients that suggested it; patient-cross-fitted, not strictly nested; not independent confirmation"

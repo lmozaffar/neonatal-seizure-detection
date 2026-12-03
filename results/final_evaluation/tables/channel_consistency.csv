@@ -1,0 +1,29 @@
+model,protocol,fa_target,metric,n_true,n_false,median_true,median_false,auroc_true_vs_false,spearman_with_duration,label
+C1,majority,1.0,cross-fitted logistic: peak + log duration,243,106,,,0.8662551440329219,,"DESCRIPTIVE, cross-fitted by outer fold; not a detector"
+C1,majority,1.0,cross-fitted logistic: peak + log duration + persistence,243,106,,,0.8742526593679634,,"DESCRIPTIVE, cross-fitted by outer fold; not a detector"
+C1,majority,1.0,top_channel_stability,243,106,0.48,0.34108527131782945,0.6424605947666744,0.2406715121611664,DESCRIPTIVE (held-out labels; nothing tuned)
+C1,majority,1.0,distinct_top_per_window,243,106,0.34782608695652173,0.5,0.3345562543675751,-0.7379470904893866,DESCRIPTIVE (held-out labels; nothing tuned)
+C1,majority,1.0,max_channel_persistence,243,106,0.7282608695652174,0.4,0.8528224241012501,0.3604343347347382,DESCRIPTIVE (held-out labels; nothing tuned)
+C1,majority,1.0,duration_s,243,106,78.0,42.0,0.6848746020653776,0.9999999999999999,DESCRIPTIVE (held-out labels; nothing tuned)
+C1,majority,1.0,peak,243,106,3.1492693764822826,1.5749551621930942,0.8706421306002018,0.557670571944523,DESCRIPTIVE (held-out labels; nothing tuned)
+T-B,majority,1.0,cross-fitted logistic: peak + log duration,297,111,,,0.7630660963994298,,"DESCRIPTIVE, cross-fitted by outer fold; not a detector"
+T-B,majority,1.0,cross-fitted logistic: peak + log duration + persistence,297,111,,,0.8104771438104771,,"DESCRIPTIVE, cross-fitted by outer fold; not a detector"
+T-B,majority,1.0,top_channel_stability,297,111,0.5,0.36363636363636365,0.6052567719234385,0.2934719645256367,DESCRIPTIVE (held-out labels; nothing tuned)
+T-B,majority,1.0,distinct_top_per_window,297,111,0.35714285714285715,0.4444444444444444,0.38047138047138046,-0.7472718801882815,DESCRIPTIVE (held-out labels; nothing tuned)
+T-B,majority,1.0,max_channel_persistence,297,111,0.6923076923076923,0.5,0.8060484727151395,0.523504621221083,DESCRIPTIVE (held-out labels; nothing tuned)
+T-B,majority,1.0,duration_s,297,111,78.0,36.0,0.7189007189007189,1.0,DESCRIPTIVE (held-out labels; nothing tuned)
+T-B,majority,1.0,peak,297,111,2.2680265733173917,1.332952388695308,0.8344708344708346,0.7323470832525552,DESCRIPTIVE (held-out labels; nothing tuned)
+T-BD,majority,1.0,cross-fitted logistic: peak + log duration,291,108,,,0.7480272368588521,,"DESCRIPTIVE, cross-fitted by outer fold; not a detector"
+T-BD,majority,1.0,cross-fitted logistic: peak + log duration + persistence,291,108,,,0.7727185948835433,,"DESCRIPTIVE, cross-fitted by outer fold; not a detector"
+T-BD,majority,1.0,top_channel_stability,291,108,0.5,0.5,0.5201412752959145,0.22517163707739468,DESCRIPTIVE (held-out labels; nothing tuned)
+T-BD,majority,1.0,distinct_top_per_window,291,108,0.3076923076923077,0.38461538461538464,0.3979572355861016,-0.6937653037797774,DESCRIPTIVE (held-out labels; nothing tuned)
+T-BD,majority,1.0,max_channel_persistence,291,108,0.75,0.5278637770897833,0.7776186839760723,0.4901569602522862,DESCRIPTIVE (held-out labels; nothing tuned)
+T-BD,majority,1.0,duration_s,291,108,78.0,42.0,0.7274723176785032,1.0,DESCRIPTIVE (held-out labels; nothing tuned)
+T-BD,majority,1.0,peak,291,108,2.1983964681625365,1.3039350415979114,0.8039009800178185,0.7177292524285686,DESCRIPTIVE (held-out labels; nothing tuned)
+LGBM-TB,majority,1.0,cross-fitted logistic: peak + log duration,288,114,,,0.6942616959064327,,"DESCRIPTIVE, cross-fitted by outer fold; not a detector"
+LGBM-TB,majority,1.0,cross-fitted logistic: peak + log duration + persistence,288,114,,,0.7377253898635479,,"DESCRIPTIVE, cross-fitted by outer fold; not a detector"
+LGBM-TB,majority,1.0,top_channel_stability,288,114,0.4375,0.4,0.5628807261208577,0.182325623717899,DESCRIPTIVE (held-out labels; nothing tuned)
+LGBM-TB,majority,1.0,distinct_top_per_window,288,114,0.36363636363636365,0.5,0.36863425925925924,-0.7173751338684896,DESCRIPTIVE (held-out labels; nothing tuned)
+LGBM-TB,majority,1.0,max_channel_persistence,288,114,0.7182539682539683,0.4824723247232472,0.791529605263158,0.42429536608683616,DESCRIPTIVE (held-out labels; nothing tuned)
+LGBM-TB,majority,1.0,duration_s,288,114,72.0,42.0,0.6910331384015596,1.0,DESCRIPTIVE (held-out labels; nothing tuned)
+LGBM-TB,majority,1.0,peak,288,114,0.9834220545632498,0.8652048902852194,0.8412219785575048,0.6360813545956653,DESCRIPTIVE (held-out labels; nothing tuned)

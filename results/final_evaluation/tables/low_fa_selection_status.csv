@@ -1,0 +1,2 @@
+fa_target,cross_fitted_selection_available,required
+0.25,False,"modeling.phase1_froc.run_model with FA target 0.25 for each model and reference (about 4 min per model and reference, ~40 min for 5 models x 2 references); not run: needs approval"

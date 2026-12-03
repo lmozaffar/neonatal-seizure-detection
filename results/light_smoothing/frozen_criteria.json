@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "primary": {
+      "comparisons": [
+        "T-BD-S1 - T-BD",
+        "T-BD-S3 - T-BD"
+      ],
+      "protocol": "majority",
+      "fa_target": 1.0,
+      "fa_point": "matched FA/h = target"
+    },
+    "P1_min_d_timely_short": 0.05,
+    "P1_ci_low_above": 0.0,
+    "G1_min_d_sensitivity": -0.02,
+    "G1_min_ci_low": -0.05,
+    "G2_max_fa_ratio": 1.1,
+    "G3_max_extra_patients_fa_gt1": 3,
+    "R1_exclusions": [
+      "without 16",
+      "without 41",
+      "without 16 and 41"
+    ],
+    "R2_min_folds_not_behind": 4,
+    "R3_max_top_patient_share": 0.4,
+    "adjusted": {
+      "method": "Bonferroni over the 2 primary comparisons",
+      "level": 0.975,
+      "criteria": [
+        "P1",
+        "G1"
+      ]
+    },
+    "secondary": "same rules, descriptive: T-B and U arms, 0.5 FA/h, T-BD-S1 / T-BD-S3 vs U",
+    "n_boot": 2000,
+    "seed": 0
+  },
+  "sha256": "bb32b5c7f5543735c07dc8989c1c14b30f7e0aa8fe1db052ba9bca6ddbc20876"
+}

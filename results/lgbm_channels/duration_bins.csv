@@ -1,0 +1,57 @@
+arm,reference,protocol,fa_target,dimension,level,n_events,n_detected_arm,n_detected_ref,n_patients
+LGBM-TB,T-B,majority,1.0,duration_bin,<30 s,186,79,76,25
+LGBM-TB,T-B,majority,1.0,duration_bin,30-60 s,92,52,54,28
+LGBM-TB,T-B,majority,1.0,duration_bin,60-120 s,93,81,78,23
+LGBM-TB,T-B,majority,1.0,duration_bin,120-180 s,55,51,49,20
+LGBM-TB,T-B,majority,1.0,duration_bin,180+ s,66,64,63,23
+LGBM-TB,T-B,majority,1.0,agreement,2 of 3 only,192,97,104,29
+LGBM-TB,T-B,majority,1.0,agreement,mostly all 3 (>50%),279,221,207,37
+LGBM-TB,T-B,majority,1.0,agreement,partly all 3 (<=50%),21,9,9,9
+LGBM-TB,LightGBM,majority,1.0,duration_bin,<30 s,186,79,32,25
+LGBM-TB,LightGBM,majority,1.0,duration_bin,30-60 s,92,52,28,28
+LGBM-TB,LightGBM,majority,1.0,duration_bin,60-120 s,93,81,51,23
+LGBM-TB,LightGBM,majority,1.0,duration_bin,120-180 s,55,51,25,20
+LGBM-TB,LightGBM,majority,1.0,duration_bin,180+ s,66,64,53,23
+LGBM-TB,LightGBM,majority,1.0,agreement,2 of 3 only,192,97,46,29
+LGBM-TB,LightGBM,majority,1.0,agreement,mostly all 3 (>50%),279,221,140,37
+LGBM-TB,LightGBM,majority,1.0,agreement,partly all 3 (<=50%),21,9,3,9
+LGBM-TB,T-B,majority,0.5,duration_bin,<30 s,186,27,52,25
+LGBM-TB,T-B,majority,0.5,duration_bin,30-60 s,92,37,38,28
+LGBM-TB,T-B,majority,0.5,duration_bin,60-120 s,93,71,70,23
+LGBM-TB,T-B,majority,0.5,duration_bin,120-180 s,55,43,43,20
+LGBM-TB,T-B,majority,0.5,duration_bin,180+ s,66,61,60,23
+LGBM-TB,T-B,majority,0.5,agreement,2 of 3 only,192,39,78,29
+LGBM-TB,T-B,majority,0.5,agreement,mostly all 3 (>50%),279,193,177,37
+LGBM-TB,T-B,majority,0.5,agreement,partly all 3 (<=50%),21,7,8,9
+LGBM-TB,LightGBM,majority,0.5,duration_bin,<30 s,186,27,9,25
+LGBM-TB,LightGBM,majority,0.5,duration_bin,30-60 s,92,37,10,28
+LGBM-TB,LightGBM,majority,0.5,duration_bin,60-120 s,93,71,45,23
+LGBM-TB,LightGBM,majority,0.5,duration_bin,120-180 s,55,43,23,20
+LGBM-TB,LightGBM,majority,0.5,duration_bin,180+ s,66,61,46,23
+LGBM-TB,LightGBM,majority,0.5,agreement,2 of 3 only,192,39,18,29
+LGBM-TB,LightGBM,majority,0.5,agreement,mostly all 3 (>50%),279,193,115,37
+LGBM-TB,LightGBM,majority,0.5,agreement,partly all 3 (<=50%),21,7,0,9
+LGBM-TB,T-B,published,1.0,duration_bin,<30 s,102,58,55,16
+LGBM-TB,T-B,published,1.0,duration_bin,30-60 s,55,42,40,18
+LGBM-TB,T-B,published,1.0,duration_bin,60-120 s,72,70,67,19
+LGBM-TB,T-B,published,1.0,duration_bin,120-180 s,43,43,42,12
+LGBM-TB,T-B,published,1.0,duration_bin,180+ s,58,58,58,21
+LGBM-TB,T-B,published,1.0,agreement,mostly all 3 (>50%),330,271,262,39
+LGBM-TB,LightGBM,published,1.0,duration_bin,<30 s,102,58,16,16
+LGBM-TB,LightGBM,published,1.0,duration_bin,30-60 s,55,42,20,18
+LGBM-TB,LightGBM,published,1.0,duration_bin,60-120 s,72,70,49,19
+LGBM-TB,LightGBM,published,1.0,duration_bin,120-180 s,43,43,22,12
+LGBM-TB,LightGBM,published,1.0,duration_bin,180+ s,58,58,48,21
+LGBM-TB,LightGBM,published,1.0,agreement,mostly all 3 (>50%),330,271,155,39
+LGBM-TB,T-B,published,0.5,duration_bin,<30 s,102,28,38,16
+LGBM-TB,T-B,published,0.5,duration_bin,30-60 s,55,40,32,18
+LGBM-TB,T-B,published,0.5,duration_bin,60-120 s,72,67,64,19
+LGBM-TB,T-B,published,0.5,duration_bin,120-180 s,43,39,37,12
+LGBM-TB,T-B,published,0.5,duration_bin,180+ s,58,58,57,21
+LGBM-TB,T-B,published,0.5,agreement,mostly all 3 (>50%),330,232,228,39
+LGBM-TB,LightGBM,published,0.5,duration_bin,<30 s,102,28,8,16
+LGBM-TB,LightGBM,published,0.5,duration_bin,30-60 s,55,40,14,18
+LGBM-TB,LightGBM,published,0.5,duration_bin,60-120 s,72,67,45,19
+LGBM-TB,LightGBM,published,0.5,duration_bin,120-180 s,43,39,19,12
+LGBM-TB,LightGBM,published,0.5,duration_bin,180+ s,58,58,46,21
+LGBM-TB,LightGBM,published,0.5,agreement,mostly all 3 (>50%),330,232,132,39
