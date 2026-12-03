@@ -347,7 +347,7 @@ Both are stored for comparison; −1 means the window is not fully annotated.
 
 ## 8. Evaluation approach
 
-*Planned here; event-level evaluation is implemented in §21.*
+*Planned, not implemented.*
 
 - **Training** uses conservative labels on windows that are eligible and not
   unusable.
@@ -757,7 +757,7 @@ computed from `data/processed/feature_table.parquet` and the files in `results/`
 
 ## 17. Evaluation
 
-*Window-level metrics. Event-level metrics (§8) are in §21.*
+*Implemented: window-level metrics. Event-level metrics: implemented, see §21.*
 
 - **Predictions.** For each feature set, model and fold, the model is fit on the
   training folds and scores **every window of the held-out subjects**, including
@@ -777,8 +777,9 @@ computed from `data/processed/feature_table.parquet` and the files in `results/`
 - **Why AUPRC is per fold only.** AUPRC depends on the positive share, which varies by
   fold (8.8–21.9%, §14), so it is compared between models within a fold, not across
   folds.
-- **Not done here:** event-level detection against per-second consensus, false detections
-  per hour, smoothing or thresholding (since done, §21), and evaluation on ambiguous windows.
+- **Not done:** evaluation on ambiguous windows. Event-level detection against
+  per-second consensus, false detections per hour, smoothing and thresholding are now
+  done (§21).
 
 ## 18. Results (window level)
 
@@ -851,8 +852,8 @@ AUROC per fold, set 2:
 
 ## 20. Modeling: open items
 
-1. Event-level evaluation (§8): event matching, smoothing and false detections per hour,
-   using the saved predictions. Since done: §21.
+1. ~~Event-level evaluation (§8): event matching, smoothing and false detections per
+   hour, using the saved predictions.~~ Done, see §21.
 2. Decide how ambiguous windows enter evaluation, and report results with them.
 3. A fair context comparison: give the classical models the previous windows'
    features, to separate the effect of context from the ConvLSTM architecture.
@@ -862,242 +863,382 @@ AUROC per fold, set 2:
 6. Probability calibration and an operating threshold.
 7. XGBoost (installed, not yet used) as a further classical model.
 
-## 21. Event-level evaluation
+## 21. Event-level evaluation and reference protocols
 
-*Implements the primary metric of §8.* Code: `modeling/events.py` (shared definitions) and
-`modeling/evaluate_events.py` (every model's results). It uses the saved held-out predictions (§17) and the three
-experts' annotations; nothing is retrained.
+*Implemented. Provisional: held-out predictions only; no model was retrained and no EEG
+was read.*
 
-**Reference events (protocols).** A second counts only if all three experts annotated it.
+### 21.1 Scope and code
+- **Baseline evaluation:** `modeling/events.py` (with `error_analysis.py`,
+  `ensemble.py`, `label_analysis.py`), committed in `641873c`; outputs in
+  `results/events/`.
+- **Phase 1:** `modeling/protocols.py` and `modeling/phase1_{froc,short_seizures,
+  patients,latency,summary}.py`, committed in `5fe1b15`; outputs in `results/phase1/`
+  (tables in `results/phase1/summary.md`).
+- **Inputs:** the held-out predictions of §17 (set 2: ConvLSTM, SVC, RF) and the three
+  annotation CSVs (§1).
 
-| Protocol | Seizure second | Event | False alarm overlaps no | FA/h denominator |
-|---|---|---|---|---|
-| Majority (primary) | at least 2 of 3 experts (our labels, §7) | every run of seizure seconds | reference event | all evaluable hours |
-| Published | all 3 experts | runs of at least 10 s | second marked by any expert | evaluable hours not marked by only 1-2 experts |
+### 21.2 Score timeline and causality
+- **One score per second.** Second t takes the score of the earliest-ending eligible
+  window containing it, so each window scores its newest 6 s. Ineligible windows are
+  dropped. A second is *evaluable* when all three experts annotated it and an eligible
+  window scores it.
+- **Decision time.** The decision about second t exists only when that window has
+  ended. A detection's alarm is the decision time of its first flagged second, or of
+  its D-th second with a minimum duration D. Smoothing averages the last k windows
+  only. Alarms and latencies therefore never use EEG recorded after the alarm, apart
+  from the filter look-ahead.
+- **Filter look-ahead (measured).** The zero-phase band-pass and the centred
+  downsampling FIR (§3) let a sample depend on later EEG:
+  - 0.75 s, where an impulse response falls below 1% of its peak;
+  - 1.75 s and 1.56 s, for a 1 Hz and a 2 Hz sine switching on (output above 1% of its
+    steady amplitude before the onset).
 
-The published protocol follows the scoring of the published Helsinki detector (Tapani et al. 2019), except that
-detections stay causal (their centred smoothing and 23 s collar are not used). Seconds marked by an expert but not
-reference seizure are ambiguous: they are not events, and under majority a false alarm that overlaps them still
-counts. Majority: 492 events (278 under 60 s) in 46 patients, 109.7 h. Published: 330 events (157 under 60 s) in 39
-patients, 100.2 h. **Sensitivities under the two protocols are not comparable**: they score different events. Only
-differences between models under the same protocol are model comparisons.
+  This is small next to the 6 s decision step.
 
-**Causal score timeline.** Second t takes the score of the earliest-ending eligible window that contains it and is
-decided when that window ends (with 12 s windows every 6 s, each window decides its newest 6 s). Ineligible windows
-(§5) are dropped. A second is evaluable when it is annotated and an eligible window scores it.
+### 21.3 Reference protocols
 
-**Detections and postprocessing**, in this order, all causal:
-1. Smoothing k ∈ {1, 3, 5, 7}: a window's score becomes the mean of the last k eligible windows of the patient.
-2. Threshold: detections are runs of evaluable seconds with score ≥ threshold; a gap ends a run.
-3. Minimum duration D ∈ {0, 12, 18, 24} s: shorter runs are dropped; the alarm is raised at the decision time of a
-   run's D-th second.
-4. Merge gap G ∈ {0, 6, 12, 30} s: a run starting at most G s after the previous one joins its detection, without a
-   new alarm. Merging never flags the seconds in between.
+| Protocol | Seizure second | Events | Seizure patients | False alarm: overlaps no … | FA/h denominator |
+|---|---|---|---|---|---|
+| **majority** (ours) | ≥ 2 of 3 experts | 492 | 46 | reference event | all evaluable seconds (109.7 h) |
+| **unanimous** | all 3 | 343 | 39 | reference event | all evaluable seconds (109.7 h) |
+| **published** | all 3, runs ≥ 10 s | 330 | 39 | second marked by any expert | evaluable seconds without expert disagreement (100.2 h) |
 
-The baseline operating point uses no postprocessing (k = 1, D = 0, G = 0); "postprocessed" chooses among all 64
-combinations.
+- **Events** are runs of consecutive reference seconds and are not merged: a 1 s
+  break makes two events.
+- **Ambiguous seconds.** Seconds marked by at least one expert but not reference are
+  ambiguous. Under the published protocol, all-3 runs shorter than 10 s are ambiguous
+  as well.
+- **Why 46 vs 39 seizure patients.** The dataset paper's "consensus" is all three
+  experts. Our 2-of-3 rule (§7) adds 7 patients (23, 33, 54, 64, 68, 71, 74) without
+  any all-3 second. Our per-expert counts match the paper: 46 / 45 / 53 patients and
+  1,379 expert events.
+- **The published protocol** follows the scoring of the published Helsinki SVM (Tapani
+  et al. 2019, `compute_results_NJS.m` in github.com/ktapani/Neonatal_Seizure_Detection).
+  It does **not** reproduce their non-causal postprocessing: centred smoothing, scores
+  aligned to epoch starts, and a 23 s collar. One further difference: their union of
+  expert marks also drops runs shorter than 10 s.
 
-**Matching (any overlap).** An event is detected when a detection flags one of its seconds; a detection overlapping
-no event is a false alarm (per protocol, above). Latency is the earliest alarm of the detections overlapping an
-event minus its onset, floored at 0. Events with no evaluable second are left out.
+### 21.4 Matching and metrics
+- **Any overlap counts.** An event is detected if at least one of its seconds is a
+  flagged second of a detection. A detection overlapping no event is a false alarm.
+- **Three false-alarm rates:**
+  - `fa_per_h`: overlaps no reference event, per all evaluable hours;
+  - `fa_per_h_lenient`: overlaps no second marked by any expert, per all evaluable hours;
+  - `fa_per_h_agreed`: as lenient, per hours without expert disagreement (published).
 
-**Threshold and postprocessing selection (cross-fitted).** For each held-out fold f and FA/h target (1.0 or 0.5),
-every postprocessing combination gets a threshold chosen on the other 4 folds' held-out predictions: scanning down
-from the highest threshold, the lowest one before their pooled FA/h first exceeds the target. The combination with
-the highest other-fold sensitivity is then chosen (ties: lower other-fold FA/h, then the simpler combination) and
-applied to fold f. Candidate thresholds are 99 quantiles of all folds' scores, dense near the top. Choices are in
-`results/event_selected.csv`. Targets are selection targets, not guarantees: read the realised FA/h.
+  Each protocol uses its own (`fa_per_h_protocol`).
+- **Latency** = the earliest alarm of the detections overlapping an event minus the
+  annotated onset. It is reported floored at 0 (`latency_s`) and signed
+  (`latency_signed_s`).
 
-**This is cross-fitted, not strictly nested.** Fold f's patients are never used to choose fold f's threshold, but
-the other folds' scores come from models trained on fold f's patients, and the candidate grid pools all folds.
-Models being compared share these limits, so comparisons are like for like; absolute numbers may be optimistic.
+### 21.5 Choosing thresholds and postprocessing (no test-fold leakage)
+- **Postprocessing grid (`modeling.events`):**
+  - causal smoothing over the last k ∈ {1, 3, 5, 7} windows;
+  - minimum duration ∈ {0, 12, 18, 24} s;
+  - merge gap ∈ {0, 6, 12, 30} s.
+- **Thresholds** are a fixed list of quantiles of the eligible (smoothed) scores.
+- **Selection per held-out fold.** For each fold, the threshold (*baseline*) or the
+  configuration and threshold (*postprocessed*) is chosen on the other 4 folds' summed
+  counts.
+  - The scan starts at the highest threshold and keeps the lowest threshold reached
+    before FA/h first exceeds the target (`lofo_choice`).
+  - Configurations are ranked by other-fold sensitivity, then lower other-fold FA/h,
+    then the simpler configuration.
+  - Each protocol makes its own choice using its own FA/h.
+- **Choices do not transfer between protocols.** Majority choices scored under the
+  unanimous reference give 1.25–1.46 FA/h at the 1 FA/h target.
+- **Known gap.** The threshold *grid* (not the choice) uses quantiles of all folds'
+  scores pooled.
 
-**Statistics.** Confidence intervals are 95% paired patient-bootstrap intervals: 2,000 resamples of whole patients
-(seed 0), both models on the same resample, nothing chosen again. For E14 (§25) sensitivities are also compared at
-matched FA/h: each model's thresholds are moved along its candidate grid around the chosen ones, and sensitivity is
-read off both curves (interpolated on log FA/h) at the lower of the two realised FA/h, inside every resample too.
+### 21.6 Reproduction
+Under the majority protocol, `modeling/phase1_froc.py` reproduces
+`results/events/postprocess/comparison.csv` exactly: 12 rows, maximum absolute
+difference 0 (`results/phase1/froc/reproduction_check.csv`).
 
-**Results** (`results/event_results.csv`, majority, postprocessed, 1 FA/h target): SVC 33.5% (165 of 492) at 1.003
-FA/h, ConvLSTM 30.9% at 0.985, RF 26.6% at 1.222. Without postprocessing: SVC 25.6% at 0.675 FA/h, ConvLSTM 19.3%
-at 0.219, RF 20.1% at 0.784. The window-level ranking (§18, ConvLSTM first) does not carry over to events.
+### 21.7 Held-out results at ≤ 1 FA/h
 
-**Limitations.** Cross-fitted rather than nested selection (above); the reference depends on expert agreement, and
-no events were adjudicated; ambiguous seconds are not scored as events, so a detector is neither rewarded nor
-penalised for them under majority except through false alarms; one dataset, no external validation.
+Postprocessed operating points. Brackets are 95% patient-bootstrap intervals: 2,000
+resamples of whole patients, seed 0. FA/h is the protocol's own.
 
-## 22. Why seizures are missed (E4)
-
-*Descriptive; nothing is chosen.* Code: `modeling/error_analysis.py`. Results: `results/missed_seizures.csv`,
-`results/sensitivity_by_duration.csv` (chart: `sensitivity_by_duration.png`).
-
-For ConvLSTM, SVC and RF (feature set 2), majority protocol, 1 FA/h target, at both operating points of §21, each
-missed event is placed in the first category it fits:
-
-- **crossed, too short**: its score reached the threshold, but no run lasted the minimum duration;
-- **near miss**: its peak score is at or above the 99th percentile of background seconds;
-- **elevated**: peak between the 90th and 99th percentile;
-- **low**: peak below the 90th percentile, so the model scores the seizure like background.
-
-Background seconds are evaluable seconds marked by no expert, in the held-out fold; using that fold's own scores is
-for description only.
-
-| Missed events, postprocessed | ConvLSTM | SVC | RF |
+| Model | majority: sensitivity / FA/h | unanimous | published |
 |---|---|---|---|
-| crossed, too short | 11.2% | 12.8% | 4.4% |
-| near miss (≥ p99) | 2.1% | 0.9% | 2.5% |
-| elevated (p90-p99) | 30.6% | 33.0% | 38.8% |
-| low (< p90) | **56.2%** | **53.2%** | **54.3%** |
+| SVC | **33.5%** [24–46] / 1.00 | 38.2% [25–56] / 1.01 | **47.3%** [33–65] / 1.05 |
+| ConvLSTM | 30.9% [19–47] / 0.98 | 34.4% [21–55] / 0.77 | 40.0% [25–61] / 0.88 |
+| RF | 26.6% [18–39] / 1.22 | 30.9% [19–48] / 1.07 | 35.2% [23–54] / 1.02 |
 
-| Sensitivity, postprocessed | < 12 s | 12-30 s | 30-60 s | 60-120 s | ≥ 120 s |
+- **Without postprocessing,** majority: SVC 25.6% at 0.67, ConvLSTM 19.3% at 0.22,
+  RF 20.1% at 0.78.
+- **At ≤ 0.5 FA/h, postprocessed,** majority: SVC 26.0%, ConvLSTM 27.8%, RF 22.0%.
+- **The FA/h target is not guaranteed on held-out patients.** RF postprocessed reaches
+  1.22 FA/h at the 1 FA/h target.
+- **Model differences lie inside the patient-level intervals.**
+
+### 21.8 Short seizures (< 60 s)
+Each missed event gets one outcome, checked in this order, at its fold's chosen
+(configuration, threshold):
+1. **removed by min duration:** the smoothed score reaches the threshold but no run
+   lasts long enough;
+2. **lost to smoothing:** the raw score reaches it and the smoothed score does not;
+3. **high, below threshold:** the raw peak is ≥ the 90th percentile of the fold's
+   background but below the threshold;
+4. **low score:** below that percentile.
+
+Majority protocol, postprocessed, ≤ 1 FA/h, 278 events under 60 s:
+
+| Model | Detected | Removed by min duration | Lost to smoothing | High, below threshold | Low score |
 |---|---|---|---|---|---|
-| Events | 20 | 166 | 92 | 93 | 121 |
-| ConvLSTM | 10.0% | 6.0% | 19.6% | 52.7% | 60.3% |
-| SVC | 20.0% | 13.9% | 20.7% | 49.5% | 60.3% |
-| RF | 0.0% | 8.4% | 13.0% | 38.7% | 57.0% |
+| SVC | 46 | 21 | 97 | 15 | 99 |
+| ConvLSTM | 30 | 19 | 4 | 75 | 150 |
+| RF | 26 | 8 | 61 | 77 | 106 |
 
-**Conclusion.** More than half of the missed seizures never score above the 90th percentile of background, so the
-limit is how well the scores separate seizures from background, not the postprocessing. Short seizures are rarely
-detected. **Limitations:** descriptive only, one operating point per model, majority protocol only, and the
-categories depend on the background of each held-out fold.
+- **"Lost to smoothing" is not "removed by postprocessing."** The postprocessed
+  threshold is lower than the unsmoothed one. Only 1–5 short events per model are
+  detected without postprocessing and missed with it, while 19–32 are gained.
+- **Window length is not the main limit.** The median best-window overlap of short
+  events is 12 s (a whole window). Only 20 events are shorter than 12 s, and 276 of
+  the 278 short events have at least one positive training window.
 
-## 23. Label coverage of short seizures (E5)
+A dual-threshold attempt to recover these is in §22 (negative).
 
-*Descriptive; uses no scores.* Code: `modeling/label_analysis.py`. Result: `results/label_coverage.csv`.
+### 21.9 Patient and fold variability
+SVC, majority, postprocessed, ≤ 1 FA/h:
+- per-patient sensitivity median 26%, IQR 0–83%;
+- 17 of 46 seizure patients have no detected event;
+- the 5 patients with the most events hold 42% of events and 52% of missed events;
+- per-fold sensitivity 23–45% and FA/h 0.32–1.80.
 
-Question: are short seizures missed because they have no positive training windows? For every majority reference
-event (§21): the windows overlapping it, how many are ambiguous (label -1), how many are positive training windows
-(label 1 and eligible; label 1 needs at least 6 of a window's 12 s to be consensus seizure, §7), and the share of its
-seconds those positive windows cover.
+Pooled results are dominated by a few patients with many events (patient 16: 73
+events).
 
-| Duration | Events | With a positive training window | Median positive windows | Mean share of seconds covered | Ambiguous share of windows |
-|---|---|---|---|---|---|
-| < 12 s | 20 | 18 | 2 | 86.0% | 51.6% |
-| 12-30 s | 166 | 166 | 4 | 99.9% | 31.6% |
-| 30-60 s | 92 | 92 | 7 | 99.7% | 18.2% |
-| 60-120 s | 93 | 93 | 15 | 99.7% | 9.7% |
-| ≥ 120 s | 121 | 121 | 31 | 99.9% | 2.9% |
+### 21.10 Latency
+Detected events, majority, postprocessed, ≤ 1 FA/h:
+- **median latency:** SVC 38 s (39% within 30 s), RF 43 s, ConvLSTM 48 s;
+- **seizures ≥ 120 s:** 55–60 s;
+- **main delays:** the 6 s decision step and the chosen minimum durations (median
+  18–24 s);
+- **alarms before onset:** possible with merging, 32 for SVC; reported floored at 0;
+- **onset definition:** the all-3 onset is later than the 2-of-3 onset in 80% of events
+  (median 2 s, 90th percentile 20 s), so latencies under the all-3 protocols are shorter.
 
-**Conclusion.** 276 of the 278 seizures under 60 s have at least one positive training window (the 2 without are
-under 12 s), so missing labels are not the main reason short seizures are missed. Short seizures do have fewer
-positive windows each, and more of their windows are ambiguous, so they carry less weight in training.
-**Limitation:** this describes labels only; it does not test whether other labelling rules would help.
+### 21.11 Not comparable to published numbers
+- **AUC.** Published AUCs are per second, per baby, median over seizure babies. Ours
+  (§18) are window-level and pooled, excluding ambiguous windows.
+- **Event metrics.** Published event results (e.g. Tapani et al. 2022: cSDR 0.75 at
+  2.29 FD/h, Helsinki 10-fold) use non-causal postprocessing and their own operating
+  point. Our published protocol aligns the *scoring* rules only.
 
-## 24. Spike and per-channel features (E9)
+## 22. Dual-threshold post-processing (negative result)
 
-**Question.** Do the spike-correlation features of Tapani et al. (2019) and per-channel training improve event-level
-detection over the original SVC (A0, feature set 2)?
+**Hypothesis.** In §21.8, 97 of the 278 majority seizures under 60 s were "lost to
+smoothing" under SVC set 2 at ≤ 1 FA/h: their raw window score was above the
+threshold but their smoothed score was not. If those raw scores are reliably high, an
+alarm path that bypasses smoothing could recover them without extra false alarms.
 
-**Features.** Ten features per channel-window (`helsinki/spike_features.py`), ported from the public MATLAB code:
-SNLEO skewness and regularity, spike count, width and gap, spike-to-spike correlation mean and SD, SNLEO mean and SD,
-and spikiness. They are computed from a second signal of each recording (same electrodes, gaps and montage, 0.5-30 Hz,
-64 Hz) on the same 12 s / 6 s windows, because the MATLAB constants assume 64 Hz. Window level: median, max and p75
-across valid channels (30 columns). Built by `scripts/build_feature_table.py --channel-features --spike-features`.
+**Rule.** The detector raises an alarm when either of two paths fires:
+- the Phase 1 smoothed path: that fold's postprocessing config, at threshold
+  *t₁* ≥ *t₁,f*;
+- a raw path: the unsmoothed score is ≥ *t₂* for at least *D₂* ∈ {0, 6, 12} s.
 
-**Arms** (`modeling/run_channel_models.py`; the RBF SVC of §15 throughout, untuned, trained once):
+The union of the two paths then goes through the usual matching (§21.4), with the
+fold's merge gap and no extra minimum duration. Each alarm is timestamped at the
+earliest moment its path had enough evidence. A test against an online oracle covers
+overlapping runs and runs joined by the merge gap. Setting *t₂* = ∞ gives back
+Phase 1 exactly.
 
-| Arm | Input | Columns |
-|---|---|---|
-| A0 | window level, feature set 2 (the existing SVC) | 174 |
-| A1 | window level, set 2 + spike | 204 |
-| S | window level, spike only | 30 |
-| C0 | per channel, the 58 set-2 channel features | 58 |
-| C1 | per channel, the 58 features + the 10 spike features | 68 |
+**Selection without leakage.**
+- The *t₂* candidates are 20 upper quantiles (0.99–0.9999) of the eligible window
+  scores in the other four folds only.
+- For each held-out fold, (*t₁*, *t₂*, *D₂*) maximises other-fold sensitivity subject
+  to other-fold FA/h ≤ target.
+- Ties go to lower FA/h, then higher *t₂*, higher *t₁* and longer *D₂*.
+- Before the run, the reference arm reproduced Phase 1 exactly for all 12 model ×
+  protocol × target settings (events, false alarms, hours, sensitivity, FA/h,
+  latency).
+- The success criterion was fixed in advance. Primary setting: SVC, majority
+  protocol, ≤ 1 FA/h. The paired patient-bootstrap CI (2,000 resamples) for
+  Δ sensitivity under 60 s must exclude 0, and the CI for Δ overall sensitivity must
+  have a lower bound ≥ −2 points.
 
-Per-channel arms train on (window, channel) rows of valid channels. A row is positive when its window is label 1 and
-the per-channel annotation (`seizure_per_channel_Dec_2017.xlsx`, Tapani et al.) marks that channel in an overlapping
-seizure; every valid channel of a label-0 window is negative; other channels of label-1 windows, and label-1
-windows no spreadsheet row overlaps (mostly seizures only two experts marked), are left out. The spreadsheet has 362
-usable rows from 39 patients; two rows are dropped as data errors (no channel marked, or stop before start). At most
-10,000 positive rows (seed 0) and, inside the SVC, 20,000 negatives are used. A window's score is the maximum over its
-valid channels. Folds, training mask and training-fold-only imputation and scaling are those of §12-15.
+**Primary result.**
 
-**Evaluation.** Event level (§21), postprocessed, thresholds and postprocessing chosen on the other folds.
-Pre-specified: A1, C0 and C1 against A0, majority protocol, 1 FA/h target; success is a sensitivity gain of at least
-5 points whose paired patient-bootstrap 95% CI lies above 0, at a realised FA/h of at most 1.10. Everything else is
-descriptive. Results: `results/event_comparisons.csv`, `event_results.csv`, `event_fold_gains.csv`, `cv_auroc.csv`.
+| | Reference | Dual | Δ [95% CI] |
+|---|---|---|---|
+| Sensitivity, < 60 s | 16.5% | 16.5% | 0 [0, 0] |
+| Sensitivity, all | 33.5% | 33.5% | 0 [0, 0] |
+| FA/h | 1.00 | 1.00 | 0 |
+| Median latency | 38 s | 38 s | 0 |
 
-| Arm | AUROC (mean ± SD) | Sensitivity | Under 60 s | FA/h |
-|---|---|---|---|---|
-| A0 | 0.798 ± 0.041 | 33.5% (165 of 492) | 16.5% (46 of 278) | 1.003 |
-| A1 | 0.853 ± 0.027 | 39.8% | 22.7% | 1.021 |
-| S | 0.802 ± 0.044 | 33.5% | 11.9% | 1.094 |
-| C0 | 0.816 ± 0.054 | 35.0% | 13.3% | 0.893 |
-| C1 | 0.886 ± 0.023 | 47.4% (233 of 492) | 19.4% (54 of 278) | 0.966 |
+The criterion was not met. Across all 12 settings (SVC, ConvLSTM and RF; majority and
+published-style protocols; 1 and 0.5 FA/h), detections changed by at most one event.
+The raw path was chosen in 19 of 60 fold × setting combinations and never for
+ConvLSTM.
 
-C1 met the pre-specified rule: +13.8 points (CI +1.1 to +26.5). A1 (+6.3, CI -0.0 to +11.5) and C0 (+1.4, CI -6.9 to
-+11.1) did not.
+**Why it fails.**
+- The Phase 1 threshold already uses up the FA budget. Even on the selection folds,
+  the best feasible rule gained ≤ 0.6 points.
+- The raw thresholds that stay within budget lie between 2.4 and 3.3 on the SVC
+  decision function. The short seizures lost to smoothing peak at 2.0 at most
+  (median 1.0), and only 1 missed short seizure reaches 2.4.
+- These seizures score high relative to typical background but not relative to its
+  extremes. The limit is how well the window scores separate seizure from
+  background, not postprocessing.
 
 **Limitations.**
+- Only the saved 12 s / 6 s window scores were used.
+- The Phase 1 smoothing and minimum duration were kept fixed rather than
+  re-optimised jointly with *t₂*.
+- The FA/h constraint is pooled across patients, as in §21.
+- All CIs are [0, 0] because the two arms make identical decisions in the primary
+  setting. They do not show the effect is exactly zero in the population.
+- The full run took about 7 hours because each candidate rule is rescored in Python.
 
-- **The gain is in seizures of 30 s or longer.** C1 detects 213 of 306 such seizures against A0's 138. Under 30 s it
-  is worse than A0: 20 of 186 (10.8%) against 27 of 186 (14.5%), including 3 against 4 of the 20 seizures under 12 s.
-  The short-seizure (under 60 s) change, +2.9 points, has a CI of -8.5 to +18.6.
-- **One fold and one patient carry much of it.** Fold 3 supplies +54 of the net +68 detected events; fold 4 is worse
-  than A0 (-10). Patient 41 alone gives +26.
-- **Without patient 41 the CI includes 0** (post hoc, evaluation only, nothing re-selected): +9.4 points, CI -0.6 to
-  +20.7.
-- **Not corrected for multiplicity.** Three pre-specified comparisons; C1's lower bound of +1.1 points may not
-  survive a correction.
-- **Cross-fitted, not strictly nested** (§21): the other folds' scores used to choose fold f's threshold come from
-  models trained on fold f's patients, and the threshold grid pools all folds.
-- **Arms differ in more than one way.** C0 and C1 change both the labels (per channel) and the scoring (maximum over
-  channels), so only C1 against C0 isolates the spike features (+12.4 points, CI +5.2 to +22.1, descriptive).
-- **Trained once, untuned.** No repeat runs and no hyperparameter search.
+**Code and outputs:** `modeling/dual_threshold.py`, `tests/test_dual_threshold.py`,
+`results/dual_threshold/` (commit `cd0697a`).
 
-## 25. Causal temporal features (E14)
+## 23. Spike and per-channel features (Phase 2)
 
-**Question.** Does temporal context from earlier windows improve detection of short seizures (under 60 s) over C1?
+**Status.** Implemented. Evaluated once on the 79 Helsinki recordings; no external
+validation.
 
-**Features** (`modeling/run_channel_models.py`, `temporal_features`). For each channel and 12 base features of C1
-(line length, RMS amplitude and SNLEO mean on a log scale; spectral entropy, SEF90, Hjorth mobility, SVD entropy,
-0-2 Hz band power, ACF peak, spectral peak prominence, spike count, spike correlation mean), with f(t) the value in
-window t:
+**Question.** Do the SNLEO and spike-correlation features of Tapani et al. (2019), and
+training per channel, improve *event-level* detection over the existing SVC, and not
+only window-level AUROC?
 
-| Block | Definition | Columns |
+**Arms.** All use the RBF SVC of `modeling.models` with the same settings. Nothing was
+tuned.
+
+| Arm | Unit | Features |
 |---|---|---|
-| B | f(t) minus the median of f over windows t-60 to t-11 (at least 10 usable) | 12 |
-| D2 | f(t) - f(t-2), the previous window that shares no data | 12 |
-| T4 | (f(t) - f(t-4)) / 2, the least-squares slope over t, t-2, t-4 | 12 |
+| A0 | window | set 2, 174 columns: the committed SVC predictions |
+| A1 | window | set 2 + aggregated spike block, 204 columns |
+| S | window | aggregated spike block only, 30 columns |
+| C0 | window × channel | the 58 set-2 channel features |
+| C1 | window × channel | the 58 features + 10 spike features |
 
-Windows t-1 to t-10 never enter the baseline (a 60 s guard). A window is usable for a channel when it is eligible,
-the channel is valid, and it is not an edge window (the first window, or one after an ineligible or absent window).
-Unusable values stay NaN and are never filled. The features use only past windows of the same patient, and no
-labels, annotations or scores; `tests/test_temporal_features.py` checks that changing later windows never changes
-earlier features. The upstream zero-phase filters can still see about 0.75-1.75 s past a window's end, as for every
-model here. The base features and blocks were chosen before any temporal result.
+**Spike features.** Ten per channel-window, ported from the public MATLAB code
+(`helsinki/spike_features.py`) and computed on a second 64 Hz, 0.5–30 Hz signal, on the
+usual 12 s / 6 s grid. The MATLAB code uses 32 s windows, so the 12 s window is an
+adaptation.
 
-**Arms.** C1's columns plus temporal blocks, trained exactly as C1 (§24): T-BD (all three blocks, 104 columns) is
-the single pre-specified candidate; T-B (80) and T-D (92) are descriptive ablations and were never chosen between.
+**Per-channel training.** Labels come from `seizure_per_channel_Dec_2017.xlsx`: 362
+usable seizure rows from 39 subjects. Two rows were dropped as data errors: subject 13
+at 175–293 s (no channel marked) and subject 69 at 3767–3747 s (stop before start).
+- Positive: a label-1 window whose channel is marked in an overlapping seizure.
+- Negative: every valid channel of a label-0 window.
+- Excluded: unmarked channels of label-1 windows, and label-1 windows no spreadsheet
+  row overlaps (mostly seizures marked by only two of the three experts).
 
-**Evaluation.** Event level (§21), postprocessed. Pre-specified: T-BD against C1, majority protocol, 1 FA/h target,
-at matched FA/h (the lower of the two realised FA/h, read off each model's threshold curve, inside every bootstrap
-resample too). Success needs all of: a short-seizure gain of at least 3 points, its 95% CI above 0, T-BD's realised
-FA/h at most 1.10, and the lower bound of the overall difference at least -2 points. Results:
-`results/event_comparisons.csv` (columns ending in `_matched`), `event_results.csv`, `event_fold_gains.csv`.
+Each fold trains on at most 10,000 positive and 20,000 negative rows (seed 0). A
+window's score is the maximum over its valid channels. C0 and C1 therefore differ from
+the window-level arms in labels and scoring as well as features: **only C1 vs C0
+isolates the spike features** in the per-channel model, and only A1 vs A0 does so at
+window level.
 
-| Arm | AUROC (mean ± SD) | Majority: sensitivity | Under 60 s | FA/h | Published: sensitivity | FA/h |
+**Evaluation.** As in §21: patient-level folds; postprocessing and thresholds chosen on
+the other folds only; majority and published-style protocols; 1 and 0.5 FA/h targets.
+A0 keeps its Phase 1 selections. Paired patient bootstrap with 2,000 resamples. A
+"short" seizure lasts under 60 s. Majority has 492 evaluable seizures, 278 of them
+short, in 46 patients with seizures. Published-style has 330, 157 of them short, in 39.
+
+**Success criterion, fixed in advance.** Applied to A1, C0 and C1 vs A0 (majority,
+postprocessed, ≤ 1 FA/h): a sensitivity gain of at least 5 points, a 95% CI lying above
+0, and realised FA/h ≤ 1.10. The three comparisons are **not** corrected for
+multiplicity. S vs A0, C1 vs A1 and C1 vs C0 are descriptive.
+
+**Reproduction gate and its change.** A0 was retrained on fold 0 in the Phase 2
+environment and compared with the committed scores. The tolerance fixed beforehand,
+1e-9, **failed**: the largest score difference was 5.41e-9. Windows, labels and
+eligibility were identical, and the ranking, AUROC, AUPRC and fold-0 event results at
+1 and 0.5 FA/h did not change. The tolerance was then relaxed to 1e-6 with explicit
+approval, *after* the failure, and the check passed. It covers fold 0 only.
+
+**Window-level results** (`results/phase2/cv_auroc_all_arms.csv`; mean ± SD over five
+folds; 60,885 eligible windows, 8,501 positive):
+
+| Arm | AUROC | AUPRC |
+|---|---|---|
+| A0 | 0.798 ± 0.041 | 0.530 ± 0.086 |
+| A1 | 0.853 ± 0.027 | 0.632 ± 0.064 |
+| S | 0.802 ± 0.044 | 0.514 ± 0.145 |
+| C0 | 0.816 ± 0.054 | 0.549 ± 0.134 |
+| C1 | 0.886 ± 0.023 | 0.686 ± 0.103 |
+
+There are no confidence intervals for these metrics.
+
+**Primary event-level results** (majority, postprocessed, 1 FA/h target):
+
+| Arm | Sensitivity (of 492) | Short (of 278) | FA/h | Median latency | Patients with none detected (of 46) |
+|---|---|---|---|---|---|
+| A0 | 33.5% (165) | 16.5% (46) | 1.003 | 38 s | 17 |
+| S | 33.5% (165) | 11.9% (33) | 1.094 | 43 s | 12 |
+| A1 | 39.8% (196) | 22.7% (63) | 1.021 | 39 s | 12 |
+| C0 | 35.0% (172) | 13.3% (37) | 0.893 | 48 s | 10 |
+| C1 | 47.4% (233) | 19.4% (54) | 0.966 | 44 s | 6 |
+
+| Comparison | Δ sensitivity [95% CI], points | Δ short [95% CI], points | Status |
+|---|---|---|---|
+| A1 vs A0 | +6.3 [−0.0, 11.5] | +6.1 [−3.2, 12.9] | Primary, not met |
+| C0 vs A0 | +1.4 [−6.9, 11.1] | −3.2 [−14.0, 11.2] | Primary, not met |
+| **C1 vs A0** | **+13.8 [1.1, 26.5]** | +2.9 [−8.5, 18.6] | **Primary, met** |
+| S vs A0 | 0.0 [−9.5, 11.5] | −4.7 [−13.1, 8.6] | Descriptive |
+| C1 vs A1 | +7.5 [−7.1, 21.1] | −3.2 [−18.8, 17.7] | Descriptive |
+| C1 vs C0 | +12.4 [5.2, 22.1] | +6.1 [3.4, 11.4] | Descriptive |
+
+No FA/h difference in this table has a CI excluding 0. Median latency over each arm's
+own detections is not paired. On seizures both arms detect, C1 vs A0 is 0 s [−6, 6].
+
+Sensitivity at the other settings, C1 vs A0:
+
+| Setting | A0 | C1 | Δ [95% CI], points |
+|---|---|---|---|
+| Majority, 0.5 FA/h | 26.0% | 40.2% | +14.2 [4.9, 23.9] |
+| Published, 1 FA/h | 47.3% | 75.5% | +28.2 [10.1, 43.2] |
+| Published, 0.5 FA/h | 37.9% | 59.1% | +21.2 [13.2, 27.7] |
+
+**Fold variability** (majority, 1 FA/h target):
+
+| Fold | Seizures | A0 detected | C1 detected | Change | A0 FA/h | C1 FA/h |
 |---|---|---|---|---|---|---|
-| C1 | 0.886 ± 0.023 | 47.4% (233 of 492) | 19.4% (54 of 278) | 0.966 | 75.5% (249 of 330) | 0.928 |
-| T-BD | 0.921 ± 0.015 | 62.6% (308) | 45.0% (125) | 0.985 | 74.8% (247) | 0.938 |
-| T-B | 0.921 ± 0.010 | 65.0% (320) | 46.8% (130) | 1.012 | 79.4% (262) | 0.948 |
-| T-D | 0.902 ± 0.020 | 53.3% (262) | 27.7% (77) | 0.930 | 71.8% (237) | 0.918 |
+| 0 | 52 | 17 | 26 | +9 | 1.28 | 1.03 |
+| 1 | 60 | 27 | 35 | +8 | 1.80 | 1.76 |
+| 2 | 66 | 23 | 30 | +7 | 0.39 | 0.68 |
+| 3 | 151 | 34 | 88 | +54 | 0.32 | 0.36 |
+| 4 | 163 | 64 | 54 | −10 | 1.31 | 1.10 |
 
-T-BD met all four criteria: at matched FA/h 0.966, short-seizure gain +25.2 points (CI +1.5 to +46.0), overall
-+14.8 (CI -1.5 to +32.5).
+**Interpretation.**
+- C1 is the only arm meeting the criterion. Per-channel training alone (C0) did not
+  help, and neither did the spike block alone (S).
+- In the per-channel model the spike features add 12.4 points (CI excludes 0), but that
+  comparison is descriptive.
+- At window level, A1 improves AUROC and AUPRC in all five folds, but its event gain
+  narrowly misses the criterion and is only +0.2 points at 0.5 FA/h (26.2% vs 26.0%).
+  Window-level gains did not translate reliably into event-level gains.
 
-**Limitations.** The rule was met, but this is not an established improvement in detecting seizures.
+**Limitations.**
+- Fold 3 alone contributes +54 of C1's net +68 seizures over A0, and C1 is worse than
+  A0 in fold 4.
+- The lower CI bound for C1 vs A0 is 1.1 points and the primary comparisons are
+  uncorrected, so the result may not survive a multiplicity correction.
+- No arm improves significantly on A0 for short seizures at the primary setting. C1
+  detects 19.4% of them.
+- FA/h is controlled only when pooled. C1 ranges from 0.36 to 1.76 FA/h across folds.
+- Each arm was trained once. Stability across retraining was not measured.
+- A single dataset, with 46 patients with seizures under the majority protocol.
 
-- **Patient 16 supplies most of the gain.** Of T-BD's net +75 detected events, patient 16 (73 short seizures in
-  about 1.6 h) gives +53 (T-B +55 of +87, T-D +15 of +29). Fold 4, which holds patient 16, gives +62 of the +75;
-  fold 3 is worse than C1 (-8). Without patient 16 (post hoc, evaluation only, nothing re-selected), the matched
-  short-seizure gain is +8.5 points with a CI of -0.6 to +21.7, and the overall gain +4.9 (CI -3.7 to +13.4).
-- **The gain is in events only two of three experts marked.** +67 of the +75 (89%) are majority events in which no
-  second was marked by all three experts. These data cannot tell real subtle seizures from a detector firing on
-  ambiguous activity; that needs expert adjudication.
-- **No improvement under the published (all three experts) protocol.** At 1 FA/h T-BD scores 74.8% against C1's
-  75.5% (-0.6 points, CI -7.7 to +9.2); at matched FA/h the overall difference is -0.8 (CI -10.4 to +12.6) and the
-  short-seizure difference +1.8 (CI -11.4 to +22.8). T-B at 0.5 FA/h
-  is the only published-protocol gain whose CI excludes 0 (+10.0, CI +3.0 to +16.9), and it is a descriptive
-  ablation, not a selected model.
-- **Cross-fitted, not strictly nested** (§21), and **trained once**, like C1.
-- **The result builds on C1 (§24)**, whose own gain over A0 depends on fold 3 and patient 41.
+**Reproducibility.** Rebuilding the inputs needs the EDFs and
+`scripts/build_phase2_features.py`, which is tied to macOS iCloud (`brctl`) and takes
+about 50 minutes. EDF MD5s for 77 recordings are in
+`results/phase2/build/run_report.json`; eeg13 and eeg16 were verified during the pilot,
+as noted in `results/phase2/progress.md`. The processed features stay outside git under `<data root>/processed/`, with hashes in
+`results/phase2/processed_manifest.csv`; there is no second copy of them.
+`requirements-lock.txt` is the environment Phase 2 ran in (Python 3.13.7), and differs
+from the documented environment of the committed baseline (Python 3.11.9,
+`modeling/README.md`). A fresh install from it has not been tested. Saved predictions
+regenerate the event tables with `modeling.phase2_evaluate --arms A1 S C0 C1` and the
+window table with `modeling.phase2_window_summary`, without training.
+
+**Code and outputs:** `helsinki/spike_features.py`, `modeling/phase2_features.py`,
+`modeling/phase2_evaluate.py`, `modeling/phase2_window_summary.py`,
+`scripts/build_phase2_features.py`, `tests/test_phase2.py`,
+`tests/test_spike_features.py`, `results/phase2/`.

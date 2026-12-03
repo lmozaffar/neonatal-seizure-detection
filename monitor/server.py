@@ -1,4 +1,4 @@
-"""NICU seizure monitoring station (research prototype): simulated real-time replay of held-out T-BD scores.
+"""NICU seizure monitoring station (research prototype): simulated real-time replay of the T-BD-S3 detector.
 
 Monitoring starts when the server starts and runs until every recording has ended.
 

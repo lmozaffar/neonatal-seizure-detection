@@ -1,4 +1,5 @@
-"""One monitored patient: saved held-out T-BD scores replayed as if they were arriving live.
+"""One monitored patient: saved held-out T-BD scores replayed as if they were arriving live, with the T-BD-S3
+postprocessing (3-window smoothing; minimum duration, merge gap and threshold selected per held-out fold).
 
 A window's score becomes available LOOKAHEAD_S after the window ends, because the zero-phase preprocessing
 filters used up to 1.75 s of later EEG (FINAL_EVALUATION.md, section 7). Whenever a window becomes available,
@@ -15,21 +16,29 @@ import numpy as np
 import pandas as pd
 
 from modeling.common import RESULTS_DIR
-from modeling.complementarity import assignment
 from modeling.events import PostProcessing, build_timeline, match, smooth_scores
 from modeling.protocols import MAJORITY
 
 PREDICTIONS = RESULTS_DIR / "temporal_c1" / "predictions" / "predictions_T-BD.parquet"
+SELECTION = RESULTS_DIR / "tbd_s3_profile" / "selected.csv"
 FA_TARGET = 1.0
 LOOKAHEAD_S = 1.75
 DEMO_PATIENTS = (3, 36, 78, 27, 17, 75, 13, 16, 66)
+
+
+def load_selection() -> dict[int, tuple[PostProcessing, float]]:
+    """T-BD-S3's cross-fitted selection, majority reference, 1 FA/h: {fold: (postprocessing, threshold)}."""
+    sel = pd.read_csv(SELECTION)
+    sel = sel[(sel.model == "T-BD-S3") & (sel.protocol == MAJORITY.name) & (sel.fa_target == FA_TARGET)]
+    return {int(r.fold): (PostProcessing(int(r.smooth), int(r.min_duration_s), int(r.merge_gap_s)), float(r.threshold))
+            for r in sel.itertuples()}
 
 
 def load_beds(subject_ids) -> dict[int, Bed]:
     """One bed per patient, each with the postprocessing and threshold selected for its held-out fold."""
     # Labels are dropped: nothing downstream of here may see them.
     predictions = pd.read_parquet(PREDICTIONS, columns=["subject_id", "start_s", "end_s", "eligible", "score", "fold"])
-    selection = assignment("T-BD", MAJORITY, FA_TARGET)
+    selection = load_selection()
     beds = {}
     for subject_id in subject_ids:
         windows = predictions[predictions.subject_id == subject_id]
